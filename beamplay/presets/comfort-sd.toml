@@ -1,0 +1,30 @@
+# why: Long sessions on SD: a shallower strobe (decay off, min_flash, seam_soften); ~140 nits.
+# Long-session comfort for 480-line SD (DVD anime, SD film): CRT look with
+# less strobing. Max ~140 nits.
+# vs sd480: phosphor_decay is OFF on purpose, because in the beam shader decay
+# replaces min_flash and seam_soften. Instead min_flash 1.5 spreads every
+# dim/mid pixel over at least 1.5 of the 2.5 refreshes in a 96 Hz cycle
+# (bright pixels at gain 1 already fill the cycle), so the on/off modulation
+# is much shallower; seam_soften 0.5 ramps the hand-off between refresh
+# windows. Lower white and a steady 1-nit lift (steady light doesn't flicker)
+# cut the modulation further. Costs some CRT motion clarity.
+output = "DP-1"
+white_nits = 140
+gain = 1
+width = 2400
+height = 1350
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0.5
+min_flash = 1.5
+phosphor_decay = 0
+black_lift = 1.0
+scanline_fit = "fill"

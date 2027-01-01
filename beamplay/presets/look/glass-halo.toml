@@ -1,0 +1,26 @@
+# why: Test look: halation 0.1 (a glow around highlights), ~7% dimmer.
+# sd480 + halation 0.1.
+# Halation on (item 3): a wide glow up to 10% of white around
+# highlights (strobed, spill-only, 0.4 masked: the defaults). Its reserve
+# lowers max white ~7% (194 -> 181 at peak 400).
+output = "DP-1"
+white_nits = 194
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.5
+scanline_fit = "fill"
+mask_size = 3
+halation = 0.1

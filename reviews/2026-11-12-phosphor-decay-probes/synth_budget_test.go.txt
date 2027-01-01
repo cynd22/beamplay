@@ -1,0 +1,58 @@
+package player
+
+import (
+	"beamplay/internal/budget"
+	"beamplay/internal/config"
+	"beamplay/internal/media"
+	"fmt"
+	"os"
+	"testing"
+)
+
+func TestSynthBudgetByRate(t *testing.T) {
+	meta := media.Metadata{Width: 720, Height: 480, FrameRate: media.Rate{Num: 24000, Den: 1001}, SAR: media.Rate{Num: 8, Den: 9}, Color: media.Color{Primaries: "smpte170m"}}
+	hd := media.Metadata{Width: 1920, Height: 1080, FrameRate: media.Rate{Num: 24000, Den: 1001}, SAR: media.Rate{Num: 1, Den: 1}, Color: media.Color{Primaries: "bt709"}}
+	for _, name := range []string{"sd480", "hd", "late-night", "pvm-studio", "arcade-240"} {
+		text, err := os.ReadFile("../../presets/" + name + ".toml")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, hz := range []float64{-1, 96, 120, 72} {
+			for _, white := range []float64{0, 400} {
+				base := config.Default()
+				base.NominalHz, base.PeakNits, base.ReferenceNits = 239.998, 400, 270
+				c, err := config.Layer(base, string(text))
+				if err != nil {
+					t.Fatal(name, err)
+				}
+				if hz >= 0 {
+					c.CRTHz = hz
+				}
+				if white > 0 {
+					c.WhiteNits = white
+				}
+				m := meta
+				if name == "hd" {
+					m = hd
+				}
+				v, err := planVariant(c, m, 3840, 2160)
+				if err != nil {
+					t.Fatal(name, err)
+				}
+				req := budget.Request{WhiteNits: c.WhiteNits, PeakNits: c.PeakNits, Gain: c.Gain, MaskTransmission: v.maskTransmission, ScanlineTransmission: v.scanTransmission, WhiteLuminance: v.white}
+				if c.Halation > 0 {
+					req.SteadyNits, req.SteadyFraction, req.HaloStrobe = c.BlackLift, c.Halation, c.HalationStrobe
+					if c.Mask {
+						req.HaloMask = c.HalationMask
+					}
+				}
+				b, err := budget.Compute(req)
+				if err != nil {
+					t.Fatal(name, err)
+				}
+				fmt.Printf("%-10s crt_hz %-4v asks %-5.0f fph %-10s crtHz %.3f | white %.2f slot %.2f ceiling %.1f reserve %.3f haloPeak %.3f lowered %v | gain %v maskT %.4f scanT %.4f Y %.4f decay %v lift %v slew %v\n",
+					name, c.CRTHz, c.WhiteNits, v.fph, v.plan.CRTHz, b.WhiteNits, b.SlotNits, b.CeilingNits, b.ReserveNits, b.HaloPeakNits, b.Lowered, c.Gain, v.maskTransmission, v.scanTransmission, v.white, c.PhosphorDecay, c.BlackLift, c.FPHSlew)
+			}
+		}
+	}
+}

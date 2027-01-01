@@ -1,0 +1,9 @@
+#%PAM-1.0
+# Keep ordinary local authentication and credential setup for PAM callers.
+auth include system-local-login
+# Apply the distribution's local login account restrictions.
+account include system-local-login
+# Apply normal resource limits and Unix session setup on the Arch family.
+session include system-auth
+# Require positive registration. Even an ignored module result must fail.
+session [success=ok default=die] pam_systemd.so

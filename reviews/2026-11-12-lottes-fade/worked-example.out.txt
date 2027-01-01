@@ -1,0 +1,57 @@
+
+fph 2, b=0.02, e=0.04; refreshes start at [-1, 0, 1]
+cells: % of the pixel's light in [previous | this | next] refresh
+t     row%      upstream         decay          lead    lead+decay
+0.50   25.0    0|100|  0     0| 86| 13    13| 86|  0     1| 98|  1
+0.75   37.5    0|100|  0     0| 63| 36     5| 95|  0     0| 93|  7
+0.90   45.0    0|100|  0     0| 33| 66     3| 97|  0     0| 77| 22
+0.95   47.5    0|100|  0     0| 18| 80     2| 98|  0     0| 66| 34
+0.98   49.0    0| 50| 50     0|  8| 91     2| 98|  0     0| 57| 43
+1.00   50.0    0|  0|100     0|  0| 98     2| 98|  0     0| 50| 50
+1.02   51.0    0|  0|100     0|  0| 98     2| 91|  8     0| 43| 57
+1.05   52.5    0|  0|100     0|  0| 98     1| 80| 18     0| 34| 66
+1.10   55.0    0|  0|100     0|  0| 97     1| 66| 33     0| 22| 77
+1.25   62.5    0|  0|100     0|  0| 95     1| 36| 63     0|  7| 93
+1.50   75.0    0|  0|100     0|  0| 86     0| 13| 86     0|  1| 98
+  steepest row-to-row change of the 'this refresh' share (upstream): 2.31% per row
+  steepest row-to-row change of the 'this refresh' share (decay): 0.37% per row
+  steepest row-to-row change of the 'this refresh' share (lead): 0.37% per row
+  steepest row-to-row change of the 'this refresh' share (lead+decay): 0.37% per row
+
+fph 2.5, b=0.02, e=0.05; refreshes start at [-1, 0, 1]
+cells: % of the pixel's light in [previous | this | next] refresh
+t     row%      upstream         decay          lead    lead+decay
+0.50   20.0    0|100|  0     0| 86| 13    13| 86|  0     1| 98|  1
+0.75   30.0    0|100|  0     0| 63| 36     5| 95|  0     0| 93|  7
+0.90   36.0    0|100|  0     0| 33| 66     3| 97|  0     0| 77| 22
+0.95   38.0    0|100|  0     0| 18| 80     2| 98|  0     0| 66| 34
+0.98   39.2    0| 40| 60     0|  8| 91     2| 98|  0     0| 57| 43
+1.00   40.0    0|  0|100     0|  0| 98     2| 98|  0     0| 50| 50
+1.02   40.8    0|  0|100     0|  0| 98     2| 91|  8     0| 43| 57
+1.05   42.0    0|  0|100     0|  0| 98     1| 80| 18     0| 34| 66
+1.10   44.0    0|  0|100     0|  0| 97     1| 66| 33     0| 22| 77
+1.25   50.0    0|  0|100     0|  0| 95     1| 36| 63     0|  7| 93
+1.50   60.0    0|  0|100     0|  0| 86     0| 13| 86     0|  1| 98
+  steepest row-to-row change of the 'this refresh' share (upstream): 2.31% per row
+  steepest row-to-row change of the 'this refresh' share (decay): 0.46% per row
+  steepest row-to-row change of the 'this refresh' share (lead): 0.46% per row
+  steepest row-to-row change of the 'this refresh' share (lead+decay): 0.46% per row
+
+fph 2.5, b=0.02, e=0.05; refreshes start at [-0.5, 0.5, 1.5]
+cells: % of the pixel's light in [previous | this | next] refresh
+t     row%      upstream         decay          lead    lead+decay
+1.00   40.0    0|100|  0     0| 86| 13    13| 86|  0     1| 98|  1
+1.25   50.0    0|100|  0     0| 63| 36     5| 95|  0     0| 93|  7
+1.40   56.0    0|100|  0     0| 33| 66     3| 97|  0     0| 77| 22
+1.45   58.0    0|100|  0     0| 18| 80     2| 98|  0     0| 66| 34
+1.48   59.2    0| 40| 60     0|  8| 91     2| 98|  0     0| 57| 43
+1.50   60.0    0|  0|100     0|  0| 98     2| 98|  0     0| 50| 50
+1.52   60.8    0|  0|100     0|  0| 98     2| 91|  8     0| 43| 57
+1.55   62.0    0|  0|100     0|  0| 98     1| 80| 18     0| 34| 66
+1.60   64.0    0|  0|100     0|  0| 97     1| 66| 33     0| 22| 77
+1.75   70.0    0|  0|100     0|  0| 95     1| 36| 63     0|  7| 93
+2.00   80.0    0|  0|100     0|  0| 86     0| 13| 86     0|  1| 98
+  steepest row-to-row change of the 'this refresh' share (upstream): 2.31% per row
+  steepest row-to-row change of the 'this refresh' share (decay): 0.46% per row
+  steepest row-to-row change of the 'this refresh' share (lead): 0.46% per row
+  steepest row-to-row change of the 'this refresh' share (lead+decay): 0.46% per row

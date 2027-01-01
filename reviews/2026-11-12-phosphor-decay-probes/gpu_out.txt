@@ -1,0 +1,18 @@
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+    soft_test.go:94: headless device=AMD Radeon RX 9060 XT (RADV GFX1200)
+--- PASS: TestOffscreenPhosphorDecayMatchesCPU (0.23s)
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+    synth_gpu_test.go:14: headless device=AMD Radeon RX 9060 XT (RADV GFX1200)
+== GPU decay vs CPU, distinct fields, gain 1/.85, tau .25/.15, fph 5/2, 2, 2.001, 12/5: worst abs difference 3.84e-07 slot
+--- PASS: TestSynthGPUDecayDistinctFields (0.34s)
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+    synth_gpu_test.go:61: headless device=AMD Radeon RX 9060 XT (RADV GFX1200)
+b 0.0036 tau 0    target 1.539 nits/refresh | 10-bit: away from hand-off min 0.9997 max 1.0004 mean 1.0000 ; hand-off rows (11) min 0.9999 max 1.0002 mean 1.0000 | if 8-bit: away min 1.0151 max 1.0151 mean 1.0151 ; hand-off min 0.9927 max 1.0170 mean 1.0056
+b 0.0036 tau 0.25 target 1.539 nits/refresh | 10-bit: away from hand-off min 0.9998 max 1.0004 mean 1.0000 ; hand-off rows (11) min 0.9998 max 1.0001 mean 1.0000 | if 8-bit: away min 0.9756 max 1.0253 mean 1.0008 ; hand-off min 0.9801 max 1.0053 mean 0.9916
+b 0.0005 tau 0    target 0.386 nits/refresh | 10-bit: away from hand-off min 0.9997 max 1.0005 mean 1.0000 ; hand-off rows (5) min 0.9999 max 1.0000 mean 1.0000 | if 8-bit: away min 0.9850 max 0.9880 mean 0.9866 ; hand-off min 0.9855 max 1.0197 mean 0.9930
+b 0.0005 tau 0.25 target 0.386 nits/refresh | 10-bit: away from hand-off min 0.9996 max 1.0004 mean 1.0000 ; hand-off rows (5) min 0.9998 max 1.0001 mean 1.0000 | if 8-bit: away min 0.9720 max 1.0354 mean 1.0013 ; hand-off min 0.9705 max 0.9950 mean 0.9816
+b 0.02   tau 0    target 7.641 nits/refresh | 10-bit: away from hand-off min 0.9998 max 1.0003 mean 1.0000 ; hand-off rows (47) min 0.9998 max 1.0002 mean 1.0000 | if 8-bit: away min 1.0032 max 1.0032 mean 1.0032 ; hand-off min 0.9873 max 1.0155 mean 1.0002
+b 0.02   tau 0.25 target 7.641 nits/refresh | 10-bit: away from hand-off min 0.9998 max 1.0003 mean 1.0000 ; hand-off rows (47) min 0.9998 max 1.0002 mean 1.0000 | if 8-bit: away min 0.9819 max 1.0179 mean 1.0006 ; hand-off min 0.9840 max 1.0155 mean 0.9993
+--- PASS: TestSynthGPUOutputSum (30.30s)
+PASS
+ok  	beamplay/internal/gpu	30.913s

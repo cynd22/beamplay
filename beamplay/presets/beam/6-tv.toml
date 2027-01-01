@@ -1,0 +1,25 @@
+# why: Beam test: soft spot plus horizontal 0.45 (a DVD on a consumer TV).
+# Beam test: spot-soft + horizontal 0.45 (NTSC DVD on a consumer TV).
+output = "DP-1"
+white_nits = 194
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.5
+scanline_fit = "fill"
+mask_size = 3
+beam_sigma = 0.45
+beam_bloom = 0.25
+beam_h_sigma = 0.45

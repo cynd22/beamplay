@@ -1,0 +1,111 @@
+package gpu
+
+import (
+	"beamplay/internal/beamref"
+	"beamplay/internal/budget"
+	"beamplay/internal/clock"
+	"fmt"
+	"math"
+	"testing"
+)
+
+// Distinct fields, gain < 1, the presets' tau: GPU decay path against the CPU reference.
+func TestSynthGPUDecayDistinctFields(t *testing.T) {
+	d := device(t)
+	const w, h = 64, 512
+	cols := [3]beamref.RGB{{.9, .03, .3}, {.2, .95, .004}, {.004, .5, 1}} // current, previous, previous2
+	var in [3]*Texture
+	for i := range in {
+		in[i] = texture(t, d, w, h, 32)
+		in[i].Clear(float32(cols[i][0]), float32(cols[i][1]), float32(cols[i][2]), 1)
+	}
+	out := texture(t, d, w, h, 32)
+	worst := 0.0
+	for _, r := range []clock.Rational{clock.New(5, 2), clock.New(2, 1), clock.New(2001, 1000), clock.New(12, 5)} {
+		for _, gain := range []float64{1, .85} {
+			for _, tau := range []float64{.25, .15} {
+				p := RefreshParameters{FPH: float32(r.Float64()), Gain: float32(gain), Beam: true, PhosphorDecay: float32(tau)}
+				n := r.Num
+				if n > 60 {
+					n = 60
+				}
+				for m := uint64(0); m < n; m++ {
+					p.Phase = float32(clock.Phase(m, r))
+					if e := d.Refresh(out, in[0], in[1], in[2], p); e != nil {
+						t.Fatal(e)
+					}
+					px, e := out.Readback()
+					if e != nil {
+						t.Fatal(e)
+					}
+					for y := 0; y < h; y++ {
+						want := beamref.EmitPhosphor(beamref.History{cols[0], cols[1], cols[2]}, clock.Phase(m, r), (float64(y)+.5)/h, r.Float64(), gain, tau)
+						for ch := 0; ch < 3; ch++ {
+							worst = math.Max(worst, math.Abs(float64(px[(y*w)*4+ch])-want[ch]))
+						}
+					}
+				}
+			}
+		}
+	}
+	fmt.Printf("== GPU decay vs CPU, distinct fields, gain 1/.85, tau .25/.15, fph 5/2, 2, 2.001, 12/5: worst abs difference %.3g slot\n", worst)
+	if worst > 2e-5 {
+		t.Fatalf("GPU and CPU disagree: %g", worst)
+	}
+}
+
+// End to end through output.glsl (absolute PQ, dither on): quantise the
+// read-back code like the 10-bit swapchain would, decode, and average the
+// light per row over a full cycle and many dither seeds.
+func TestSynthGPUOutputSum(t *testing.T) {
+	d := device(t)
+	const w, h = 64, 2160
+	in := texture(t, d, w, h, 32)
+	out := texture(t, d, w, h, 32)
+	const slot, lift = 372.05, 0.2
+	for _, b := range []float64{.0036, .0005, .02} {
+		in.Clear(float32(b), float32(b), float32(b), 1)
+		for _, tau := range []float64{0, .25} {
+			const seeds = 60
+			sum10 := make([]float64, h)
+			sum8 := make([]float64, h)
+			r := clock.New(2, 1)
+			for s := 0; s < seeds; s++ {
+				for m := uint64(0); m < 2; m++ {
+					p := RefreshParameters{FPH: 2, Gain: 1, Beam: true, PhosphorDecay: float32(tau), BlackLift: lift, SlotNits: slot, PeakNits: 400, ReferenceNits: 270, AbsolutePQ: true, Encode: true, Dither: true, TemporalSeed: uint32(1000 + 2*s + int(m))}
+					p.Phase = float32(clock.Phase(m, r))
+					if e := d.Refresh(out, in, in, in, p); e != nil {
+						t.Fatal(e)
+					}
+					px, e := out.Readback()
+					if e != nil {
+						t.Fatal(e)
+					}
+					for y := 0; y < h; y++ {
+						for x := 0; x < w; x++ {
+							c := float64(px[(y*w+x)*4+1])
+							sum10[y] += budget.PQDecode(math.Round(c*1023) / 1023)
+							sum8[y] += budget.PQDecode(math.Round(c*255) / 255)
+						}
+					}
+				}
+			}
+			want := lift + b*slot // mean nits per refresh
+			stat := func(v []float64, lo, hi int) (mn, mx, mean float64) {
+				mn, mx = math.Inf(1), math.Inf(-1)
+				for y := lo; y < hi; y++ {
+					q := v[y] / (seeds * 2 * w) / want
+					mn, mx, mean = math.Min(mn, q), math.Max(mx, q), mean+q
+				}
+				return mn, mx, mean / float64(hi-lo)
+			}
+			zone := int(math.Ceil(b*h)) + 2
+			a, bb, c := stat(sum10, 200, 900)
+			e, f, g := stat(sum10, h/2-zone, h/2+1)
+			fmt.Printf("b %-6v tau %-4v target %.3f nits/refresh | 10-bit: away from hand-off min %.4f max %.4f mean %.4f ; hand-off rows (%d) min %.4f max %.4f mean %.4f", b, tau, want, a, bb, c, zone+1, e, f, g)
+			a, bb, c = stat(sum8, 200, 900)
+			e, f, g = stat(sum8, h/2-zone, h/2+1)
+			fmt.Printf(" | if 8-bit: away min %.4f max %.4f mean %.4f ; hand-off min %.4f max %.4f mean %.4f\n", a, bb, c, e, f, g)
+		}
+	}
+}

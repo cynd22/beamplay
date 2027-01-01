@@ -1,0 +1,79 @@
+# Suggested presets ("shaders" in the UI), best first. Format: SUGGESTED.md.
+# Ranked for the reference MO27U2 in HDR, mostly 480-line anime DVDs: comfort
+# first (all 96 Hz-class rates; late-night's 72 Hz and arcade-240's 60 Hz
+# for 60p are left out), then an honest Trinitron look, then fun.
+
+[[suggested]]
+path = "sd480.toml"
+title = "SD 480 (NTSC)"
+why = "The default: every source as a 720x480 DVD on a 4:3 or 16:9 CRT; strobed ring glow, light grille."
+
+[[suggested]]
+path = "pal576.toml"
+title = "PAL 576"
+why = "SD 480's look with PAL's 576 lines: the European TV picture. A 480-line NTSC disc is resampled to 576 lines, like a DVD player set to PAL."
+
+[[suggested]]
+path = "wega480.toml"
+title = "WEGA 480 (US/JP)"
+why = "Sony FD Trinitron WEGA on 480-line DVDs: SD 480 with a fine grille (~720 across 4:3), Trinitron colour and subtle scan velocity modulation."
+
+[[suggested]]
+path = "wega576.toml"
+title = "WEGA 576 (PAL)"
+why = "WEGA 480's look with PAL's 576 lines: a PAL FD Trinitron WEGA. A 480-line NTSC disc is resampled to 576 lines, like a DVD player set to PAL."
+
+[[suggested]]
+path = "look/trinitron-all.toml"
+title = "Trinitron (all on)"
+why = "sd480 plus RGB aperture grille, Trinitron phosphors at D65, glass diffusion and halation; the SD twin of the HD look, dimmer (~150 nits)."
+
+[[suggested]]
+path = "look/trinitron-all-gain07.toml"
+title = "Trinitron (all on), gain 0.7"
+why = "Trinitron (all on) at the old default gain 0.7: shorter, dimmer beam flash for less motion blur. A/B against Trinitron (all on) to pick the default."
+
+[[suggested]]
+path = "comfort-sd.toml"
+title = "Comfort SD"
+why = "Long sessions on 480-line SD: decay off, min_flash and seam_soften make the strobe shallower, ~140 nits; trades some motion clarity for less strain."
+
+[[suggested]]
+path = "look/everything.toml"
+title = "Trinitron, soft beam"
+why = "Trinitron (all on) plus the brightness beam spot and a 0.6 horizontal beam; by its values a softer consumer-TV beam on SD."
+
+[[suggested]]
+path = "trinitron-tv.toml"
+title = "Trinitron TV (4:3)"
+why = "90s KV living-room set: 4:3 window about a 20\" tube, ~10% overscan fullscreen (~5% in a CLI window, depends on desktop scale), a bit more decay and black lift, ~180 nits."
+
+[[suggested]]
+path = "surprise/1-living-room-kv.toml"
+title = "Surprise: living-room KV"
+why = "Experimental pick: grille 3, decay 0.25, 0.6 horizontal beam plus the beam spot (highlights swell, dark lines thin), brighter at ~238 nits; SD."
+
+[[suggested]]
+path = "look/trinitron-all-nohalo.toml"
+title = "Trinitron, no halation"
+why = "Trinitron (all on) without the halation glow, diffusion kept; for those who find the glow too much on dark scenes."
+
+[[suggested]]
+path = "pvm-studio.toml"
+title = "PVM studio monitor"
+why = "Broadcast monitor in a dim room: ~100 nits, deep blacks, whole picture with even lines (may border), shorter decay; crisper and darker than a TV."
+
+[[suggested]]
+path = "surprise/2-season-binge.toml"
+title = "Surprise: season binge"
+why = "Experimental pick for long sessions: longest phosphor fade (0.5), more steady lift, fat gentle beam and softer grille; by its values a calm, soft SD look."
+
+[[suggested]]
+path = "pal-100hz.toml"
+title = "PAL 100 Hz Trinitron"
+why = "Late-90s European 100 Hz set for 576-line PAL DVDs: PAL colour, 100 Hz for 25p (96 for 24p); NTSC discs are resampled to 576 lines, untagged ones in PAL colour as a PAL set shows them."
+
+[[suggested]]
+path = "beam-only.toml"
+title = "Beam only"
+why = "Just the rolling beam: no scanlines, grille, glow or tube colour. For judging motion, or video without a CRT look."

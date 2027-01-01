@@ -1,0 +1,25 @@
+# why: HD: RGB grille 3, Trinitron colour, diffusion, halation 0.1 (the same as today's hd).
+# HD everything: hd.toml + RGB grille (size 3), Trinitron colour (D65), diffusion + halation.
+# Scanlines and beam spot don't apply above 576 lines.
+output = "DP-1"
+white_nits = 247
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 0
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+phosphor_decay = 0.25
+black_lift = 0.5
+mask_size = 3
+mask_type = "rgb"
+tube_primaries = "trinitron"
+tube_gamma = 2.5
+diffusion = 0.07
+halation = 0.1

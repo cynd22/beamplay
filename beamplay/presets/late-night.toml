@@ -1,0 +1,29 @@
+# why: Bedroom CRT with the lights off: very dim (~90 nits) at 72 Hz, which can flicker.
+# Late-night anime on a bedroom CRT TV, lights off: 480-line SD (DVD/LD-era
+# TV anime). Deliberately dim: ~90 nits max.
+# vs sd480: much dimmer, low lift (dark room, no reflections), fullscreen
+# fill, and crt_hz 72: three flashes per film frame instead of four, nearer
+# what a 60 Hz NTSC set did with 3:2 pulldown (2-3 flashes per frame), so pans
+# double a little like a real TV. 72 Hz visibly flickered at ~250 nits;
+# flicker sensitivity falls with luminance (Ferry-Porter), and this preset
+# runs at ~90. If you still see flicker, set crt_hz = 0 (96 Hz).
+output = "DP-1"
+white_nits = 90
+gain = 1
+width = 2400
+height = 1350
+fullscreen = true
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 72
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.2
+scanline_fit = "fill"

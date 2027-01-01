@@ -1,0 +1,19 @@
+[    2.568635][    T1] LT: guest kernel 7.3.8-arch1-1 #1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 12:15:27 +0000
+[    2.599308][    T1] LT: load vkms: 0 errno=0
+[    2.719597][    T1] LT: open card0 fd=5
+[    2.739742][    T1] LT: lessor is master: SET_MASTER -> 0
+[    2.759876][    T1] LT: lessor sees connectors=1 crtcs=1 planes=2
+[    2.780012][    T1] LT: connector 47 non-desktop=0 immutable=1  (ordinary desktop connector)
+[    2.800193][    T1] LT: control: lease asked by a NON-master -> -13 (want -13 EACCES)
+[    2.820369][    T1] LT: control: lease without a crtc -> -22 (want -22 EINVAL)
+[    2.840604][    T1] LT: LEASE of ordinary connector+crtc+plane -> 7 lessee_id=1 (>=0 means granted)
+[    2.860813][    T1] LT: control: lease same objects again -> -16 (want -16 EBUSY)
+[    2.880959][    T1] LT: lessee sees connectors=1 crtcs=1 planes=1 (first 47 45 35)
+[    2.901285][    T1] LT: modes via lease: 34, first 1024x768
+[    2.921444][    T1] LT: dumb buffer -> 0, addfb2 -> 0
+[    2.942865][    T1] LT: atomic modeset THROUGH THE LEASE -> 0
+[    2.963021][    T1] LT: crtc ACTIVE read back by lessor = 1
+[    2.983167][    T1] LT: revoke -> 0
+[    3.003310][    T1] LT: control: atomic after revoke -> -2 (want <0)
+[    3.023454][    T1] LT: DONE
+[    4.043802][    T1] reboot: Restarting system

@@ -1,0 +1,13 @@
+{
+  "ev": "loaded",
+  "file": "/media/next.mkv",
+  "duration": 100,
+  "position": 12.5,
+  "chapters": [
+    {
+      "start": 0,
+      "end": 60,
+      "title": "Intro"
+    }
+  ]
+}

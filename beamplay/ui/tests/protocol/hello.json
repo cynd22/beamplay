@@ -1,0 +1,19 @@
+{
+  "ev": "hello",
+  "version": 1,
+  "file": "/media/episode.mkv",
+  "duration": 100,
+  "position": 12.5,
+  "presets": [
+    "sd480"
+  ],
+  "preset": 0,
+  "chapters": [
+    {
+      "start": 0,
+      "end": 60,
+      "title": "Intro"
+    }
+  ],
+  "control_keys": true
+}

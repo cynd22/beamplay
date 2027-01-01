@@ -1,0 +1,30 @@
+.cache/
+phase0/clips/
+beamplay/out/
+*.exr
+testclips/real/
+
+beamplay/beamplay
+beamplay/beamplay-*
+beamplay/ab-*.json
+__pycache__/
+beamplay/logs/
+
+# Local-only folders.
+/history/
+/reference/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# The local clip folders, also when they are symlinks (a worktree may link to
+# the main checkout; such a link must never be committed).
+/testclips/real
+/phase0/clips
+
+# KWin writes these into the folder a program was started from.
+kwin perf statistics *.csv

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=beamplay
+GenericName=CRT Video Player
+Comment=Library and launcher for the beamplay rolling-beam CRT player
+Icon=video-television
+# install-desktop.sh rewrites @UI_DIR@ to this checkout's ui/ folder.
+Exec="@UI_DIR@/beamplay-ui" %F
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=video;player;crt;
+StartupWMClass=beamplay-ui
+MimeType=video/x-matroska;video/webm;video/mp4;video/x-m4v;video/x-msvideo;video/avi;video/quicktime;video/mp2t;video/vnd.dlna.mpeg-tts;video/mpeg;video/x-mpeg2;video/ogg;video/x-ogm+ogg;video/x-ms-wmv;video/x-flv;video/3gpp;video/dv;

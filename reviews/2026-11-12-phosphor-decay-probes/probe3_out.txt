@@ -1,0 +1,10 @@
+picture level 1    fph 2   : per-scanline light vs ideal: lowest 0.9804 highest 1.0000 (ripple 1.96 %)
+picture level 1    fph 5/2 : per-scanline light vs ideal: lowest 0.9923 highest 0.9982 (ripple 0.60 %)
+picture level 0.9  fph 2   : per-scanline light vs ideal: lowest 0.9896 highest 1.0000 (ripple 1.04 %)
+picture level 0.9  fph 5/2 : per-scanline light vs ideal: lowest 0.9966 highest 0.9995 (ripple 0.29 %)
+picture level 0.8  fph 2   : per-scanline light vs ideal: lowest 0.9943 highest 1.0000 (ripple 0.57 %)
+picture level 0.8  fph 5/2 : per-scanline light vs ideal: lowest 0.9985 highest 0.9998 (ripple 0.13 %)
+picture level 0.6  fph 2   : per-scanline light vs ideal: lowest 0.9982 highest 1.0000 (ripple 0.18 %)
+picture level 0.6  fph 5/2 : per-scanline light vs ideal: lowest 0.9997 highest 1.0000 (ripple 0.03 %)
+PASS
+ok  	beamplay/internal/beamref	0.026s

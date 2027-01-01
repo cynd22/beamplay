@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed explicitly by scripts/install-hooks.sh; follows the active checkout.
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec sh "$root/beamplay/scripts/check.sh" --cpu-only

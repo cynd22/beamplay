@@ -1,0 +1,163 @@
+package beamref
+
+// Throwaway synthesis probe, compiled into the real package through a go
+// build overlay (no file is added to the repository).
+
+import (
+	"beamplay/internal/clock"
+	"fmt"
+	"math"
+	"testing"
+)
+
+func emitP(h History, r clock.Rational, m uint64, y, gain, tau float64) float64 {
+	if tau > 0 {
+		return EmitPhosphor(h, clock.Phase(m, r), y, r.Float64(), gain, tau)[0]
+	}
+	return Emit(h, clock.Phase(m, r), y, r.Float64(), gain)[0]
+}
+func flatH(b float64) History { return History{{b, b, b}, {b, b, b}, {b, b, b}} }
+
+// rowAvg: steady flat field, light per refresh averaged over a whole phase
+// period (Num refreshes), in slots.
+func rowAvg(r clock.Rational, b, y, gain, tau float64) float64 {
+	sum := 0.0
+	for m := uint64(0); m < r.Num; m++ {
+		sum += emitP(flatH(b), r, m, y, gain, tau)
+	}
+	return sum / float64(r.Num)
+}
+
+func TestSynthA_AverageLight(t *testing.T) {
+	const H = 2160
+	fmt.Println("== A. steady flat field, time-averaged light (slots) by rate: mean over rows, and min/max row relative to b*gain")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(2001, 1000), clock.New(5, 2), clock.New(12, 5), clock.New(10, 3)} {
+		for _, tau := range []float64{0, .25} {
+			for _, b := range []float64{.005, .05, .2, .5, .7, .8, .9, .95, 1} {
+				want := b
+				mean, lo, hi := 0.0, math.Inf(1), 0.0
+				step := 1
+				if r.Num > 100 {
+					step = 8
+				}
+				n := 0
+				for i := 0; i < H; i += step {
+					v := rowAvg(r, b, (float64(i)+.5)/H, 1, tau) / want
+					mean += v
+					lo, hi = math.Min(lo, v), math.Max(hi, v)
+					n++
+				}
+				fmt.Printf("fph %-9s tau %-4v b %-5v  mean %.5f  min-row %.5f  max-row %.5f\n", r, tau, b, mean/float64(n), lo, hi)
+			}
+		}
+	}
+}
+
+func TestSynthB_DipProfile(t *testing.T) {
+	const H = 2160
+	fmt.Println("== B. loss profile down the screen, full white flat (b=1 gain 1), tau .25: relative light per row")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		for _, b := range []float64{1, .9, .8} {
+			fmt.Printf("fph %s b %v:", r, b)
+			for _, y := range []float64{.0005, .01, .02, .04, .06, .08, .1, .125, .15, .2, .25, .3, .35, .4, .45, .48, .4995, .5005, .52, .55, .6} {
+				fmt.Printf(" y%.4g=%.4f", y, rowAvg(r, b, y, 1, .25)/b)
+			}
+			fmt.Println()
+		}
+	}
+	// Width of the dip at fph 2: rows below 0.99 and below 0.975 of nominal.
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		for _, b := range []float64{1, .9} {
+			n99, n975, nmin := 0, 0, 1.0
+			for i := 0; i < H; i++ {
+				v := rowAvg(r, b, (float64(i)+.5)/H, 1, .25) / b
+				if v < .99 {
+					n99++
+				}
+				if v < .975 {
+					n975++
+				}
+				nmin = math.Min(nmin, v)
+			}
+			fmt.Printf("fph %s b %v: rows below 0.99: %d, below 0.975: %d of %d; min %.4f\n", r, b, n99, n975, H, nmin)
+		}
+	}
+	fmt.Println("== B2. the same with gain 0.7 and 0.85 (b=1): mean and min row")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		for _, g := range []float64{.7, .85} {
+			mean, lo := 0.0, 1.0
+			for i := 0; i < H; i++ {
+				v := rowAvg(r, 1, (float64(i)+.5)/H, g, .25) / g
+				mean += v
+				lo = math.Min(lo, v)
+			}
+			fmt.Printf("fph %s gain %v: mean %.5f min %.5f\n", r, g, mean/H, lo)
+		}
+	}
+}
+
+// One refresh's picture of a flat field: 10-90 % edge heights in rows.
+func TestSynthC_EdgeHeights(t *testing.T) {
+	const H = 2160
+	fmt.Println("== C. hand-off (band edge) 10-90 % height in rows of 2160, one refresh of a steady flat field")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		for _, b := range []float64{.005, .02, .1, .3, .5} {
+			for _, tau := range []float64{0, .25} {
+				m := uint64(1)
+				v := make([]float64, H)
+				mx := 0.0
+				for i := range v {
+					v[i] = emitP(flatH(b), r, m, (float64(i)+.5)/H, 1, tau)
+					mx = math.Max(mx, v[i])
+				}
+				// walk from the peak outwards (cyclically)
+				pk := 0
+				for i := range v {
+					if v[i] == mx {
+						pk = i
+						break
+					}
+				}
+				edge := func(dir int) int {
+					i90, i10 := -1, -1
+					for k := 0; k < H; k++ {
+						j := ((pk+dir*k)%H + H) % H
+						if i90 < 0 && v[j] < .9*mx {
+							i90 = k
+						}
+						if v[j] < .1*mx {
+							i10 = k
+							break
+						}
+					}
+					return i10 - i90
+				}
+				maxStep := 0.0
+				for i := 1; i < H; i++ {
+					maxStep = math.Max(maxStep, math.Abs(v[i]-v[i-1]))
+				}
+				fmt.Printf("fph %-4s b %-5v tau %-4v: peak %.4f slot; edge up %4d rows, edge down %4d rows; predicted decay-0 zone 0.8*b*H = %.0f; max row step/peak %.4f\n", r, b, tau, mx, edge(-1), edge(+1), .8*b*H, maxStep/mx)
+			}
+		}
+	}
+}
+
+// Emission-time centroid per row within the cycle (in refreshes) for a dim
+// flat field: the timing step across the hand-off.
+func TestSynthD_TimingStep(t *testing.T) {
+	const H = 2160
+	fmt.Println("== D. per-row share of a dim flash shown in the EARLIER of the two refreshes at the fph 2 hand-off (y=0.5), rows relative to the boundary row")
+	r := clock.New(2, 1)
+	for _, b := range []float64{.005, .02, .1, .5} {
+		for _, tau := range []float64{0, .25} {
+			fmt.Printf("b %-5v tau %-4v:", b, tau)
+			for _, d := range []int{-600, -300, -150, -60, -30, -10, -4, -1, 0, 1, 4, 10, 30} {
+				y := (float64(H/2+d) + .5) / H
+				a0 := emitP(flatH(b), r, 0, y, 1, tau)
+				a1 := emitP(flatH(b), r, 1, y, 1, tau)
+				fmt.Printf(" %+d:%.3f", d, a0/(a0+a1))
+			}
+			fmt.Println()
+		}
+	}
+}

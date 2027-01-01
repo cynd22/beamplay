@@ -1,0 +1,82 @@
+{
+  "RecordedFrom": "Current behaviour on 2026-11-13: base 5b36f86 plus settings metadata and settings validation message corrections; not a historical master recording.",
+  "Cases": [
+    {
+      "ID": "crlf",
+      "Text": "width = 640\r\nheight = 480\r\n",
+      "Error": "",
+      "Config": "c170e65e661a54e326ac98fbab9f80f9b54fd85cb21b8aa4806e4f3338b58ad9",
+      "Warnings": ""
+    },
+    {
+      "ID": "tabs",
+      "Text": "\twidth\t=\t640\t# comment\n\theight\t=\t480\t\n",
+      "Error": "",
+      "Config": "c170e65e661a54e326ac98fbab9f80f9b54fd85cb21b8aa4806e4f3338b58ad9",
+      "Warnings": ""
+    },
+    {
+      "ID": "utf8-bom",
+      "Text": "\ufeffwidth = 640\n",
+      "Error": "config line 1: unknown key \"\\ufeffwidth\"",
+      "Config": "ff40452933bc66ec3e728a72a3aaee77feffbc65c99c58da5c592c7438217268",
+      "Warnings": ""
+    },
+    {
+      "ID": "hex-int",
+      "Text": "width = 0x280\n",
+      "Error": "config line 1: strconv.Atoi: parsing \"0x280\": invalid syntax",
+      "Config": "4da7b7d2534c7108b04222949bc632b436f7b0e4cc7686bdfcdbbe47590d2966",
+      "Warnings": ""
+    },
+    {
+      "ID": "hex-float",
+      "Text": "gain = 0x1p-1\n",
+      "Error": "",
+      "Config": "ee96226ee73b99c15ded5cbf92402b010312fd40631e9e9f6430ef69d4a51fbd",
+      "Warnings": ""
+    },
+    {
+      "ID": "underscore-int",
+      "Text": "width = 1_024\n",
+      "Error": "config line 1: strconv.Atoi: parsing \"1_024\": invalid syntax",
+      "Config": "4da7b7d2534c7108b04222949bc632b436f7b0e4cc7686bdfcdbbe47590d2966",
+      "Warnings": ""
+    },
+    {
+      "ID": "underscore-float",
+      "Text": "gain = 0.5_0\n",
+      "Error": "",
+      "Config": "ee96226ee73b99c15ded5cbf92402b010312fd40631e9e9f6430ef69d4a51fbd",
+      "Warnings": ""
+    },
+    {
+      "ID": "int64-max",
+      "Text": "width = 9223372036854775807\n",
+      "Error": "invalid output size",
+      "Config": "18d058c24500c9f15059a448b13f1c9d3e8fdba0a7826465bce81ef03678c27e",
+      "Warnings": ""
+    },
+    {
+      "ID": "int64-min",
+      "Text": "width = -9223372036854775808\n",
+      "Error": "invalid output size",
+      "Config": "3ab457dc085bae6fe43f5521837d67d09b5fdbd1f0256e3601d848b03fc9a2b6",
+      "Warnings": ""
+    },
+    {
+      "ID": "int64-positive-overflow",
+      "Text": "width = 9223372036854775808\n",
+      "Error": "config line 1: strconv.Atoi: parsing \"9223372036854775808\": value out of range",
+      "Config": "18d058c24500c9f15059a448b13f1c9d3e8fdba0a7826465bce81ef03678c27e",
+      "Warnings": ""
+    },
+    {
+      "ID": "int64-negative-overflow",
+      "Text": "width = -9223372036854775809\n",
+      "Error": "config line 1: strconv.Atoi: parsing \"-9223372036854775809\": value out of range",
+      "Config": "3ab457dc085bae6fe43f5521837d67d09b5fdbd1f0256e3601d848b03fc9a2b6",
+      "Warnings": ""
+    }
+  ]
+}

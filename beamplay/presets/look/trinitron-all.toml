@@ -1,0 +1,29 @@
+# why: RGB grille, Trinitron colour, glass diffusion and halation 0.1; ~150 nits.
+# sd480 + mask_type "rgb", tube_primaries "trinitron", tube_gamma 2.5, diffusion 0.07, halation 0.1.
+# All on, Trinitron (items 3-6): RGB grille, Trinitron phosphors D65
+# gamma 2.5, RGB video link, diffusion 0.07, halation 0.1.
+output = "DP-1"
+white_nits = 194
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.5
+scanline_fit = "fill"
+mask_size = 3
+mask_type = "rgb"
+tube_primaries = "trinitron"
+tube_gamma = 2.5
+diffusion = 0.07
+halation = 0.1

@@ -1,0 +1,232 @@
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 480 px/s (2.0 px per panel refresh, 20 px per film frame), level 0.05
+y=0.1 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.1 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.3 (a) ours, decay .25                        edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.8ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.3 (b) ours, decay 0                          edge  30.0 ms | rms 11.3 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.3ms w4.1 | 25% 20.8ms w4.1 | 25% 29.2ms w4.1 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.8ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.5 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.5 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.5 | 24% 10.4ms w1.5 | 24% 20.8ms w1.5 | 24% 31.2ms w1.5 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.0 | 25% 20.8ms w4.1 | 25% 29.7ms w8.0 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 24% 0.0ms w5.8 | 24% 10.4ms w5.8 | 24% 20.8ms w5.8 | 24% 31.2ms w5.8 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.4 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.5 | 19% 8.3ms w1.5 | 19% 16.7ms w1.5 | 19% 25.0ms w1.5 | 19% 33.3ms w1.5 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 49% 0.0ms w1.6 | 49% 20.0ms w1.6 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.8ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.7 (b) ours, decay 0                          edge  30.0 ms | rms 11.3 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.3ms w4.1 | 25% 20.8ms w4.1 | 25% 29.2ms w4.1 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.8ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.9 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.9 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 11.0ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 480 px/s (2.0 px per panel refresh, 20 px per film frame), level 0.18
+y=0.1 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 3 lobes: 25% 0.0ms w8.2 | 50% 15.8ms w16.6 | 25% 31.7ms w7.8 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.2 | 25% 10.6ms w4.1 | 25% 20.8ms w8.2 | 25% 31.5ms w4.1 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 10.9ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.3 (a) ours, decay .25                        edge  32.1 ms | rms 11.7 ms | 2 lobes: 50% 0.0ms w16.6 | 50% 20.8ms w16.6 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  32.1 ms | rms 11.7 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 10.2ms w8.2 | 25% 20.8ms w4.1 | 25% 31.0ms w8.2 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.9ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.5 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 3 lobes: 25% 0.0ms w8.2 | 50% 15.8ms w16.6 | 25% 31.7ms w7.8 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.2 | 25% 10.6ms w4.1 | 25% 20.8ms w8.2 | 25% 31.5ms w4.1 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 10.9ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.5 | 24% 10.4ms w1.5 | 24% 20.8ms w1.5 | 24% 31.2ms w1.5 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.0 | 25% 20.8ms w4.1 | 25% 29.7ms w8.0 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 24% 0.0ms w5.8 | 24% 10.4ms w5.8 | 24% 20.8ms w5.8 | 24% 31.2ms w5.8 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.2 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.5 | 19% 8.3ms w1.5 | 19% 16.7ms w1.5 | 19% 25.0ms w1.5 | 19% 33.3ms w1.5 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 49% 0.0ms w1.6 | 49% 20.0ms w1.6 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  32.1 ms | rms 11.7 ms | 2 lobes: 50% 0.0ms w16.6 | 50% 20.8ms w16.6 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  32.1 ms | rms 11.7 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 10.2ms w8.2 | 25% 20.8ms w4.1 | 25% 31.0ms w8.2 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.2 | 25% 9.9ms w8.2 | 24% 20.8ms w4.2 | 25% 30.7ms w8.2 | faint 1%
+y=0.9 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 3 lobes: 25% 0.0ms w8.2 | 50% 15.8ms w16.6 | 25% 31.7ms w7.8 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.2 | 25% 10.6ms w4.1 | 25% 20.8ms w8.2 | 25% 31.5ms w4.1 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.2 | 24% 10.9ms w4.2 | 25% 20.8ms w8.2 | 24% 31.8ms w4.2 | faint 1%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 480 px/s (2.0 px per panel refresh, 20 px per film frame), level 0.70
+y=0.1 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  32.7 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.3 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.5 | 24% 10.4ms w1.5 | 24% 20.8ms w1.5 | 24% 31.2ms w1.5 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.0 | 25% 20.8ms w4.1 | 25% 29.7ms w8.0 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 24% 0.0ms w5.8 | 24% 10.4ms w5.8 | 24% 20.8ms w5.8 | 24% 31.2ms w5.8 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.3 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.5 | 19% 8.3ms w1.5 | 19% 16.7ms w1.5 | 19% 25.0ms w1.5 | 19% 33.3ms w1.5 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 49% 0.0ms w1.6 | 49% 20.0ms w1.6 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  32.7 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.3 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 480 px/s (2.0 px per panel refresh, 20 px per film frame), level 1.00
+y=0.1 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  33.6 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.6 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.6 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.5 | 24% 10.4ms w1.5 | 24% 20.8ms w1.5 | 24% 31.2ms w1.5 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.0 | 25% 20.8ms w4.1 | 25% 29.7ms w8.0 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 24% 0.0ms w5.8 | 24% 10.4ms w5.8 | 24% 20.8ms w5.8 | 24% 31.2ms w5.8 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.3 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.5 | 19% 8.3ms w1.5 | 19% 16.7ms w1.5 | 19% 25.0ms w1.5 | 19% 33.3ms w1.5 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 49% 0.0ms w1.6 | 49% 20.0ms w1.6 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  33.6 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.6 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.6 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.4 | faint 0%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 1920 px/s (8.0 px per panel refresh, 80 px per film frame), level 0.05
+y=0.1 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.8ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  30.0 ms | rms 11.3 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.3ms w4.1 | 25% 20.8ms w4.1 | 25% 29.2ms w4.1 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.8ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.4 | 24% 10.4ms w1.4 | 24% 20.8ms w1.4 | 24% 31.3ms w1.4 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.3 | 25% 20.8ms w4.1 | 25% 29.7ms w8.3 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 23% 0.0ms w5.5 | 24% 10.4ms w5.5 | 24% 20.8ms w5.5 | 24% 31.3ms w5.5 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.4 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.4 | 19% 8.3ms w1.4 | 19% 16.7ms w1.4 | 19% 25.0ms w1.4 | 19% 33.3ms w1.4 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 47% 0.0ms w1.4 | 47% 20.0ms w1.4 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.8ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  30.0 ms | rms 11.3 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.3ms w4.1 | 25% 20.8ms w4.1 | 25% 29.2ms w4.1 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.8ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  34.2 ms | rms 12.2 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 12.5ms w4.1 | 25% 20.8ms w4.1 | 25% 33.3ms w4.1 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 11.0ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 1920 px/s (8.0 px per panel refresh, 80 px per film frame), level 0.18
+y=0.1 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 23% 10.6ms w4.1 | 25% 20.8ms w8.3 | 23% 31.5ms w4.1 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 25% 10.6ms w4.1 | 25% 20.8ms w8.3 | 25% 31.5ms w4.1 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 10.9ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  32.1 ms | rms 11.7 ms | 4 lobes: 23% 0.0ms w4.1 | 25% 10.2ms w8.3 | 23% 20.8ms w4.1 | 25% 31.0ms w8.3 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  32.1 ms | rms 11.8 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 10.2ms w8.3 | 25% 20.8ms w4.1 | 25% 31.0ms w8.3 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.9ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 23% 10.6ms w4.1 | 25% 20.8ms w8.3 | 23% 31.5ms w4.1 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 25% 10.7ms w4.1 | 25% 20.8ms w8.3 | 25% 31.5ms w4.1 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 10.9ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.4 | 24% 10.4ms w1.4 | 24% 20.8ms w1.4 | 24% 31.3ms w1.4 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.3 | 25% 20.8ms w4.1 | 25% 29.7ms w8.3 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 23% 0.0ms w5.5 | 24% 10.4ms w5.5 | 24% 20.8ms w5.5 | 24% 31.3ms w5.5 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.3 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.4 | 19% 8.3ms w1.4 | 19% 16.7ms w1.4 | 19% 25.0ms w1.4 | 19% 33.3ms w1.4 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 47% 0.0ms w1.4 | 47% 20.0ms w1.4 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  32.1 ms | rms 11.7 ms | 4 lobes: 23% 0.0ms w4.1 | 25% 10.2ms w8.3 | 23% 20.8ms w4.1 | 25% 31.0ms w8.3 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  32.1 ms | rms 11.8 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 10.2ms w8.3 | 25% 20.8ms w4.1 | 25% 31.0ms w8.3 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  31.4 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w4.1 | 25% 9.9ms w8.3 | 24% 20.8ms w4.1 | 25% 30.7ms w8.3 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 23% 10.6ms w4.1 | 25% 20.8ms w8.3 | 23% 31.5ms w4.1 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  32.9 ms | rms 11.9 ms | 4 lobes: 25% 0.0ms w8.3 | 25% 10.7ms w4.1 | 25% 20.8ms w8.3 | 25% 31.5ms w4.1 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  33.3 ms | rms 12.0 ms | 4 lobes: 25% 0.0ms w8.3 | 24% 10.9ms w4.1 | 25% 20.8ms w8.3 | 24% 31.8ms w4.1 | faint 0%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 1920 px/s (8.0 px per panel refresh, 80 px per film frame), level 0.70
+y=0.1 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  32.9 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.4 | 24% 10.4ms w1.4 | 24% 20.8ms w1.4 | 24% 31.3ms w1.4 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.3 | 25% 20.8ms w4.1 | 25% 29.7ms w8.3 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 23% 0.0ms w5.5 | 24% 10.4ms w5.5 | 24% 20.8ms w5.5 | 24% 31.3ms w5.5 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.3 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.4 | 19% 8.3ms w1.4 | 19% 16.7ms w1.4 | 19% 25.0ms w1.4 | 19% 33.3ms w1.4 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 47% 0.0ms w1.4 | 47% 20.0ms w1.4 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  32.9 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  32.9 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  32.7 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  32.2 ms | rms 11.9 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+
+PROBE 2: eye tracking a pan. Retinal image integrated over one film frame (steady state).
+edge: 10-90% width of a tracked step edge in ms of eye travel (px / speed): the whole spread,
+  repeated images included. bar: a 0.25 px bright line; its retinal image split into lobes (contiguous
+  runs above 5% of the peak). Each lobe: energy share, time position (ms, first lobe = 0) and
+  its own blur (lobe extent minus the bar, in ms). rms = rms duration of the whole line image, ms.
+
+== speed 1920 px/s (8.0 px per panel refresh, 80 px per film frame), level 1.00
+y=0.1 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.1 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.1 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.3 (a) ours, decay .25                        edge  33.7 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.3 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.3 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.5 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.5 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%
+y=0.5 (c) CRT 96 Hz, tau .5 ms                   edge  31.5 ms | rms 11.7 ms | 4 lobes: 24% 0.0ms w1.4 | 24% 10.4ms w1.4 | 24% 20.8ms w1.4 | 24% 31.3ms w1.4 | faint 0%
+y=0.5 (c') CRT 96 Hz, tau .5 ms, on 240 Hz panel edge  30.3 ms | rms 11.4 ms | 4 lobes: 25% 0.0ms w4.1 | 25% 8.8ms w8.3 | 25% 20.8ms w4.1 | 25% 29.7ms w8.3 | faint 0%
+y=0.5 (c'') CRT 96 Hz, tau 2 ms                  edge  32.1 ms | rms 11.8 ms | 4 lobes: 23% 0.0ms w5.5 | 24% 10.4ms w5.5 | 24% 20.8ms w5.5 | 24% 31.3ms w5.5 | faint 0%
+y=0.5 24 fps sample-and-hold                     edge  33.3 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.5 (e) NTSC CRT 60 Hz 3:2, tau .5 ms          edge  33.3 ms | rms 11.8 ms | 5 lobes: 19% 0.0ms w1.4 | 19% 8.3ms w1.4 | 19% 16.7ms w1.4 | 19% 25.0ms w1.4 | 19% 33.3ms w1.4 | faint 0%
+y=0.5 (f) PAL CRT 50 Hz 2:2, tau .5 ms           edge  20.7 ms | rms 10.0 ms | 2 lobes: 47% 0.0ms w1.4 | 47% 20.0ms w1.4 | faint 0%
+y=0.7 (a) ours, decay .25                        edge  33.7 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.7 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.7 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w41.6 | faint 0%
+y=0.9 (a) ours, decay .25                        edge  33.5 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.9 (b) ours, decay 0                          edge  33.3 ms | rms 12.2 ms | 1 lobes: 100% 0.0ms w45.8 | faint 0%
+y=0.9 (a') ours, decay .25, gain .7              edge  32.8 ms | rms 12.0 ms | 1 lobes: 100% 0.0ms w45.7 | faint 0%

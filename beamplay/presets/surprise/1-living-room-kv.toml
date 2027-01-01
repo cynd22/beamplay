@@ -1,0 +1,28 @@
+# why: KV Trinitron with the beam spot: highlights swell, dark lines thin; ~238 nits.
+# Surprise 1: the KV living-room Trinitron, a candidate for "best". The base look's
+# settings (decay 0.25, grille 3, h 0.6) plus the brightness spot: dark lines thin, highlights
+# swell and close the gaps, and the wider beam buys ~238 nits instead of 194.
+white_nits = 238
+output = "DP-1"
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+scanline_fit = "fill"
+mask_size = 3
+mask_strength = 0.7
+phosphor_decay = 0.25
+black_lift = 0.5
+beam_sigma = 0.45
+beam_bloom = 0.25
+beam_h_sigma = 0.6

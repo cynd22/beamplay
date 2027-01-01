@@ -1,0 +1,2 @@
+# Fontconfig retains its process-global font cache at exit (system library).
+leak:libfontconfig.so

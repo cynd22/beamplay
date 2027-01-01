@@ -1,0 +1,38 @@
+# why: WEGA 480 with PAL's 576 lines (a 480-line file is resampled to 576).
+# WEGA 576 (PAL): the WEGA 480 look on an PAL FD
+# Trinitron WEGA (KV-29FX/KV-32FX class) showing 576-line PAL DVDs.
+# pal576 plus the fine aperture-grille pitch, Trinitron phosphors at D65
+# and scan velocity modulation. (Damper wires: off; this realistic detail is intentionally omitted.)
+# User keys (output, audio, display) come from config.toml when used as a shader.
+white_nits = 230
+gain = 1
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 576
+color_profile = "auto"
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.2         # zero let lines show in full dark; 0.2 on the picture only (bars stay PQ 0)
+scanline_fit = "fill"
+mask_type = "mg"         # magenta/green aperture grille: the only type that reaches a 4 px pitch on this panel
+mask_size = 2            # 4 px pair = 0.62 mm: ~720 across a 4:3 tube, a 27-32" Trinitron's grille count
+mask_strength = 0.5      # the defaults' lighter grille
+beam_h_sigma = -1        # auto: round beam spot
+tube_samples = -1        # auto: 720 samples per line (a DVD master)
+halation = 0.025         # faint faceplate halo (guidance 0.02-0.03)
+halation_radius = 0.05   # ring at ~5 % of picture height (faceplate geometry estimate)
+halation_shape = 0.2
+halation_kernel = "ring" # coated faceplate: a ring, not a blob
+halation_spill = true    # glow only outside bright areas, no veil over them
+halation_mask = 0.4      # the glow carries 40 % of the grille
+halation_strobe = true   # flashes with the beam: smoother pans
+diffusion = 0.05         # tight near glow of the glass
+tube_primaries = "trinitron" # Sony Trinitron phosphors
+tube_white_k = 6500      # D65 white (WEGAs shipped bluer, ~9300 K; 6500 keeps the master's white and the full light budget)
+svm = 0.3                # scan velocity modulation, subtle: at an edge the dark side dips and the bright side rises ~5-12 % (no light added)
+svm_width = 2            # the differentiator reaches ~2 samples (~150 ns at 13.5 MHz) each side of an edge

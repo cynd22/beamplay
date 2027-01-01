@@ -1,0 +1,27 @@
+# why: 2000s Sony HD CRT for true-HD film: fullscreen, a bit dimmer, longer decay; ~210 nits.
+# Early-2000s Sony HD CRT (FD Trinitron WEGA, KD-XBR960 class, 1080i tube)
+# showing true-HD film and anime (BD/WEB). Max ~210 nits (HD budget ~247).
+# vs hd: fullscreen (big 34" tube), a bit dimmer (HD CRTs never got
+# LCD-bright), slightly longer decay and more lift (living-room glass).
+# No scanlines: an HD tube didn't show them at 1080 lines, and beamplay skips
+# scanlines above 576 anyway.
+output = "DP-1"
+white_nits = 210
+gain = 1
+width = 2400
+height = 1350
+fullscreen = true
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 0
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.3
+black_lift = 0.8
+scanline_fit = "fill"

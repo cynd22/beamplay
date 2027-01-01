@@ -1,0 +1,14 @@
+=== RUN   TestProbeGPUBeamMatchesCPU
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+    zz_beamprobe_gpu_test.go:20: headless device=AMD Radeon RX 9060 XT (RADV GFX1200)
+GPU vs beamref: decay 0.00 base 0.02: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 2.54e-07 slot
+GPU vs beamref: decay 0.00 base 0.18: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 3.03e-07 slot
+GPU vs beamref: decay 0.00 base 0.70: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 3.25e-07 slot
+GPU vs beamref: decay 0.00 base 0.95: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 2.93e-07 slot
+GPU vs beamref: decay 0.25 base 0.02: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 4.54e-08 slot
+GPU vs beamref: decay 0.25 base 0.18: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 2.89e-07 slot
+GPU vs beamref: decay 0.25 base 0.70: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 3.04e-07 slot
+GPU vs beamref: decay 0.25 base 0.95: 40 refreshes x 2160 rows x 3 ch, max |GPU-CPU| = 2.90e-07 slot
+--- PASS: TestProbeGPUBeamMatchesCPU (0.75s)
+PASS
+ok  	beamplay/internal/gpu	0.781s

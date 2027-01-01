@@ -1,0 +1,14 @@
+[Unit]
+Description=beamplay miss watcher (writes ~/.local/state/beamplay/miss-watch.log)
+
+[Service]
+# Adjust the checkout path in a service override (systemctl --user edit).
+Environment=BEAMPLAY_CHECKOUT=%h/src/beamplay
+ExecStart=/usr/bin/python3 -I ${BEAMPLAY_CHECKOUT}/beamplay/tools/miss_watch.py
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,18 @@
+# why: Only the rolling beam: no scanlines, grille, glow or tube colour. For judging motion.
+# The Blur Busters beam on the plain picture, at the source's own resolution.
+white_nits = 230
+gain = 0.7               # the Blur Busters simulator's own default: shorter flashes, clearer motion
+scanlines = false
+mask = false
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 0
+color_profile = "auto"
+crt_hz = 0
+fph_slew = 0.001
+phosphor_decay = 0
+min_flash = 0
+seam_soften = 0
+black_lift = 0
+halation = 0
+diffusion = 0

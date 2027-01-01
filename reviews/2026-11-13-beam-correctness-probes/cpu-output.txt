@@ -1,0 +1,64 @@
+
+PROBE 1: timing and energy per row, fph 5/2, panel 239.998 Hz, tube 95.9992 Hz, gain 1
+decay  value  | per-field total / ideal (min..max) | centroid - raster time (ms)    | band speed fit residual (ms)  
+0.25   0.02   | 0.999955 .. 1.000000                 | -0.620 .. +1.117                 | max |dev| 1.117
+0.25   0.18   | 0.999944 .. 1.000000                 | -0.584 .. +0.950                 | max |dev| 0.950
+0.25   0.5    | 0.999505 .. 1.000000                 | -0.124 .. +0.223                 | max |dev| 0.223
+0      0.02   | 1.000000 .. 1.000000                 | -1.978 .. +1.977                 | max |dev| 1.978
+0      0.18   | 1.000000 .. 1.000000                 | -1.144 .. +1.143                 | max |dev| 1.144
+0      0.5    | 1.000000 .. 1.000000                 | -0.312 .. +0.312                 | max |dev| 0.312
+
+PROBE 1b: flat field, all fields equal, light over 5 refreshes (2 tube cycles) / ideal, all 2160 rows
+decay 0.25  v 0.02: mean 1.00000  worst row 0.99997 .. 1.00000   per-refresh light 0.000 .. 0.049 slot
+decay 0.25  v 0.18: mean 1.00000  worst row 0.99997 .. 1.00000   per-refresh light 0.001 .. 0.440 slot
+decay 0.25  v 0.5 : mean 0.99997  worst row 0.99972 .. 1.00000   per-refresh light 0.033 .. 1.000 slot
+decay 0.25  v 0.8 : mean 0.99847  worst row 0.99648 .. 0.99956   per-refresh light 0.488 .. 1.000 slot
+decay 0.25  v 1   : mean 0.98792  worst row 0.97916 .. 0.99369   per-refresh light 0.908 .. 1.000 slot
+decay 0     v 0.02: mean 1.00000  worst row 1.00000 .. 1.00000   per-refresh light 0.000 .. 0.050 slot
+decay 0     v 0.18: mean 1.00000  worst row 1.00000 .. 1.00000   per-refresh light 0.000 .. 0.450 slot
+decay 0     v 0.5 : mean 1.00000  worst row 1.00000 .. 1.00000   per-refresh light 0.000 .. 1.000 slot
+decay 0     v 0.8 : mean 1.00000  worst row 1.00000 .. 1.00000   per-refresh light 0.500 .. 1.000 slot
+decay 0     v 1   : mean 1.00000  worst row 1.00000 .. 1.00000   per-refresh light 1.000 .. 1.000 slot
+--- PASS: TestProbe1Timing (0.39s)
+
+PROBE 3: persistence of one flash (one field), gain 1, fph 5/2. 'nominal' = the shader's ideal flash
+shape in continuous time (10-90% energy width); 'on panel' = what the panel shows: refreshes lit
+(>1% of the flash) and effective duration (sum L)^2/sum L^2 x 4.167 ms, min/mean/max over rows.
+decay  value  | nominal ms   | refreshes lit    | effective ms min/mean/max 
+0.25   0.005  | 2.29         | 2..3              | 4.32 / 6.04 / 8.49
+0.25   0.02   | 2.29         | 2..3              | 4.32 / 6.04 / 8.49
+0.25   0.05   | 2.29         | 2..3              | 4.32 / 6.04 / 8.49
+0.25   0.18   | 2.43         | 2..3              | 4.36 / 6.12 / 8.49
+0.25   0.4    | 3.66         | 2..3              | 5.01 / 6.96 / 8.55
+0.25   0.7    | 5.89         | 3..4              | 8.44 / 9.38 / 10.00
+0.25   1      | 8.33         | 3..4              | 11.53 / 12.26 / 12.62
+0      0.005  | 0.04         | 1..2              | 4.17 / 4.20 / 8.23
+0      0.02   | 0.17         | 1..2              | 4.17 / 4.31 / 8.33
+0      0.05   | 0.42         | 1..2              | 4.17 / 4.52 / 8.33
+0      0.18   | 1.50         | 1..2              | 4.17 / 5.45 / 8.33
+0      0.4    | 3.33         | 1..2              | 4.19 / 6.55 / 8.33
+0      0.7    | 5.83         | 2..3              | 8.17 / 9.13 / 9.96
+0      1      | 8.33         | 3..4              | 11.59 / 12.02 / 12.25
+(v is the linear tube-picture value before the grille; 1 = a white scanline centre.
+ At fph 2.5 and v=1 the flash is the whole 10.42 ms tube cycle: four flashes of one
+ film frame then touch, so a full-white pixel is lit for the whole 41.67 ms film frame.)
+--- PASS: TestProbe3Persistence (0.02s)
+
+PROBE 3c: colour timing, decay .25, gain 1, row at mid-height. Light-weighted time centre of each
+channel's flash relative to red, ms; and effective duration per channel, ms.
+colour [1 0.5 0.1] balance 0: centre G-R -2.61 ms, B-R -4.70 ms; duration R 12.27 G 7.27 B 7.86 ms
+colour [1 0.5 0.1] balance 1: centre G-R +0.00 ms, B-R +0.00 ms; duration R 12.27 G 12.27 B 12.27 ms
+colour [1 0.2 0] balance 0: centre G-R -4.13 ms, B-R -83.34 ms; duration R 12.27 G 8.49 B 0.00 ms
+colour [1 0.2 0] balance 1: centre G-R +0.00 ms, B-R -83.34 ms; duration R 12.27 G 12.27 B 0.00 ms
+colour [0.2 0.8 0.05] balance 0: centre G-R +3.16 ms, B-R -0.56 ms; duration R 8.49 G 10.57 B 7.86 ms
+colour [0.2 0.8 0.05] balance 1: centre G-R +0.00 ms, B-R +0.00 ms; duration R 10.57 G 10.57 B 10.57 ms
+colour [0.3 0.3 0.9] balance 0: centre G-R +0.00 ms, B-R +2.88 ms; duration R 7.80 G 7.80 B 11.13 ms
+colour [0.3 0.3 0.9] balance 1: centre G-R +0.00 ms, B-R +0.00 ms; duration R 11.13 G 11.13 B 11.13 ms
+--- PASS: TestProbe3Colour (0.00s)
+
+PROBE 2s: scan skew of a tracked vertical bar (1920 px/s, level .18): retinal centre per row, px
+ours, decay .25        y=0.05 +0.0  y=0.25 -4.0  y=0.50 -8.8  y=0.75 -14.1  y=0.95 -18.1  (ideal raster skew over .9 of height: -18.0 px)
+CRT 96 Hz, tau .5 ms   y=0.05 +0.0  y=0.25 -4.0  y=0.50 -9.0  y=0.75 -14.0  y=0.95 -18.0  (ideal raster skew over .9 of height: -18.0 px)
+--- PASS: TestProbe2Skew (0.93s)
+PASS
+ok  	beamplay/internal/beamref	1.348s

@@ -1,0 +1,11 @@
+{
+  "ev": "hello",
+  "version": 1,
+  "file": "/media/episode.mkv",
+  "duration": 100,
+  "position": 12.5,
+  "presets": [],
+  "preset": 0,
+  "chapters": [],
+  "control_keys": true
+}

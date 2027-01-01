@@ -1,0 +1,59 @@
+# Package that provides each dependency check-deps.sh looks for, per family.
+# Names were checked by installing them on Fedora 45, Ubuntu 26.10, Debian
+# testing and openSUSE Tumbleweed (2026-12-31). "-" means not packaged.
+#
+# dependency       arch                 fedora                    debian                              suse
+go                 go                   golang                    golang-go                           go
+cc                 gcc                  gcc                       gcc                                 gcc
+pkg-config         pkgconf              pkgconf-pkg-config        pkg-config                          pkgconf-pkg-config
+libavformat        ffmpeg               ffmpeg-free-devel         libavformat-dev                     ffmpeg-9-libavformat-devel
+libavcodec         ffmpeg               ffmpeg-free-devel         libavcodec-dev                      ffmpeg-9-libavcodec-devel
+libavutil          ffmpeg               ffmpeg-free-devel         libavutil-dev                       ffmpeg-9-libavutil-devel
+libavfilter        ffmpeg               libavfilter-free-devel    libavfilter-dev                     ffmpeg-9-libavfilter-devel
+libswresample      ffmpeg               ffmpeg-free-devel         libswresample-dev                   ffmpeg-9-libswresample-devel
+libplacebo         libplacebo           libplacebo-devel          libplacebo-dev                      libplacebo-devel
+sdl3               sdl3                 SDL3-devel                libsdl3-dev                         SDL3-devel
+vulkan             vulkan-icd-loader    vulkan-loader-devel       libvulkan-dev                       vulkan-devel
+vulkan-headers     vulkan-headers       vulkan-headers            libvulkan-dev                       vulkan-headers
+wayland-client     wayland              wayland-devel             libwayland-dev                      wayland-devel
+libdrm             libdrm               libdrm-devel              libdrm-dev                          libdrm-devel
+libsystemd         systemd-libs         systemd-devel             libsystemd-dev                      systemd-devel
+libudev            systemd-libs         systemd-devel             libudev-dev                         systemd-devel
+libinput           libinput             libinput-devel            libinput-dev                        libinput-devel
+libseat            seatd                libseat-devel             libseat-dev                         seatd-devel
+libass             libass               libass-devel              libass-dev                          libass-devel
+fontconfig         fontconfig           fontconfig-devel          libfontconfig-dev                   fontconfig-devel
+libc-headers       glibc                glibc-devel               libc6-dev                           glibc-devel
+kernel-headers     linux-api-headers    kernel-headers            linux-libc-dev                      linux-glibc-devel
+ffmpeg             ffmpeg               ffmpeg-free               ffmpeg                              ffmpeg
+clang-format       clang                clang-tools-extra         clang-format                        clang-tools
+kscreen-doctor     libkscreen           libkscreen                libkscreen-bin                      libkscreen6-plugin
+wayland-info       wayland-utils        wayland-utils             wayland-utils                       wayland-utils
+busctl             systemd              systemd                   systemd                             systemd
+xdg-open           xdg-utils            xdg-utils                 xdg-utils                           xdg-utils
+ionice             util-linux           util-linux                util-linux                          util-linux
+objdump            binutils             binutils                  binutils                            binutils
+python3            python               python3                   python3                             python3
+PySide6.QtCore     pyside6              python3-pyside6           python3-pyside6.qtcore              python3-pyside6
+PySide6.QtGui      pyside6              python3-pyside6           python3-pyside6.qtgui               python3-pyside6
+PySide6.QtWidgets  pyside6              python3-pyside6           python3-pyside6.qtwidgets           python3-pyside6
+PySide6.QtQml      pyside6              python3-pyside6           python3-pyside6.qtqml               python3-pyside6
+PySide6.QtQuick    pyside6              python3-pyside6           python3-pyside6.qtquick             python3-pyside6
+PySide6.QtQuickControls2 pyside6        python3-pyside6           python3-pyside6.qtquickcontrols2    python3-pyside6
+PySide6.QtNetwork  pyside6              python3-pyside6           python3-pyside6.qtnetwork           python3-pyside6
+PySide6.QtTest     pyside6              python3-pyside6           python3-pyside6.qttest              python3-pyside6
+shiboken6          shiboken6            python3-shiboken6         python3-pyside6.qtcore                python3-pyside6
+jeepney            python-jeepney       python3-jeepney           python3-jeepney                     python3-jeepney
+numpy              python-numpy         python3-numpy             python3-numpy                       python3-numpy
+PIL                python-pillow        python3-pillow            python3-pil                         python3-Pillow
+elftools           python-pyelftools    python3-pyelftools        python3-pyelftools                  python3-pyelftools
+QtQuick            qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick                 qt6-declarative-imports
+QtQuick/Controls   qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-controls        qt6-declarative-imports
+QtQuick/Layouts    qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-layouts         qt6-declarative-imports
+QtQuick/Dialogs    qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-dialogs         qt6-declarative-imports
+QtQuick/Shapes     qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-shapes          qt6-declarative-imports
+QtQuick/Templates  qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-templates       qt6-declarative-imports
+QtQuick/Window     qt6-declarative      qt6-qtdeclarative         qml6-module-qtquick-window          qt6-declarative-imports
+org/kde/kirigami   kirigami             kf6-kirigami              qml6-module-org-kde-kirigami        kf6-kirigami-imports
+org/kde/desktop    qqc2-desktop-style   kf6-qqc2-desktop-style    qml6-module-org-kde-desktop         kf6-qqc2-desktop-style
+org/kde/layershell layer-shell-qt       layer-shell-qt            qml6-module-org-kde-layershell      layer-shell-qt6-imports

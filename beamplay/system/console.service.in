@@ -1,0 +1,52 @@
+# An on-demand text-console login. The installer fills in one fixed instance.
+[Unit]
+Description=Beamplay console for @USER@ on tty@VT@
+# End a queued start even if a prerequisite is stuck.
+JobTimeoutSec=30s
+# logind registers the console and reports lock and sleep events.
+After=systemd-logind.service
+# Order simultaneous starts after the getty without starting or stopping it.
+After=getty@tty@VT@.service
+
+[Service]
+# Report executable startup failures to the library.
+Type=exec
+# Bound a slow terminal or PAM setup even when the requesting library exits.
+TimeoutStartSec=10s
+# PID 1 selects the ordinary account before executing the player.
+User=@UID@
+# Open the dedicated account and session stack below /etc/pam.d.
+PAMName=@NAME@
+# Register a local text login on exactly this seat and VT.
+Environment=XDG_SEAT=seat0 XDG_VTNR=@VT@ XDG_SESSION_TYPE=tty XDG_SESSION_CLASS=user
+# Never take another process's controlling terminal.
+TTYPath=/dev/tty@VT@
+StandardInput=tty-fail
+# Keep diagnostics available to the installer.
+StandardOutput=journal
+StandardError=journal
+# Reset terminal modes when the helper exits.
+TTYReset=yes
+# Disconnect old terminal descriptors and clear the virtual console on release.
+TTYVHangup=yes
+TTYVTDisallocate=yes
+# Use the same built binary and resources as the library.
+WorkingDirectory=@DIR@
+ExecStart="@BINARY@" kms-host --on-demand
+# SIGTERM goes to the helper. It signals and waits for the player itself,
+# then attempts the return to the desktop. PAM can move the player to a
+# login scope outside this unit, beyond systemd's final group kill.
+KillMode=mixed
+TimeoutStopSec=20s
+# The helper exits when idle. There is no boot target or automatic restart.
+Restart=no
+# A player or decoder cannot acquire privileges by executing another program.
+NoNewPrivileges=yes
+# Neither the helper nor its children need Linux capabilities.
+CapabilityBoundingSet=
+AmbientCapabilities=
+# No ProtectSystem, ProtectKernelTunables, ProtectKernelModules or
+# ProtectControlGroups overrides: ordinary account permissions already
+# restrict system writes here. The unit claims no cgroup sandbox for a PAM login.
+# New logs, sockets and saved progress are private to this account.
+UMask=0077

@@ -1,0 +1,29 @@
+# why: Broadcast monitor in a dim room: ~100 nits, deep blacks, whole picture with crisp, even lines.
+# Sony PVM/BVM broadcast monitor in a dim edit suite, showing 480-line SD
+# (DVD anime, SD film). Max ~100 nits by choice (broadcast reference white is
+# ~80-100 cd/m2 in a dim room), well under the ~194 SD budget.
+# vs sd480: underscan (scanline_fit integer: whole picture, even crisp lines,
+# may leave a border), dimmer with darker blacks (lift 0.1), shorter decay
+# (0.15, nearer P22 green/blue), gain 0.85 for a slightly shorter beam flash,
+# i.e. crisper motion like a well-focused pro tube. color_profile auto gives
+# SMPTE-C for untagged SD, which NTSC-region PVMs were set up for.
+output = "DP-1"
+white_nits = 100
+gain = 0.85
+width = 2400
+height = 1350
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.15
+black_lift = 0.1
+scanline_fit = "integer"

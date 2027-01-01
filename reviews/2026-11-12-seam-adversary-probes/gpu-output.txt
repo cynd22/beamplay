@@ -1,0 +1,16 @@
+=== RUN   TestAdversaryPresetOutput
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+    adversary_gpu_test.go:13: headless device=AMD Radeon RX 9060 XT (RADV GFX1200)
+GPU field level=0.005 centre b=0.0032463074 halo max=0.0001462697982788086
+GPU PRESET level=0.005 fph=2 tau=0 mean=1.298713 row/beam-ideal min=0.999265 max=1.000881 max-error-vs-CPU-beam(includes halo)=0.08811%
+GPU PRESET level=0.005 fph=2 tau=0.25 mean=1.298663 row/beam-ideal min=0.999253 max=1.000740 max-error-vs-CPU-beam(includes halo)=0.07458%
+GPU PRESET level=0.005 fph=5/2 tau=0 mean=1.298713 row/beam-ideal min=0.999304 max=1.000599 max-error-vs-CPU-beam(includes halo)=0.06965%
+GPU PRESET level=0.005 fph=5/2 tau=0.25 mean=1.298706 row/beam-ideal min=0.999610 max=1.000564 max-error-vs-CPU-beam(includes halo)=0.05790%
+GPU field level=1 centre b=0.6489258 halo max=0.029998779296875
+GPU PRESET level=1 fph=2 tau=0 mean=220.064770 row/beam-ideal min=0.999746 max=1.000491 max-error-vs-CPU-beam(includes halo)=0.04910%
+GPU PRESET level=1 fph=2 tau=0.25 mean=219.092127 row/beam-ideal min=0.966353 max=1.000389 max-error-vs-CPU-beam(includes halo)=0.05004%
+GPU PRESET level=1 fph=5/2 tau=0 mean=220.065046 row/beam-ideal min=0.999798 max=1.000352 max-error-vs-CPU-beam(includes halo)=0.03523%
+GPU PRESET level=1 fph=5/2 tau=0.25 mean=219.400298 row/beam-ideal min=0.985882 max=1.000338 max-error-vs-CPU-beam(includes halo)=0.03384%
+--- PASS: TestAdversaryPresetOutput (23.21s)
+PASS
+ok  	beamplay/internal/gpu	23.266s

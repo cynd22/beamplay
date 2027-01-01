@@ -1,0 +1,29 @@
+# why: 15 kHz arcade monitor: 240 lines, thick scanlines with gaps; stylised on DVDs, 60 Hz for 60p.
+# 15 kHz arcade monitor: 240p, thick scanlines with dark gaps between them.
+# For 240p sources (game captures, very low-res material). On 480-line DVD
+# anime it is a stylised look that halves vertical detail (beamplay resamples
+# to 240 lines), not an honest TV look. Max ~190 nits (SD budget ~194;
+# lowered automatically if needed).
+# vs sd480: tube_lines 240, integer fit (8 rows per line at ~1957 physical
+# rows), shorter decay, low lift (dark cabinet, black level set low).
+# crt_hz 0 gives 60 Hz for 60p game footage, 120 for 30p, 96 for film.
+output = "DP-1"
+white_nits = 190
+gain = 1
+width = 2400
+height = 1350
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 240
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.2
+black_lift = 0.3
+scanline_fit = "integer"

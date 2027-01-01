@@ -1,0 +1,6 @@
+# libplacebo versions a film has been played on, on a real display.
+# check-deps.sh warns about any other. Passing tests do not earn a line here:
+# the picture tests draw offscreen, and 7.387.0 passed them all while no film
+# could play. Add a version after a film has played on it, with the date and mode.
+7.360.1  2026-11-27  window and direct
+7.387.0  2026-12-31  window (2 minutes) and direct (4 minutes)

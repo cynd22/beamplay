@@ -1,0 +1,133 @@
+package beamref
+
+import (
+	"beamplay/internal/budget"
+	"beamplay/internal/clock"
+	"beamplay/internal/signal"
+	"fmt"
+	"math"
+	"testing"
+)
+
+const advH = 2160
+
+func advEmit(b, y, tau float64, r clock.Rational, m uint64) float64 {
+	h := History{{b, b, b}, {b, b, b}, {b, b, b}}
+	if tau > 0 {
+		return EmitPhosphor(h, clock.Phase(m, r), y, r.Float64(), 1, tau)[0]
+	}
+	return Emit(h, clock.Phase(m, r), y, r.Float64(), 1)[0]
+}
+func advAvg(b, y, tau float64, r clock.Rational) float64 {
+	s := 0.
+	for m := uint64(0); m < r.Num; m++ {
+		s += advEmit(b, y, tau, r, m)
+	}
+	return s / float64(r.Num)
+}
+func TestAdversaryRows(t *testing.T) {
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2), clock.New(2001, 1000)} {
+		for _, b := range []float64{.005, .8, 1} {
+			for _, tau := range []float64{0, .25} {
+				lo, hi, mean := math.Inf(1), 0., 0.
+				for y := 0; y < advH; y++ {
+					q := advAvg(b, (float64(y)+.5)/advH, tau, r) / b
+					lo = math.Min(lo, q)
+					hi = math.Max(hi, q)
+					mean += q
+				}
+				fmt.Printf("ROWS fph=%s b=%g tau=%g min=%.9f max=%.9f mean=%.9f\n", r, b, tau, lo, hi, mean/advH)
+			}
+		}
+	}
+}
+func TestAdversaryOutput(t *testing.T) {
+	const slot, lift = 372.05, .2
+	var lut [1024]float64
+	for k := range lut {
+		lut[k] = budget.PQDecode(float64(k) / 1023)
+	}
+	capCode := math.Floor(budget.PQEncode(380)*1023-.0001) / 1023
+	r := clock.New(2, 1)
+	for _, b := range []float64{.0005, .0036, .02} {
+		for _, tau := range []float64{0, .25} {
+			mn, mx, mean, one, firstRow := 2., 0., 0., 0., 0.
+			for y := 0; y < advH; y++ {
+				var code [2]float64
+				for m := 0; m < 2; m++ {
+					code[m] = budget.PQEncode(lift + slot*advEmit(b, (float64(y)+.5)/advH, tau, r, uint64(m)))
+				}
+				total, pixel, first := 0., 0., 0.
+				for cyc := 0; cyc < 60; cyc++ {
+					for m := 0; m < 2; m++ {
+						for x := 0; x < 64; x++ {
+							seed := uint32(1000 + cyc*2 + m)
+							h := uint32(x)*1664525 + uint32(y)*1013904223 + seed*747796405
+							h ^= h >> 16
+							h *= 2246822519
+							h ^= h >> 13
+							c := math.Max(0, math.Min(capCode, code[m]+(float64(h&65535)/65535-.5)/1023))
+							v := lut[int(math.Round(c*1023))]
+							total += v
+							if cyc == 0 {
+								first += v
+								if x == 0 {
+									pixel += v
+								}
+							}
+						}
+					}
+				}
+				want := lift + slot*b
+				q := total / (60 * 2 * 64) / want
+				mn = math.Min(mn, q)
+				mx = math.Max(mx, q)
+				mean += q
+				one = math.Max(one, math.Abs(pixel/2/want-1))
+				firstRow = math.Max(firstRow, math.Abs(first/(2*64)/want-1))
+			}
+			fmt.Printf("OUTPUT b=%g tau=%g target=%.6f row64x60 min=%.9f max=%.9f mean=%.9f first-pair max pixel error=%.5f%% row64 error=%.5f%%\n", b, tau, lift+slot*b, mn, mx, mean/advH, 100*one, 100*firstRow)
+		}
+	}
+}
+func advProfile(y int) float64 {
+	lo := float64(y) / 4.5
+	hi := lo + 1/4.5
+	mid := (lo + hi) / 2
+	line := math.Floor(mid)
+	other := line + 1.5
+	if mid-line < .5 {
+		other = line - .5
+	}
+	return signal.Weight(lo, hi, line+.5, 4.5, .32) + signal.Weight(lo, hi, other, 4.5, .32)
+}
+func TestAdversaryPreset(t *testing.T) {
+	scan := signal.Transmission(4.5, .32)
+	b, _ := budget.Compute(budget.Request{WhiteNits: 230, PeakNits: 400, Gain: 1, MaskTransmission: .75, ScanlineTransmission: scan, WhiteLuminance: 1, SteadyNits: .2, SteadyFraction: .025, HaloStrobe: true, HaloMask: .4})
+	fmt.Printf("BUDGET scanT=%.9f white=%.9f slot=%.9f reserve=%.9f haloPeak=%.9f ceiling=%.9f\n", scan, b.WhiteNits, b.SlotNits, b.ReserveNits, b.HaloPeakNits, b.CeilingNits)
+	lo, hi, mean := 2., 0., 0.
+	for y := 0; y < advH; y++ {
+		p := advProfile(y)
+		lo = math.Min(lo, p)
+		hi = math.Max(hi, p)
+		mean += p
+	}
+	fmt.Printf("PROFILE area-integrated two taps periodic range %.9f..%.9f mean %.9f; with diffusion-to-mean approx %.9f..%.9f\n", lo, hi, mean/advH, .95*lo+.05*scan, .95*hi+.05*scan)
+	for _, diff := range []bool{false, true} {
+		for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+			got, want, worst := 0., 0., 1.
+			for y := 0; y < advH; y++ {
+				p := advProfile(y)
+				if diff {
+					p = .95*p + .05*scan
+				}
+				q := advAvg(p, (float64(y)+.5)/advH, .25, r)
+				got += q
+				want += p
+				worst = math.Min(worst, q/p)
+			}
+			fmt.Printf("PRESET tau=.25 fph=%s diffusion-to-mean=%t white/ideal=%.9f worst-row=%.9f beam white=%.6f lift-added=%.6f (halo not included)\n", r, diff, got/want, worst, b.WhiteNits*got/want, .2+b.WhiteNits*got/want)
+		}
+	}
+	fmt.Printf("WIDTH 0-to-100 beam width/L above lift=%.9f rows/nit;10-to-90=%.9f; tau=.25 fph2 10-to-90=%.9f fph2.5=%.9f; equivalent beam nits=%.9f\n", 2160/(.75*b.SlotNits), .8*2160/(.75*b.SlotNits), 2160*.25*math.Log(9)/2, 2160*.25*math.Log(9)/2.5, .75*b.SlotNits*.25/2)
+}

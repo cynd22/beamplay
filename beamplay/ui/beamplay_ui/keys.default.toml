@@ -1,0 +1,91 @@
+# beamplay control-mode key bindings (defaults).
+#
+# Copy any line to $XDG_CONFIG_HOME/beamplay/keys.toml and change it. An action
+# you list there replaces these defaults for that action; a key you give to one
+# action is taken from whichever default action had it. Modifiers: Shift, Ctrl,
+# Alt, Meta, written "Shift+Left". Key names are SDL's ("Space", "Left",
+# "PageUp", "Return"/"Enter", "Backspace", "[", "A").
+
+pause = ["Space"]
+seek_back = ["Left"]                 # -10 s (the steps: Settings > Hotkeys > Steps)
+seek_forward = ["Right"]             # +10 s
+seek_back_big = ["Shift+Left"]       # -60 s
+seek_forward_big = ["Shift+Right"]   # +60 s
+volume_up = ["Up"]                   # +5 %
+volume_down = ["Down"]
+mute = ["M"]
+audio_offset_down = ["["]            # -10 ms
+audio_offset_up = ["]"]              # +10 ms
+audio_offset_down_big = ["Shift+["]  # -100 ms ("{" counts as Shift+[)
+audio_offset_up_big = ["Shift+]"]    # +100 ms
+audio_offset_reset = ["\\"]          # back to the device's own offset (drops the folder's correction)
+audio_track_next = ["A"]
+sub_track_next = ["S"]               # cycles through "off" too
+beam = ["B"]
+show_bar = ["F", "Tab"]
+screenshot = ["Ctrl+S"]             # clean source frame to Pictures/beamplay
+skip_opening = ["Ctrl+K"]           # next chapter within 3 min, else +90 s
+chapter_prev = ["PageUp"]
+chapter_next = ["PageDown"]
+next_item = ["Enter"]                # only at the end of a file
+playlist_next = ["N"]                # next playlist item, any time
+playlist_prev = ["Shift+N"]          # previous playlist item; 3 s or more in: this one's start
+context_menu = ["Menu", "C"]         # the fullscreen right-click menu
+show_library = ["L"]                 # back to the library (like Esc)
+back = ["Esc"]                       # closes the menu, else back to the library (the player quits at the spot); Esc is fixed here
+details = ["/", "F1"]                # timing and file details; again closes them
+tune_mode = ["T"]                    # the shader-tuning keys below work only in tune mode
+
+# File actions: the library window's File menu and the fullscreen menu. From
+# fullscreen they go back to the library and open the dialog there.
+open_file = ["Ctrl+O"]               # one file (queued with the rest of its folder)
+open_files = ["Ctrl+Shift+F"]        # several files, exactly those
+open_folder = ["Ctrl+D"]             # a whole folder, natural order
+add_to_playlist = ["Ctrl+Shift+A"]
+settings = ["Ctrl+,"]
+quit = ["Ctrl+Q"]                    # quits; asks first if the look has unsaved tuning
+
+# Shaders (picture presets; presets/suggested.toml). They work in tune mode
+# too (it only uses letters). "," / "." step through Custom, then every
+# Suggested one (wrapping), 1-9 pick suggested #1-9, 0 goes back to the
+# default shader. A key for one shader (unbound by default; Settings →
+# Hotkeys → Keys for one shader) is written quoted, by its file under the
+# custom shaders dir or presets/, without .toml; a rename keeps it:
+#   "shader:custom/anime/soft" = ["Ctrl+1"]
+#   "shader:base/look/trinitron-all" = ["F5"]
+#   "shader:config" = ["F6"]             # My config (config.toml)
+shader_prev = [","]
+shader_next = ["."]
+shader_1 = ["1"]
+shader_2 = ["2"]
+shader_3 = ["3"]
+shader_4 = ["4"]
+shader_5 = ["5"]
+shader_6 = ["6"]
+shader_7 = ["7"]
+shader_8 = ["8"]
+shader_9 = ["9"]
+shader_default = ["0"]
+
+# Tune mode only (tune.go codes 1-18). Q/A W/S E/D R/G Y/H U/J I/K O/L are
+# up/down pairs. Grille size's "up" is R, not T, because T leaves tune mode.
+tune_beam_width_up = ["Q"]
+tune_beam_width_down = ["A"]
+tune_beam_bloom_up = ["W"]
+tune_beam_bloom_down = ["S"]
+tune_h_softness_up = ["E"]
+tune_h_softness_down = ["D"]
+tune_grille_size_up = ["R"]
+tune_grille_size_down = ["G"]
+tune_grille_strength_up = ["Y"]
+tune_grille_strength_down = ["H"]
+tune_phosphor_decay_up = ["U"]
+tune_phosphor_decay_down = ["J"]
+tune_black_lift_up = ["I"]
+tune_black_lift_down = ["K"]
+tune_white_nits_up = ["O"]
+tune_white_nits_down = ["L"]
+tune_flash_balance_up = ["X"]        # colour-balanced flash: 0, 0.5, 1 (flash_balance)
+tune_flash_balance_down = ["Z"]
+tune_save = ["P"]
+tune_reset = ["Backspace"]

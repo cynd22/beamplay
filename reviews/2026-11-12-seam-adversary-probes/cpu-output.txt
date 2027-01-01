@@ -1,0 +1,39 @@
+=== RUN   TestAdversaryRows
+ROWS fph=2 b=0.005 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2 b=0.005 tau=0.25 min=0.999665158 max=0.999999887 mean=0.999958081
+ROWS fph=2 b=0.8 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2 b=0.8 tau=0.25 min=0.988416225 max=0.999995784 mean=0.997325013
+ROWS fph=2 b=1 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2 b=1 tau=0.25 min=0.954100148 max=0.999964962 mean=0.985027987
+ROWS fph=5/2 b=0.005 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=5/2 b=0.005 tau=0.25 min=0.999974288 max=0.999999999 mean=0.999997423
+ROWS fph=5/2 b=0.8 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=5/2 b=0.8 tau=0.25 min=0.996475355 max=0.999563816 mean=0.998470516
+ROWS fph=5/2 b=1 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=5/2 b=1 tau=0.25 min=0.979164960 max=0.993691848 mean=0.987923893
+ROWS fph=2001/1000 b=0.005 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2001/1000 b=0.005 tau=0.25 min=0.999917987 max=0.999999972 mean=0.999989738
+ROWS fph=2001/1000 b=0.8 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2001/1000 b=0.8 tau=0.25 min=0.997043469 max=0.997662873 mean=0.997468348
+ROWS fph=2001/1000 b=1 tau=0 min=1.000000000 max=1.000000000 mean=1.000000000
+ROWS fph=2001/1000 b=1 tau=0.25 min=0.984889654 max=0.985377405 mean=0.985130391
+--- PASS: TestAdversaryRows (9.98s)
+=== RUN   TestAdversaryOutput
+OUTPUT b=0.0005 tau=0 target=0.386025 row64x60 min=0.999672820 max=1.000517698 mean=1.000035982 first-pair max pixel error=1.57037% row64 error=0.31239%
+OUTPUT b=0.0005 tau=0.25 target=0.386025 row64x60 min=0.999624495 max=1.000453504 mean=1.000017167 first-pair max pixel error=2.09666% row64 error=0.39949%
+OUTPUT b=0.0036 tau=0 target=1.539380 row64x60 min=0.999648355 max=1.000398073 mean=1.000027706 first-pair max pixel error=1.05911% row64 error=0.33625%
+OUTPUT b=0.0036 tau=0.25 target=1.539380 row64x60 min=0.999556130 max=1.000385288 mean=0.999983201 first-pair max pixel error=1.52612% row64 error=0.26261%
+OUTPUT b=0.02 tau=0 target=7.641000 row64x60 min=0.999722411 max=1.000331952 mean=1.000014863 first-pair max pixel error=0.94203% row64 error=0.25635%
+OUTPUT b=0.02 tau=0.25 target=7.641000 row64x60 min=0.999593562 max=1.000283157 mean=0.999972943 first-pair max pixel error=1.18559% row64 error=0.19164%
+--- PASS: TestAdversaryOutput (2.69s)
+=== RUN   TestAdversaryPreset
+BUDGET scanT=0.788515533 white=220.024795030 slot=372.048971999 reserve=5.500619876 haloPeak=7.751028001 ceiling=380.000000000
+PROFILE area-integrated two taps periodic range 0.597677001..0.966403368 mean 0.788515533; with diffusion-to-mean approx 0.607218928..0.957508976
+PRESET tau=.25 fph=2 diffusion-to-mean=false white/ideal=0.995266263 worst-row=0.963966272 beam white=218.983256 lift-added=219.183256 (halo not included)
+PRESET tau=.25 fph=5/2 diffusion-to-mean=false white/ideal=0.996711648 worst-row=0.984734665 beam white=219.301276 lift-added=219.501276 (halo not included)
+PRESET tau=.25 fph=2 diffusion-to-mean=true white/ideal=0.995552393 worst-row=0.966129431 beam white=219.046211 lift-added=219.246211 (halo not included)
+PRESET tau=.25 fph=5/2 diffusion-to-mean=true white/ideal=0.996962827 worst-row=0.985904059 beam white=219.356542 lift-added=219.556542 (halo not included)
+WIDTH 0-to-100 beam width/L above lift=7.740916430 rows/nit;10-to-90=6.192733144; tau=.25 fph2 10-to-90=593.250635881 fph2.5=474.600508705; equivalent beam nits=34.879591125
+--- PASS: TestAdversaryPreset (0.02s)
+PASS
+ok  	beamplay/internal/beamref	12.691s

@@ -1,0 +1,139 @@
+== A. steady flat field, time-averaged light (slots) by rate: mean over rows, and min/max row relative to b*gain
+fph 2         tau 0    b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.5    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.7    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.8    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.9    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 0.95   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0    b 1      mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2         tau 0.25 b 0.005  mean 0.99996  min-row 0.99967  max-row 1.00000
+fph 2         tau 0.25 b 0.05   mean 0.99996  min-row 0.99967  max-row 1.00000
+fph 2         tau 0.25 b 0.2    mean 0.99995  min-row 0.99962  max-row 1.00000
+fph 2         tau 0.25 b 0.5    mean 0.99979  min-row 0.99832  max-row 1.00000
+fph 2         tau 0.25 b 0.7    mean 0.99886  min-row 0.99405  max-row 1.00000
+fph 2         tau 0.25 b 0.8    mean 0.99733  min-row 0.98842  max-row 1.00000
+fph 2         tau 0.25 b 0.9    mean 0.99404  min-row 0.97708  max-row 0.99999
+fph 2         tau 0.25 b 0.95   mean 0.99090  min-row 0.96761  max-row 0.99998
+fph 2         tau 0.25 b 1      mean 0.98503  min-row 0.95410  max-row 0.99996
+fph 2001/1000 tau 0    b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.5    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.7    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.8    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.9    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 0.95   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0    b 1      mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 2001/1000 tau 0.25 b 0.005  mean 0.99999  min-row 0.99992  max-row 1.00000
+fph 2001/1000 tau 0.25 b 0.05   mean 0.99999  min-row 0.99992  max-row 1.00000
+fph 2001/1000 tau 0.25 b 0.2    mean 0.99999  min-row 0.99991  max-row 1.00000
+fph 2001/1000 tau 0.25 b 0.5    mean 0.99995  min-row 0.99960  max-row 1.00000
+fph 2001/1000 tau 0.25 b 0.7    mean 0.99907  min-row 0.99852  max-row 0.99922
+fph 2001/1000 tau 0.25 b 0.8    mean 0.99747  min-row 0.99704  max-row 0.99766
+fph 2001/1000 tau 0.25 b 0.9    mean 0.99414  min-row 0.99382  max-row 0.99437
+fph 2001/1000 tau 0.25 b 0.95   mean 0.99100  min-row 0.99072  max-row 0.99124
+fph 2001/1000 tau 0.25 b 1      mean 0.98513  min-row 0.98489  max-row 0.98538
+fph 5/2       tau 0    b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.5    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.7    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.8    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.9    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 0.95   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0    b 1      mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 5/2       tau 0.25 b 0.005  mean 1.00000  min-row 0.99997  max-row 1.00000
+fph 5/2       tau 0.25 b 0.05   mean 1.00000  min-row 0.99997  max-row 1.00000
+fph 5/2       tau 0.25 b 0.2    mean 1.00000  min-row 0.99997  max-row 1.00000
+fph 5/2       tau 0.25 b 0.5    mean 0.99997  min-row 0.99972  max-row 1.00000
+fph 5/2       tau 0.25 b 0.7    mean 0.99940  min-row 0.99852  max-row 0.99982
+fph 5/2       tau 0.25 b 0.8    mean 0.99847  min-row 0.99648  max-row 0.99956
+fph 5/2       tau 0.25 b 0.9    mean 0.99605  min-row 0.99148  max-row 0.99867
+fph 5/2       tau 0.25 b 0.95   mean 0.99342  min-row 0.98670  max-row 0.99762
+fph 5/2       tau 0.25 b 1      mean 0.98792  min-row 0.97916  max-row 0.99369
+fph 12/5      tau 0    b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.5    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.7    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.8    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.9    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 0.95   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0    b 1      mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 12/5      tau 0.25 b 0.005  mean 1.00000  min-row 0.99998  max-row 1.00000
+fph 12/5      tau 0.25 b 0.05   mean 1.00000  min-row 0.99998  max-row 1.00000
+fph 12/5      tau 0.25 b 0.2    mean 1.00000  min-row 0.99997  max-row 1.00000
+fph 12/5      tau 0.25 b 0.5    mean 0.99998  min-row 0.99978  max-row 1.00000
+fph 12/5      tau 0.25 b 0.7    mean 0.99932  min-row 0.99891  max-row 0.99960
+fph 12/5      tau 0.25 b 0.8    mean 0.99829  min-row 0.99750  max-row 0.99891
+fph 12/5      tau 0.25 b 0.9    mean 0.99572  min-row 0.99420  max-row 0.99704
+fph 12/5      tau 0.25 b 0.95   mean 0.99300  min-row 0.99112  max-row 0.99468
+fph 12/5      tau 0.25 b 1      mean 0.98743  min-row 0.98628  max-row 0.98803
+fph 10/3      tau 0    b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.5    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.7    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.8    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.9    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 0.95   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0    b 1      mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0.25 b 0.005  mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0.25 b 0.05   mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0.25 b 0.2    mean 1.00000  min-row 1.00000  max-row 1.00000
+fph 10/3      tau 0.25 b 0.5    mean 0.99999  min-row 0.99997  max-row 0.99999
+fph 10/3      tau 0.25 b 0.7    mean 0.99982  min-row 0.99968  max-row 0.99992
+fph 10/3      tau 0.25 b 0.8    mean 0.99941  min-row 0.99894  max-row 0.99971
+fph 10/3      tau 0.25 b 0.9    mean 0.99791  min-row 0.99642  max-row 0.99895
+fph 10/3      tau 0.25 b 0.95   mean 0.99592  min-row 0.99339  max-row 0.99779
+fph 10/3      tau 0.25 b 1      mean 0.99093  min-row 0.98778  max-row 0.99281
+== B. loss profile down the screen, full white flat (b=1 gain 1), tau .25: relative light per row
+fph 2 b 1: y0.0005=0.9552 y0.01=0.9611 y0.02=0.9670 y0.04=0.9778 y0.06=0.9870 y0.08=0.9944 y0.1=0.9995 y0.125=0.9977 y0.15=0.9972 y0.2=0.9958 y0.25=0.9938 y0.3=0.9907 y0.35=0.9861 y0.4=0.9793 y0.45=0.9692 y0.48=0.9608 y0.4995=0.9542 y0.5005=0.9543 y0.52=0.9660 y0.55=0.9814 y0.6=0.9977
+fph 2 b 0.9: y0.0005=0.9779 y0.01=0.9867 y0.02=0.9958 y0.04=1.0000 y0.06=1.0000 y0.08=1.0000 y0.1=1.0000 y0.125=1.0000 y0.15=1.0000 y0.2=1.0000 y0.25=0.9969 y0.3=0.9954 y0.35=0.9931 y0.4=0.9897 y0.45=0.9846 y0.48=0.9804 y0.4995=0.9771 y0.5005=0.9775 y0.52=0.9953 y0.55=0.9994 y0.6=0.9991
+fph 2 b 0.8: y0.0005=0.9892 y0.01=1.0000 y0.02=1.0000 y0.04=1.0000 y0.06=1.0000 y0.08=1.0000 y0.1=1.0000 y0.125=1.0000 y0.15=1.0000 y0.2=1.0000 y0.25=1.0000 y0.3=1.0000 y0.35=0.9965 y0.4=0.9948 y0.45=0.9922 y0.48=0.9901 y0.4995=0.9884 y0.5005=0.9890 y0.52=0.9998 y0.55=0.9997 y0.6=0.9995
+fph 5/2 b 1: y0.0005=0.9793 y0.01=0.9820 y0.02=0.9846 y0.04=0.9889 y0.06=0.9920 y0.08=0.9936 y0.1=0.9923 y0.125=0.9902 y0.15=0.9874 y0.2=0.9792 y0.25=0.9906 y0.3=0.9923 y0.35=0.9873 y0.4=0.9791 y0.45=0.9906 y0.48=0.9935 y0.4995=0.9924 y0.5005=0.9923 y0.52=0.9906 y0.55=0.9873 y0.6=0.9791
+fph 5/2 b 0.9: y0.0005=0.9917 y0.01=0.9961 y0.02=0.9986 y0.04=0.9983 y0.06=0.9979 y0.08=0.9975 y0.1=0.9969 y0.125=0.9960 y0.15=0.9949 y0.2=0.9915 y0.25=0.9981 y0.3=0.9969 y0.35=0.9949 y0.4=0.9915 y0.45=0.9981 y0.48=0.9974 y0.4995=0.9969 y0.5005=0.9968 y0.52=0.9962 y0.55=0.9948 y0.6=0.9915
+fph 5/2 b 0.8: y0.0005=0.9968 y0.01=0.9995 y0.02=0.9995 y0.04=0.9994 y0.06=0.9992 y0.08=0.9991 y0.1=0.9987 y0.125=0.9984 y0.15=0.9979 y0.2=0.9965 y0.25=0.9993 y0.3=0.9987 y0.35=0.9979 y0.4=0.9965 y0.45=0.9993 y0.48=0.9991 y0.4995=0.9987 y0.5005=0.9987 y0.52=0.9984 y0.55=0.9979 y0.6=0.9965
+fph 2 b 1: rows below 0.99: 1124, below 0.975: 484 of 2160; min 0.9541
+fph 2 b 0.9: rows below 0.99: 508, below 0.975: 0 of 2160; min 0.9771
+fph 5/2 b 1: rows below 0.99: 1293, below 0.975: 0 of 2160; min 0.9792
+fph 5/2 b 0.9: rows below 0.99: 0, below 0.975: 0 of 2160; min 0.9915
+== B2. the same with gain 0.7 and 0.85 (b=1): mean and min row
+fph 2 gain 0.7: mean 0.99886 min 0.99405
+fph 2 gain 0.85: mean 0.99601 min 0.98374
+fph 5/2 gain 0.7: mean 0.99940 min 0.99852
+fph 5/2 gain 0.85: mean 0.99756 min 0.99453
+== C. hand-off (band edge) 10-90 % height in rows of 2160, one refresh of a steady flat field
+fph 2    b 0.005 tau 0   : peak 0.0100 slot; edge up    9 rows, edge down    9 rows; predicted decay-0 zone 0.8*b*H = 9; max row step/peak 0.0926
+fph 2    b 0.005 tau 0.25: peak 0.0098 slot; edge up  594 rows, edge down  553 rows; predicted decay-0 zone 0.8*b*H = 9; max row step/peak 0.0037
+fph 2    b 0.02  tau 0   : peak 0.0400 slot; edge up   35 rows, edge down   35 rows; predicted decay-0 zone 0.8*b*H = 35; max row step/peak 0.0231
+fph 2    b 0.02  tau 0.25: peak 0.0393 slot; edge up  594 rows, edge down  553 rows; predicted decay-0 zone 0.8*b*H = 35; max row step/peak 0.0037
+fph 2    b 0.1   tau 0   : peak 0.2000 slot; edge up  172 rows, edge down  172 rows; predicted decay-0 zone 0.8*b*H = 173; max row step/peak 0.0046
+fph 2    b 0.1   tau 0.25: peak 0.1964 slot; edge up  594 rows, edge down  553 rows; predicted decay-0 zone 0.8*b*H = 173; max row step/peak 0.0037
+fph 2    b 0.3   tau 0   : peak 0.6000 slot; edge up  518 rows, edge down  518 rows; predicted decay-0 zone 0.8*b*H = 518; max row step/peak 0.0015
+fph 2    b 0.3   tau 0.25: peak 0.5817 slot; edge up  700 rows, edge down  647 rows; predicted decay-0 zone 0.8*b*H = 518; max row step/peak 0.0016
+fph 2    b 0.5   tau 0   : peak 0.9995 slot; edge up  864 rows, edge down  864 rows; predicted decay-0 zone 0.8*b*H = 864; max row step/peak 0.0009
+fph 2    b 0.5   tau 0.25: peak 0.9095 slot; edge up  941 rows, edge down  891 rows; predicted decay-0 zone 0.8*b*H = 864; max row step/peak 0.0010
+fph 5/2  b 0.005 tau 0   : peak 0.0125 slot; edge up    9 rows, edge down    9 rows; predicted decay-0 zone 0.8*b*H = 9; max row step/peak 0.0926
+fph 5/2  b 0.005 tau 0.25: peak 0.0123 slot; edge up  474 rows, edge down  442 rows; predicted decay-0 zone 0.8*b*H = 9; max row step/peak 0.0047
+fph 5/2  b 0.02  tau 0   : peak 0.0500 slot; edge up   35 rows, edge down   35 rows; predicted decay-0 zone 0.8*b*H = 35; max row step/peak 0.0231
+fph 5/2  b 0.02  tau 0.25: peak 0.0491 slot; edge up  474 rows, edge down  442 rows; predicted decay-0 zone 0.8*b*H = 35; max row step/peak 0.0047
+fph 5/2  b 0.1   tau 0   : peak 0.2500 slot; edge up  172 rows, edge down  172 rows; predicted decay-0 zone 0.8*b*H = 173; max row step/peak 0.0046
+fph 5/2  b 0.1   tau 0.25: peak 0.2454 slot; edge up  474 rows, edge down  442 rows; predicted decay-0 zone 0.8*b*H = 173; max row step/peak 0.0047
+fph 5/2  b 0.3   tau 0   : peak 0.7500 slot; edge up  518 rows, edge down  518 rows; predicted decay-0 zone 0.8*b*H = 518; max row step/peak 0.0015
+fph 5/2  b 0.3   tau 0.25: peak 0.7162 slot; edge up  628 rows, edge down  559 rows; predicted decay-0 zone 0.8*b*H = 518; max row step/peak 0.0016
+fph 5/2  b 0.5   tau 0   : peak 1.0000 slot; edge up  692 rows, edge down  692 rows; predicted decay-0 zone 0.8*b*H = 864; max row step/peak 0.0012
+fph 5/2  b 0.5   tau 0.25: peak 1.0000 slot; edge up  831 rows, edge down  712 rows; predicted decay-0 zone 0.8*b*H = 864; max row step/peak 0.0012
+== D. per-row share of a dim flash shown in the EARLIER of the two refreshes at the fph 2 hand-off (y=0.5), rows relative to the boundary row
+b 0.005 tau 0   : -600:1.000 -300:1.000 -150:1.000 -60:1.000 -30:1.000 -10:0.880 -4:0.324 -1:0.046 +0:0.000 +1:0.000 +4:0.000 +10:0.000 +30:0.000
+b 0.005 tau 0.25: -600:0.893 -300:0.676 -150:0.436 -60:0.212 -30:0.120 -10:0.052 -4:0.031 -1:0.020 +0:0.018 +1:0.018 +4:0.018 +10:0.019 +30:0.020
+b 0.02  tau 0   : -600:1.000 -300:1.000 -150:1.000 -60:1.000 -30:0.683 -10:0.220 -4:0.081 -1:0.012 +0:0.000 +1:0.000 +4:0.000 +10:0.000 +30:0.000
+b 0.02  tau 0.25: -600:0.893 -300:0.676 -150:0.436 -60:0.212 -30:0.120 -10:0.052 -4:0.031 -1:0.020 +0:0.018 +1:0.018 +4:0.018 +10:0.019 +30:0.020
+b 0.1   tau 0   : -600:1.000 -300:1.000 -150:0.692 -60:0.275 -30:0.137 -10:0.044 -4:0.016 -1:0.002 +0:0.000 +1:0.000 +4:0.000 +10:0.000 +30:0.000
+b 0.1   tau 0.25: -600:0.893 -300:0.676 -150:0.436 -60:0.212 -30:0.120 -10:0.052 -4:0.031 -1:0.020 +0:0.018 +1:0.018 +4:0.018 +10:0.019 +30:0.020
+b 0.5   tau 0   : -600:0.555 -300:0.277 -150:0.138 -60:0.055 -30:0.027 -10:0.009 -4:0.003 -1:0.000 +0:0.000 +1:0.001 +4:0.004 +10:0.010 +30:0.028
+b 0.5   tau 0.25: -600:0.565 -300:0.307 -150:0.190 -60:0.128 -30:0.108 -10:0.096 -4:0.092 -1:0.091 +0:0.090 +1:0.091 +4:0.092 +10:0.094 +30:0.101
+PASS
+ok  	beamplay/internal/beamref	3.387s

@@ -1,0 +1,31 @@
+# why: Late-90s 100 Hz PAL Trinitron: 576 lines, PAL colour, 100 Hz for 25p (96 for 24p).
+# Late-90s "100 Hz" Trinitron (PAL KV series with
+# field doubling) showing 576-line PAL DVDs (25p anime and film).
+# Max ~180 nits (SD scanline budget ~194).
+# vs sd480: tube_lines 576, PAL/EBU colour for untagged files, and
+# crt_hz 100: for 25p that is 4 flashes per frame (fph 12/5), the 100 Hz
+# sets' fix for 50 Hz PAL flicker. 24p film snaps to the nearest cadence,
+# 96 Hz. An NTSC (480-line) disc is resampled to 576 lines, like a DVD
+# player set to PAL output; if untagged it also gets the PAL set's
+# EBU primaries (as the real TV would show it, the matrix is 601 either
+# way). Use sd480 or trinitron-tv for SMPTE-C colour on NTSC discs.
+output = "DP-1"
+white_nits = 180
+gain = 1
+width = 2400
+height = 1350
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 576
+color_profile = "pal"
+audio_offset_seconds = 0
+crt_hz = 100
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.8
+scanline_fit = "fill"

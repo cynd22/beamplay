@@ -1,0 +1,9 @@
+{
+  "ev": "mouse",
+  "kind": "wheel",
+  "x": 100,
+  "y": 200,
+  "button": 0,
+  "dx": 0,
+  "dy": -1
+}

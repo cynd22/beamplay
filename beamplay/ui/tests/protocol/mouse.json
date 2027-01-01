@@ -1,0 +1,10 @@
+{
+  "ev": "mouse",
+  "kind": "down",
+  "x": 100,
+  "y": 200,
+  "button": 1,
+  "dx": 0,
+  "dy": 0,
+  "timestamp_ns": 123456789
+}

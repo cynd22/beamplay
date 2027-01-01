@@ -1,0 +1,1046 @@
+{
+  "sections": [
+    [
+      "playback",
+      "Playback",
+      [
+        [
+          "present_queue",
+          "Present queue",
+          "int",
+          {
+            "min": 1,
+            "max": 6,
+            "unit": "frames",
+            "help": "Lower values shorten picture delay. Try 1 or 2 in direct mode. The desktop usually needs 3"
+          }
+        ]
+      ]
+    ],
+    [
+      "picture",
+      "Picture",
+      []
+    ],
+    [
+      "audio",
+      "Audio",
+      [
+        [
+          "audio_lang",
+          "Audio language",
+          "text",
+          {
+            "help": "Comma-separated ISO 639 preference, e.g. jpn,ja; else the file's default track"
+          }
+        ],
+        [
+          "audio_offset_seconds",
+          "Default audio offset",
+          "float",
+          {
+            "min": -10,
+            "max": 10,
+            "step": 0.01,
+            "unit": "s",
+            "help": "Signed latency for every device without its own offset below"
+          }
+        ],
+        [
+          "volume",
+          "Volume",
+          "float",
+          {
+            "min": 0,
+            "max": 1.0,
+            "step": 0.05,
+            "help": "1.0 = unity, the most"
+          }
+        ],
+        [
+          "audio_drift_correction",
+          "Correct slow A/V drift",
+          "bool",
+          {
+            "help": "Speeds the sound up or down by at most 0.02 %, slowly, so lip sync stays put over a long film. Takes effect at the next start."
+          }
+        ]
+      ]
+    ],
+    [
+      "subtitles",
+      "Subtitles",
+      [
+        [
+          "subtitle_style",
+          "Subtitle style",
+          "enum",
+          {
+            "options": [
+              "file",
+              "fansub90s"
+            ],
+            "help": "File styling, or pale yellow 1990s fansub dialogue. Takes effect at the next player start."
+          }
+        ],
+        [
+          "subtitle_font",
+          "Fansub font families",
+          "text",
+          {
+            "help": "Comma-separated system families in preference order; generic sans is the fallback. Takes effect at the next player start."
+          }
+        ]
+      ]
+    ],
+    [
+      "display",
+      "Display",
+      [
+        [
+          "reference_nits",
+          "SDR reference",
+          "float",
+          {
+            "min": 0,
+            "unit": "nits",
+            "help": "0 = from the live probe"
+          }
+        ],
+        [
+          "peak_nits",
+          "Peak",
+          "float",
+          {
+            "min": 0,
+            "unit": "nits",
+            "help": "0 = from the live probe"
+          }
+        ],
+        [
+          "nominal_hz",
+          "Nominal refresh",
+          "float",
+          {
+            "min": 0,
+            "unit": "Hz",
+            "help": "0 = from the live probe"
+          }
+        ]
+      ]
+    ],
+    [
+      "window",
+      "Window (plain beamplay play only)",
+      [
+        [
+          "fullscreen",
+          "Fullscreen",
+          "bool",
+          {
+            "help": "Whether `beamplay play` opens fullscreen. The library always starts the player fullscreen, whatever this says."
+          }
+        ],
+        [
+          "width",
+          "Window width",
+          "int",
+          {
+            "min": 1,
+            "max": 16384,
+            "unit": "px",
+            "help": "`beamplay play` without fullscreen (and its windowed `fullscreen off`). Unused by the library."
+          }
+        ],
+        [
+          "height",
+          "Window height",
+          "int",
+          {
+            "min": 1,
+            "max": 16384,
+            "unit": "px",
+            "help": "Same. Without a config.toml, `beamplay play` opens 1280\u00d7720."
+          }
+        ]
+      ]
+    ]
+  ],
+  "groups": [
+    [
+      "beam",
+      "Beam and brightness",
+      "",
+      [
+        [
+          "white_nits",
+          "White",
+          "float",
+          {
+            "min": 1,
+            "unit": "nits",
+            "help": "Average picture white; the budget lowers it to fit the panel. Above 0"
+          }
+        ],
+        [
+          "gain",
+          "Gain",
+          "float",
+          {
+            "min": 0.01,
+            "max": 1,
+            "step": 0.05,
+            "help": "Beam brightness vs blur (Blur Busters GAIN_VS_BLUR), above 0 and up to 1"
+          }
+        ],
+        [
+          "phosphor_decay",
+          "Phosphor decay",
+          "float",
+          {
+            "min": 0,
+            "max": 0.5,
+            "step": 0.05,
+            "unit": "refreshes",
+            "help": "Phosphor-like fade after each flash, 0-0.5 (presets use 0.25)"
+          }
+        ],
+        [
+          "flash_balance",
+          "Flash balance",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.5,
+            "help": "Experimental: gives a pixel's three colour channels the same flash timing, so moving saturated colours do not fringe. 0 = off, 1 = fully balanced"
+          }
+        ],
+        [
+          "black_lift",
+          "Black lift",
+          "float",
+          {
+            "min": 0,
+            "max": 5,
+            "step": 0.1,
+            "unit": "nits",
+            "help": "Steady light added inside the picture, like CRT glass, 0-5 (the default shaders use 0.2). Letterbox bars stay black"
+          }
+        ],
+        [
+          "beam_sigma",
+          "Beam width",
+          "float",
+          {
+            "min": 0.01,
+            "max": 0.5,
+            "step": 0.01,
+            "unit": "lines",
+            "help": "Scanline beam width for white, up to 0.5 lines"
+          }
+        ],
+        [
+          "beam_bloom",
+          "Beam bloom",
+          "float",
+          {
+            "min": 0,
+            "step": 0.01,
+            "unit": "lines",
+            "help": "Above 0 narrows dark lines to beam width minus bloom (bright lines swell); 0 to beam width \u2212 0.05"
+          }
+        ],
+        [
+          "beam_h_sigma",
+          "Horizontal softness",
+          "float",
+          {
+            "min": -1,
+            "max": 2,
+            "step": 0.05,
+            "unit": "source px",
+            "help": "\u22121 = auto, a round spot; else 0-2 (0 sharp, ~0.4 an NTSC DVD, ~0.6 a cheaper TV)"
+          }
+        ],
+        [
+          "scanlines",
+          "Scanlines",
+          "bool",
+          {
+            "help": "Only drawn for up to 576 tube lines"
+          }
+        ]
+      ]
+    ],
+    [
+      "grille",
+      "Grille",
+      "",
+      [
+        [
+          "mask",
+          "Grille",
+          "bool",
+          {
+            "help": "The aperture-grille mask"
+          }
+        ],
+        [
+          "mask_type",
+          "Grille type",
+          "enum",
+          {
+            "options": [
+              "mg",
+              "rgb",
+              "slot",
+              "dot"
+            ],
+            "help": "mg = magenta/green, rgb = a true grille, slot or dot mask"
+          }
+        ],
+        [
+          "mask_size",
+          "Stripe width",
+          "int",
+          {
+            "min": 1,
+            "max": 8,
+            "unit": "panel px",
+            "help": "1-8; the pair repeats every 2 \u00d7 width"
+          }
+        ],
+        [
+          "mask_strength",
+          "Strength",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "help": "How dark the stripes go, 0-1 (white transmits 1 \u2212 strength/2)"
+          }
+        ],
+        [
+          "mask_stripe",
+          "RGB stripe",
+          "int",
+          {
+            "min": 0,
+            "max": 8,
+            "unit": "px",
+            "help": "rgb/slot/dot stripe, 0 = auto (triad = 2 \u00d7 stripe width) or 1-8"
+          }
+        ],
+        [
+          "mask_cell",
+          "Cell rows",
+          "int",
+          {
+            "min": 0,
+            "max": 32,
+            "help": "slot/dot cell rows, 0 = auto or 2-32"
+          }
+        ],
+        [
+          "mask_cut",
+          "Strength in the darks",
+          "float",
+          {
+            "min": -1,
+            "max": 2,
+            "step": 0.05,
+            "help": "\u22121 = the same as Strength, else 0-2"
+          }
+        ]
+      ]
+    ],
+    [
+      "glass",
+      "Glass and halation",
+      "",
+      [
+        [
+          "diffusion",
+          "Diffusion",
+          "float",
+          {
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "help": "Glass diffusion mix 0-0.5: the tight near glow"
+          }
+        ],
+        [
+          "halation",
+          "Halation",
+          "float",
+          {
+            "min": 0,
+            "max": 0.3,
+            "step": 0.005,
+            "help": "The faceplate's wide halo, 0-0.3. Sensible amounts are 0.02-0.03; treat 0.04 as the ceiling. 0 = off"
+          }
+        ],
+        [
+          "halation_radius",
+          "Halation radius",
+          "float",
+          {
+            "min": 0.005,
+            "max": 0.25,
+            "step": 0.005,
+            "unit": "\u00d7 height",
+            "help": "Sigma, ring radius or disc edge as a fraction of picture height, 0.005-0.25 (0.05 is the physical estimate)"
+          }
+        ],
+        [
+          "halation_shape",
+          "Halation shape",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "help": "0 = highlights only \u2026 1 = mid-tones glow too"
+          }
+        ],
+        [
+          "halation_kernel",
+          "Halation kernel",
+          "enum",
+          {
+            "options": [
+              "gauss",
+              "ring",
+              "disc"
+            ],
+            "help": "gauss = a blob, ring = coated glass (annulus + near haze), disc = plain glass"
+          }
+        ],
+        [
+          "halation_spill",
+          "Spill only",
+          "bool",
+          {
+            "help": "Only the light that spills outside bright areas: no veil over a large bright area"
+          }
+        ],
+        [
+          "halation_mask",
+          "Halation masked",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "help": "How much of the grille the halo carries, 0 unmasked \u2026 1 masked like the picture"
+          }
+        ],
+        [
+          "halation_strobe",
+          "Halation strobes",
+          "bool",
+          {
+            "help": "The glow flashes and decays with the beam (same average); off = steady"
+          }
+        ]
+      ]
+    ],
+    [
+      "colour",
+      "Tube colour and edges",
+      "",
+      [
+        [
+          "tube_primaries",
+          "Tube primaries",
+          "enum",
+          {
+            "options": [
+              "off",
+              "source",
+              "rec709",
+              "smpte-c",
+              "ebu",
+              "p22",
+              "trinitron"
+            ],
+            "help": "The phosphors' colours; off = none"
+          }
+        ],
+        [
+          "tube_white_k",
+          "Tube white",
+          "float",
+          {
+            "min": 5000,
+            "max": 12000,
+            "step": 100,
+            "unit": "K",
+            "help": "5000-12000 (6500 = D65; 9300 = bluish, lowers white)"
+          }
+        ],
+        [
+          "tube_gamma",
+          "Tube gamma",
+          "float",
+          {
+            "min": 1.8,
+            "max": 3,
+            "step": 0.05,
+            "help": "Tube decode gamma 1.8-3 (with tube primaries)"
+          }
+        ],
+        [
+          "svm",
+          "Scan velocity modulation",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "help": "Late-90s edge punch by moving light along the line, 0 off \u2026 1 (the WEGA shaders use 0.3)"
+          }
+        ],
+        [
+          "svm_width",
+          "SVM reach",
+          "int",
+          {
+            "min": 1,
+            "max": 4,
+            "unit": "samples",
+            "help": "Edge detector reach in tube samples, 1-4"
+          }
+        ]
+      ]
+    ],
+    [
+      "source",
+      "Source fixes",
+      "Deband and deflicker fix the file, not the tube: set them from the Source menu (right-click while playing) or Settings \u2192 Source, remembered per folder. Shaders don't set them; one that still does keeps working where the Source menu sets nothing (its choice wins). Shown here only when this file sets them.",
+      [
+        [
+          "deflicker",
+          "Deflicker",
+          "float",
+          {
+            "readonly": true,
+            "source": true,
+            "help": "0 off \u2026 1 full"
+          }
+        ],
+        [
+          "deflicker_window",
+          "Deflicker window",
+          "float",
+          {
+            "readonly": true,
+            "source": true,
+            "unit": "s"
+          }
+        ],
+        [
+          "deband",
+          "Deband",
+          "bool",
+          {
+            "readonly": true,
+            "source": true
+          }
+        ],
+        [
+          "deband_iterations",
+          "Deband passes",
+          "int",
+          {
+            "readonly": true,
+            "source": true
+          }
+        ],
+        [
+          "deband_threshold",
+          "Deband threshold",
+          "float",
+          {
+            "readonly": true,
+            "source": true
+          }
+        ],
+        [
+          "deband_radius",
+          "Deband radius",
+          "float",
+          {
+            "readonly": true,
+            "source": true,
+            "unit": "source px"
+          }
+        ],
+        [
+          "deband_grain",
+          "Deband grain",
+          "float",
+          {
+            "readonly": true,
+            "source": true
+          }
+        ]
+      ]
+    ],
+    [
+      "signal",
+      "Source colour",
+      "Changing these restarts the player (the screen blinks once).",
+      [
+        [
+          "color_profile",
+          "Colour profile",
+          "enum",
+          {
+            "options": [
+              "auto",
+              "ntsc",
+              "pal",
+              "bt709"
+            ],
+            "help": "Primaries for untagged sources: auto, ntsc, pal or bt709"
+          }
+        ],
+        [
+          "pq_mapping",
+          "PQ mapping",
+          "enum",
+          {
+            "options": [
+              "absolute",
+              "relative"
+            ],
+            "help": "absolute (raw PQ 270 matches desktop white here) or relative"
+          }
+        ],
+        [
+          "gamut",
+          "Gamut",
+          "enum",
+          {
+            "options": [
+              "accurate"
+            ],
+            "readonly": true,
+            "help": "Only \"accurate\" is implemented"
+          }
+        ]
+      ]
+    ],
+    [
+      "cadence",
+      "Cadence and tube lines",
+      "Read-only here. The CRT rate and cadence set how the picture flashes (flicker-sensitive), and the tube lines are chosen by shader on purpose (480 or 576). Pick a shader that sets them, or edit the file by hand.",
+      [
+        [
+          "crt_hz",
+          "CRT rate",
+          "float",
+          {
+            "readonly": true,
+            "unit": "Hz",
+            "help": "0 = 96 for film, 100 for 25p, 120 for 30p, the source rate above 30 fps; 60 for true VFR"
+          }
+        ],
+        [
+          "pulldown",
+          "Pulldown",
+          "bool",
+          {
+            "readonly": true,
+            "help": "With a fixed CRT rate: frames get uneven passes (like NTSC 3:2)"
+          }
+        ],
+        [
+          "fph_slew",
+          "Seam roll",
+          "float",
+          {
+            "readonly": true,
+            "help": "Rolls the seam on whole-number ratios, 0-0.1"
+          }
+        ],
+        [
+          "min_flash",
+          "Shortest flash",
+          "float",
+          {
+            "readonly": true,
+            "unit": "refreshes",
+            "help": "Experimental, 0-8"
+          }
+        ],
+        [
+          "seam_soften",
+          "Seam soften",
+          "float",
+          {
+            "readonly": true,
+            "help": "Experimental: ramps the refresh hand-off, 0-1"
+          }
+        ],
+        [
+          "tube_lines",
+          "Tube lines",
+          "int",
+          {
+            "readonly": true,
+            "help": "0 = the file's height; 480 or 576 for a DVD"
+          }
+        ],
+        [
+          "tube_samples",
+          "Tube samples",
+          "int",
+          {
+            "readonly": true,
+            "help": "\u22121 = auto (720 per line), 0 = panel width, or 16-16384"
+          }
+        ],
+        [
+          "scanline_fit",
+          "Scanline fit",
+          "enum",
+          {
+            "readonly": true,
+            "options": [
+              "integer",
+              "fill",
+              "overscan"
+            ],
+            "help": "integer (even lines, may border), fill or overscan (crops edges)"
+          }
+        ]
+      ]
+    ],
+    [
+      "period",
+      "Period options",
+      "The base shaders keep the damper wires off and use the RGB link (DESIGN.md: the wires looked too faithful on the display; RGB is the best output a DVD player had). Your shaders may set them.",
+      [
+        [
+          "damper_wires",
+          "Damper wires",
+          "enum",
+          {
+            "options": [
+              "0",
+              "1",
+              "2"
+            ],
+            "help": "0 = none, 1 = one wire in the middle, 2 = at 1/3 and 2/3 of the height"
+          }
+        ],
+        [
+          "damper_strength",
+          "Damper strength",
+          "float",
+          {
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "help": "Light blocked at the wire's centre, 0-1"
+          }
+        ],
+        [
+          "video_link",
+          "Video link",
+          "enum",
+          {
+            "options": [
+              "rgb",
+              "svideo",
+              "composite"
+            ],
+            "help": "rgb (the best DVD output), svideo (soft chroma) or composite (softer luma, wider chroma bleed)"
+          }
+        ]
+      ]
+    ]
+  ],
+  "custom_ranges": {
+    "deband_iterations": [
+      1,
+      4,
+      true
+    ],
+    "deband_threshold": [
+      0,
+      256,
+      false
+    ],
+    "deband_radius": [
+      1,
+      64,
+      false
+    ],
+    "deband_grain": [
+      0,
+      128,
+      false
+    ],
+    "deflicker": [
+      0.05,
+      1,
+      false
+    ],
+    "deflicker_window": [
+      0.1,
+      2,
+      false
+    ]
+  },
+  "deband": {
+    "light": {
+      "deband_iterations": 1,
+      "deband_threshold": 32,
+      "deband_radius": 16,
+      "deband_grain": 16
+    },
+    "normal": {
+      "deband_iterations": 2,
+      "deband_threshold": 48,
+      "deband_radius": 16,
+      "deband_grain": 32
+    },
+    "strong": {
+      "deband_iterations": 3,
+      "deband_threshold": 96,
+      "deband_radius": 24,
+      "deband_grain": 48
+    }
+  },
+  "deflicker": {
+    "light": {
+      "deflicker": 0.5,
+      "deflicker_window": 0.5
+    },
+    "normal": {
+      "deflicker": 0.8,
+      "deflicker_window": 0.5
+    },
+    "strong": {
+      "deflicker": 1.0,
+      "deflicker_window": 1.0
+    }
+  },
+  "user_keys": [
+    "pacing",
+    "gpu_priority",
+    "output",
+    "audio_offset_seconds",
+    "audio_device_offset.*",
+    "audio_lang",
+    "audio_drift_correction",
+    "subtitle_style",
+    "subtitle_font",
+    "volume",
+    "width",
+    "height",
+    "fullscreen",
+    "reference_nits",
+    "peak_nits",
+    "nominal_hz",
+    "present_queue"
+  ],
+  "dropped": [
+    "pacing",
+    "gpu_priority",
+    "output",
+    "audio_offset_seconds",
+    "audio_device_offset",
+    "audio_lang",
+    "audio_drift_correction",
+    "subtitle_style",
+    "subtitle_font",
+    "volume",
+    "width",
+    "height",
+    "fullscreen",
+    "reference_nits",
+    "peak_nits",
+    "nominal_hz",
+    "present_queue",
+    "beam"
+  ],
+  "step_specs": [
+    [
+      "seek_small",
+      "Short seek",
+      "s",
+      1,
+      10.0,
+      1,
+      600,
+      0,
+      [
+        "seek_back",
+        "seek_forward"
+      ]
+    ],
+    [
+      "seek_big",
+      "Long seek",
+      "s",
+      1,
+      60.0,
+      1,
+      3600,
+      0,
+      [
+        "seek_back_big",
+        "seek_forward_big"
+      ]
+    ],
+    [
+      "volume",
+      "Volume step",
+      "%",
+      100,
+      0.05,
+      1,
+      25,
+      0,
+      [
+        "volume_down",
+        "volume_up"
+      ]
+    ],
+    [
+      "offset",
+      "Audio offset step",
+      "ms",
+      1000,
+      0.01,
+      1,
+      500,
+      0,
+      [
+        "audio_offset_down",
+        "audio_offset_up"
+      ]
+    ],
+    [
+      "offset_big",
+      "Big audio offset step",
+      "ms",
+      1000,
+      0.1,
+      1,
+      2000,
+      0,
+      [
+        "audio_offset_down_big",
+        "audio_offset_up_big"
+      ]
+    ]
+  ],
+  "defaults": {
+    "white_nits": 120,
+    "gain": 1,
+    "phosphor_decay": 0,
+    "flash_balance": 0,
+    "black_lift": 0,
+    "min_flash": 0,
+    "seam_soften": 0,
+    "fph_slew": 0.001,
+    "crt_hz": 0,
+    "pulldown": false,
+    "mask": true,
+    "mask_size": 2,
+    "mask_strength": 0.7,
+    "beam_sigma": 0.32,
+    "beam_bloom": 0,
+    "beam_h_sigma": -1,
+    "scanlines": true,
+    "tube_lines": 0,
+    "tube_samples": -1,
+    "scanline_fit": "integer",
+    "mask_type": "mg",
+    "mask_stripe": 0,
+    "mask_cell": 0,
+    "mask_cut": -1,
+    "diffusion": 0,
+    "halation": 0,
+    "halation_radius": 0.05,
+    "halation_shape": 0.5,
+    "halation_strobe": true,
+    "halation_kernel": "gauss",
+    "halation_spill": true,
+    "halation_mask": 0.4,
+    "tube_primaries": "off",
+    "tube_white_k": 6500,
+    "tube_gamma": 2.4,
+    "video_link": "rgb",
+    "damper_wires": 0,
+    "damper_strength": 0.3,
+    "svm": 0,
+    "svm_width": 2,
+    "deflicker": 0,
+    "deflicker_window": 0.5,
+    "deband": false,
+    "deband_iterations": 2,
+    "deband_threshold": 48,
+    "deband_radius": 16,
+    "deband_grain": 32,
+    "output": "",
+    "audio_offset_seconds": 0,
+    "audio_lang": "jpn,ja",
+    "audio_drift_correction": true,
+    "subtitle_style": "file",
+    "subtitle_font": "Cantarell,DejaVu Sans,sans-serif",
+    "volume": 1,
+    "width": 3840,
+    "height": 2160,
+    "fullscreen": false,
+    "reference_nits": 0,
+    "peak_nits": 0,
+    "nominal_hz": 0,
+    "present_queue": 3,
+    "color_profile": "auto",
+    "beam": false,
+    "pq_mapping": "absolute",
+    "gamut": "accurate"
+  },
+  "source_fields": [
+    {
+      "key": "deband_iterations",
+      "label": "Deband passes",
+      "unit": "1-4"
+    },
+    {
+      "key": "deband_threshold",
+      "label": "Deband threshold",
+      "unit": "0-256"
+    },
+    {
+      "key": "deband_radius",
+      "label": "Deband radius",
+      "unit": "1-64 source px"
+    },
+    {
+      "key": "deband_grain",
+      "label": "Deband grain",
+      "unit": "0-128"
+    },
+    {
+      "key": "deflicker",
+      "label": "Deflicker strength",
+      "unit": "0.05-1"
+    },
+    {
+      "key": "deflicker_window",
+      "label": "Deflicker window",
+      "unit": "0.1-2 s"
+    }
+  ],
+  "source_strength_help": "Used by the Custom strength, here and in the Source menu. Light, Normal and Strong are fixed: deband 1 pass / threshold 32 / grain 16, 2 / 48 / 32 (mpv's), 3 / 96 / 48 at radius 24; deflicker 0.5, 0.8 and 1 (window 1 s). More passes and a wider radius cost more GPU per film frame (up to several ms on a UHD file), never per refresh."
+}

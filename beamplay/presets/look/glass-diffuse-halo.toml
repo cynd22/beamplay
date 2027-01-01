@@ -1,0 +1,26 @@
+# why: Test look: glass diffusion 0.07 plus halation 0.1.
+# sd480 + diffusion 0.07, halation 0.1.
+# Diffusion 0.07 + halation 0.1 (item 3): pair with glass-diffuse for
+# halation on/off.
+output = "DP-1"
+white_nits = 194
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.5
+scanline_fit = "fill"
+mask_size = 3
+diffusion = 0.07
+halation = 0.1

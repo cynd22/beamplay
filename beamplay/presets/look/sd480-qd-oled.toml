@@ -1,0 +1,38 @@
+# name: SD 480 QD-OLED
+# why: SD 480 with a starting set of emitter offsets for triangular QD-OLED pixels.
+# The picture settings match SD 480. Tune the six offsets for your panel.
+white_nits = 230
+gain = 1
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.2
+scanline_fit = "fill"
+mask_size = 3
+mask_strength = 0.5
+beam_h_sigma = -1
+tube_samples = -1
+halation = 0.025
+halation_radius = 0.05
+halation_shape = 0.2
+halation_kernel = "ring"
+halation_spill = true
+halation_mask = 0.4
+halation_strobe = true
+diffusion = 0.05
+
+emitter_layout = true
+emitter_r_x = 0.25
+emitter_g_x = 0
+emitter_b_x = -0.25
+emitter_r_y = 0.18
+emitter_g_y = -0.18
+emitter_b_y = 0.18

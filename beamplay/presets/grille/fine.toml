@@ -1,0 +1,23 @@
+# why: Grille test: mask size 1 (repeats every 2 px), strength 0.7.
+# Grille test: sd480 with mask_size 1 (stripe px; repeats every 2 px), mask_strength 0.7.
+output = "DP-1"
+white_nits = 194
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.5
+scanline_fit = "fill"
+mask_size = 1
+mask_strength = 0.7

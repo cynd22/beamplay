@@ -1,0 +1,32 @@
+# why: The default: every source as a 480-line DVD on a 4:3 or 16:9 CRT; strobed ring glow, light grille.
+# SD 480 (NTSC): the default shader. Every source shown as a DVD (720x480) on a
+# 4:3 or 16:9 CRT (strobed ring halation
+# with spill and mask, a little glass diffusion, lighter grille, black lift 0.2).
+# User keys (output, audio, display) come from config.toml when used as a shader.
+white_nits = 230
+gain = 1
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.25
+black_lift = 0.2         # zero let lines show in full dark; 0.2 on the picture only (bars stay PQ 0)
+scanline_fit = "fill"
+mask_size = 3            # the largest grille gives the most convincing tube appearance
+mask_strength = 0.5      # lighter grille, more light (max white ~220 nits at peak 400)
+beam_h_sigma = -1        # auto: round beam spot
+tube_samples = -1        # auto: 720 samples per line (a DVD master)
+halation = 0.025         # faint faceplate halo (guidance 0.02-0.03)
+halation_radius = 0.05   # ring at ~5 % of picture height (faceplate geometry estimate)
+halation_shape = 0.2
+halation_kernel = "ring" # coated faceplate: a ring, not a blob
+halation_spill = true    # glow only outside bright areas, no veil over them
+halation_mask = 0.4      # the glow carries 40 % of the grille
+halation_strobe = true   # flashes with the beam: smoother pans
+diffusion = 0.05         # tight near glow of the glass

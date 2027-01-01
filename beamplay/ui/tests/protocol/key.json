@@ -1,0 +1,8 @@
+{
+  "ev": "key",
+  "key": "Space",
+  "mods": [
+    "shift"
+  ],
+  "repeat": true
+}

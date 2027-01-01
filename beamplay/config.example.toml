@@ -1,0 +1,146 @@
+# beamplay configuration (~/.config/beamplay/config.toml). The full key
+# reference is ../docs/settings.md, generated from internal/config/keys.go.
+# This is a commented example. Every key here is
+# optional; values shown are the defaults unless marked "example". Flags
+# override for one run, and `play --save` writes file + flags back (probed
+# display values are never saved). Ready-made looks: presets/README.md.
+#
+# Two kinds of key. User keys (first block) belong to you and this machine:
+# they always come from config.toml, never from a shader/preset layered over
+# it (`play --look`, the UI's Shaders menu), and a saved shader never
+# contains them. Every other key is a look key, which a shader may set.
+
+# --- user keys (config.UserKeys) ---
+
+output = "DP-1"          # example; exact output name (beamplay probe --no-gpu lists them)
+width = 2400             # example; window size in logical pixels (default 3840 x 2160)
+height = 1350            # example; default 2160
+fullscreen = false       # borderless fullscreen on the output (width/height ignored)
+gpu_priority = "default" # default | high | realtime; experimental, needs CAP_SYS_NICE; restart
+present_queue = 3        # frames in flight, 1-6. Try 1 or 2 in direct mode for a shorter delay
+volume = 1               # audio gain 0-1 (1 = unity, the most; higher is clamped to 1)
+audio_lang = "jpn,ja"    # audio language preference; falls back to the default track
+subtitle_style = "file"  # file | fansub90s (pale yellow dialogue); next player start
+subtitle_font = "Cantarell,DejaVu Sans,sans-serif" # fansub90s system families, in preference order
+audio_offset_seconds = 0 # acoustic latency offset, seconds (-10..10)
+audio_drift_correction = true # correct accumulating drift after nearest-Hz SDL rounding: <= ±200 ppm, 0.2 ppm/s
+# audio_device_offset."DEVICE NAME" = 0.15   # per-device offset, seconds
+
+# reference_nits / peak_nits / nominal_hz come from the live probe; set them
+# only to override what KWin reports in window mode. Direct mode (--kms)
+# has no desktop probe: positive reference_nits and peak_nits must be supplied,
+# the peak is bounded by the monitor’s EDID, and a missing EDID peak refuses startup.
+# The ceiling uses that bounded peak; physical brightness remains unmeasured.
+
+# --- look keys ---
+
+white_nits = 120         # average picture white; the budget lowers it to fit the panel
+gain = 1                 # beam brightness vs blur (Blur Busters GAIN_VS_BLUR), <= 1
+mask = true              # aperture-grille mask
+mask_size = 2            # grille stripe width in panel px, 1-8 (the pair repeats every 2 x size)
+mask_strength = 0.7      # how dark the stripes go, 0-1 (white transmits 1 - strength/2)
+scanlines = true         # only drawn for <= 576 tube lines
+scanline_fit = "integer" # integer (even lines, may border) | fill (fractional, fills) | overscan (crops edges)
+tube_lines = 0           # 0 = file height; e.g. 480 for DVD upscales
+tube_samples = -1        # samples per tube line with scanlines: -1 = auto (720, Rec. 601's SD master), 0 = panel width (full source detail), or 16-16384
+color_profile = "auto"   # auto | ntsc | pal | bt709 (needs a restart to change)
+pq_mapping = "absolute"  # absolute | relative; T1 result on the test machine: raw PQ 270 matches white
+gamut = "accurate"       # only "accurate" is implemented
+
+crt_hz = 0               # 0 = default: 96 for film, 100 for 25p, 120 for 30p, the source rate above 30 fps; 60 for true VFR
+pulldown = false         # with crt_hz > 0: run the CRT at exactly crt_hz, frames get uneven passes (like NTSC 3:2)
+fph_slew = 0.001         # rolls the seam on whole-number ratios (e.g. 120 Hz), 0-0.1
+phosphor_decay = 0       # phosphor-like fade after each flash, refreshes (0-0.5; default shaders use 0.25, approved without an amount sweep)
+black_lift = 0           # steady nits added inside the picture, like CRT glass (0-5; the default shaders use 0.2, the look/test sets and hd 0.5, other presets 0.1-1.5)
+flash_balance = 0        # experimental: 1 gives a pixel's three colour channels the same flash timing, intended to reduce coloured fringes on motion; display result unverified (0-1; 0 = upstream; in no preset)
+min_flash = 0            # experimental: shortest beam flash in refreshes (0-8)
+seam_soften = 0          # experimental: ramp the refresh hand-off (0-1)
+
+# Beam spot (reviews/crt-shader-design-2026-11.md items 1-2; presets/beam/).
+beam_sigma = 0.32        # scanline beam width for white, in lines (up to 0.5)
+beam_bloom = 0           # > 0 narrows dark lines to beam_sigma - beam_bloom (bright lines swell)
+beam_h_sigma = -1        # -1 = auto: a round spot (as wide as the beam is tall, at every brightness with beam_bloom); else source px 0-2 (0 = sharp, ~0.4 NTSC DVD, ~0.6 a cheaper TV)
+
+# CRT look (same review, items 3-6; presets/look/). Defaults are the look
+# without them.
+mask_type = "mg"         # mg (magenta/green) | rgb (true grille) | slot | dot
+mask_stripe = 0          # rgb/slot/dot stripe px; 0 = auto (triad = 2 x mask_size, min 2)
+mask_cell = 0            # slot/dot cell rows; 0 = auto
+mask_cut = -1            # mask strength in the darks; -1 = mask_strength
+diffusion = 0            # share of light spread into the near glow, 0-0.5
+# Halation: the faceplate's wide halo (reviews/halation-survey-2026-11.md).
+# Sensible amounts are 0.02-0.03; treat 0.04 as the ceiling, not the middle
+# (upstream shaders ship it off or at ~0.03). 0 = off.
+halation = 0             # glow up to this x white (0-0.3); reserved under the ceiling
+# halation_radius: the Gaussian's sigma, the ring's radius or the disc's edge,
+# as a fraction of picture height. 0.05 is the physical estimate for ring and
+# disc: US4310784 puts the halo's diameter at ~3.5 x the faceplate thickness,
+# and ~1/2" glass on a 25" set (380 mm picture height) gives a radius of ~6 %
+# (the survey's estimate; no datasheet, smaller sets would be larger).
+halation_radius = 0.05
+halation_shape = 0.5     # 0 = highlights only .. 1 = mid-tones glow too
+halation_kernel = "gauss" # gauss (blob) | ring (with near haze) | disc (soft edge) | glass (ring with a dark gap)
+halation_spill = true    # only the light that spills outside bright areas, max(halo - own level, 0): no veil over a large bright area
+halation_mask = 0.4      # how much of the grille the halo carries: 0 unmasked .. 1 masked like the picture (guest's hmask1; energy-preserving)
+halation_strobe = true   # the glow flashes and decays with the beam (same average; its higher peak is reserved under the ceiling); false = steady
+# The glass kernel uses these dimensions for the ring size.
+# glass_thickness_mm = 13     # about half an inch, a large TV faceplate estimate (1-40 mm)
+# glass_panel_width_mm = 597  # your display's active width, excluding the bezel (200-3000 mm)
+tube_primaries = "off"   # off | source | rec709 | smpte-c | ebu | p22 | trinitron
+tube_white_k = 6500      # tube white (6500 = D65; 9300 = bluish, lowers white)
+tube_gamma = 2.4         # tube decode gamma (with tube_primaries)
+# Damper wires: the aperture grille's horizontal steadying wires, faint thin
+# dark lines across the tube (visible on bright flat areas, never on black).
+damper_wires = 0         # 0 | 1 (middle; tubes under ~25") | 2 (1/3 and 2/3 of the tube height)
+damper_strength = 0.3    # light blocked at the wire's centre (0-1); ~1.2 px wide at 4K (look.DamperSigma)
+# Scan velocity modulation (late-90s Sony/Panasonic): edges punchier by
+# moving light along the line, never adding it. Needs the horizontal beam.
+svm = 0                  # 0 = off .. 1; the WEGA shaders use 0.3
+svm_width = 2            # edge detector reach in tube samples (1-4)
+video_link = "rgb"       # rgb | svideo (soft chroma, clean luma) | composite (also softer luma, wider chroma bleed; no dot crawl)
+# Deflicker: evens out film-scan exposure flicker (the whole picture pumping
+# a few percent, several times a second, worst in dark scenes; it's in the
+# source, so the beam doesn't change it). Off in every shader; normally set
+# per folder from the UI's Source menu, which the player lays over the look
+# (play --source; it wins over a value here or in a shader). Measured per source frame on the GPU, applied before the scanlines;
+# the subtitles beamplay draws are added after it (never gained). Cuts and
+# fades pass, the gain stays within +/-10 % and never lifts a pixel past
+# video white. Frame-to-frame flicker always goes; deflicker_window is the
+# smoothing time for slower swings: those faster than it are evened out,
+# slower ones followed. A change bigger than ~4 % passes at once whatever the
+# window (at most a 4 % easing that fades over the window).
+deflicker = 0            # 0 = off .. 1 = cancel the flicker fully
+deflicker_window = 0.5   # smoothing time, seconds (0.1-2)
+# Deband: smooths banding and compression blocking in flat areas (dark
+# skies, anything dark; the black lift makes them easier to see). It is
+# libplacebo's deband, the same as mpv's, run per source frame on the file's
+# own pixels (its own encoding, before scaling, colour and the tube), so
+# before the deflicker and every look pass; the subtitles beamplay draws come
+# after it, untouched. Off in every shader; normally set per folder from the
+# UI's Source menu (play --source wins over a value here). The other
+# keys use mpv's scales (converted for libplacebo as mpv does), so mpv
+# values carry over. Cost is per source frame and grows with passes x
+# radius: ~0.2 ms at the defaults for 1080p, ~0.8 ms for UHD HDR10, up to
+# ~7 ms for UHD at 4 passes and radius 64 (presets/README.md).
+deband = false           # true/false (or 1/0)
+deband_iterations = 2    # passes, 1-4 (mpv deband-iterations; mpv's default is 1); each costs more than the last
+deband_threshold = 48    # 0-256 (mpv deband-threshold): higher = stronger, eats faint detail
+deband_radius = 16       # source pixels, 1-64 (mpv deband-range); wider costs more
+deband_grain = 32        # 0-128 (mpv deband-grain; 32 = libplacebo's 3.9, mild): new each source frame
+
+# Optional near glow controls.
+diffusion_radius = 0     # original blur at 0; try 0.0018 for a tighter width (fraction of visible tube height)
+spot_skirt = 0           # share of spot light spread over a few panel pixels, 0-0.1
+
+# Look keys switch live (compare, ab, the UI's shader switch; config.LiveKeys)
+# except color_profile, pq_mapping and gamut, which need a restart.
+
+# QD-OLED emitter positions for looks with scanlines. Offsets in panel
+# pixels from the centre. Positive x goes right, positive y goes down.
+emitter_layout = false
+emitter_r_x = 0
+emitter_g_x = 0
+emitter_b_x = 0
+emitter_r_y = 0
+emitter_g_y = 0
+emitter_b_y = 0

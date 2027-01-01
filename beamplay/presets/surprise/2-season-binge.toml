@@ -1,0 +1,28 @@
+# why: Long sessions: longest decay, more lift, gentle beam, softer grille.
+# Surprise 2: a gentle strobe for long viewing sessions. Longest phosphor fade and more
+# steady glass light shrink the strobe contrast; a fat, gentle beam and a softer grille
+# keep it calm. Slightly dimmer white so the flash itself is smaller.
+white_nits = 200
+output = "DP-1"
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+scanline_fit = "fill"
+mask_size = 3
+mask_strength = 0.55
+phosphor_decay = 0.5
+black_lift = 1.5
+beam_sigma = 0.48
+beam_bloom = 0.2
+beam_h_sigma = 0.7

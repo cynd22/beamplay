@@ -1,0 +1,5 @@
+#!/bin/sh
+# Launcher for the .desktop file (and the shell): runs beamplay_ui from this
+# checkout without changing the working directory, so relative paths work.
+UI_DIR=$(cd "$(dirname "$0")" && pwd)
+PYTHONPATH="$UI_DIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m beamplay_ui "$@"

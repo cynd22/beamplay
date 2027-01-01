@@ -1,0 +1,31 @@
+[package]
+name = "crt-beam-player"
+version = "0.1.0"
+edition = "2024"
+description = "CRT electron-beam-simulator video player — ffmpeg-fed, wgpu, HDR, refresh-locked. Blur Busters beam-sim shader (MIT)."
+license = "MIT"
+publish = false
+
+# Match two earlier projects: our code builds fast (opt 1), deps at
+# opt 3, same versions so the registry + build cache are reused.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[dependencies]
+bytemuck = { version = "1.25.0", features = ["derive"] }
+env_logger = "0.11.10"
+log = "0.4.32"
+pollster = "0.4.0"
+wgpu = "29.0.3"
+winit = "0.30.13"
+# egui stack — the bottom transport bar.
+egui = "0.34.3"
+egui-wgpu = "0.34.3"
+egui-winit = "0.34.3"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

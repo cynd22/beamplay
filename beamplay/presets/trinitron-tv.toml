@@ -1,0 +1,29 @@
+# why: 90s living-room Sony KV: 4:3 tube, some overscan, a bit more decay and black lift; ~180 nits.
+# 90s living-room Trinitron TV (Sony KV series, 4:3 tube) showing 480-line SD:
+# DVD/LD anime and SD film. Max ~180 nits (SD scanline budget ~194).
+# vs sd480: a 4:3 window (~2432x1824 physical at the probed 1.45 desktop
+# scale, about a 20" tube on the 27" panel) with ~5% overscan like a consumer
+# set (edges cropped; consumer TVs never showed the full frame). Slightly
+# longer decay (consumer P22 red tail) and more black lift (lit room, glass
+# face, brightness knob set "high enough to see the shadows").
+# If the desktop scale changes, the overscan amount changes with it.
+output = "DP-1"
+white_nits = 180
+gain = 1
+width = 1677
+height = 1258
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 480
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0
+min_flash = 0
+phosphor_decay = 0.3
+black_lift = 1.0
+scanline_fit = "overscan"

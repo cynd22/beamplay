@@ -1,0 +1,55 @@
+== E. sd480 slot 372 nits: delivered/ideal light under the a14 tall-pulse model, 120 Hz (fph 2.001 approximated by 2 over all rows) vs 96 Hz (fph 5/2)
+stripe 1   tau 0    b 0.05: 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0    b 0.1 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0    b 0.2 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0    b 0.3 : 120 Hz 0.9780  96 Hz 0.9435  ratio 120/96 1.0365
+stripe 1   tau 0    b 0.4 : 120 Hz 0.9371  96 Hz 0.9237  ratio 120/96 1.0145
+stripe 1   tau 0    b 0.5 : 120 Hz 0.9237  96 Hz 0.9129  ratio 120/96 1.0118
+stripe 1   tau 0    b 0.6 : 120 Hz 0.9147  96 Hz 0.9058  ratio 120/96 1.0099
+stripe 1   tau 0    b 0.7 : 120 Hz 0.9083  96 Hz 0.9007  ratio 120/96 1.0085
+stripe 1   tau 0    b 0.8 : 120 Hz 0.8948  96 Hz 0.8968  ratio 120/96 0.9977
+stripe 1   tau 0    b 0.9 : 120 Hz 0.8700  96 Hz 0.8721  ratio 120/96 0.9976
+stripe 1   tau 0    b 1   : 120 Hz 0.8700  96 Hz 0.8700  ratio 120/96 1.0000
+stripe 1   tau 0.25 b 0.05: 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0.25 b 0.1 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0.25 b 0.2 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 1   tau 0.25 b 0.3 : 120 Hz 0.9902  96 Hz 0.9597  ratio 120/96 1.0317
+stripe 1   tau 0.25 b 0.4 : 120 Hz 0.9490  96 Hz 0.9290  ratio 120/96 1.0216
+stripe 1   tau 0.25 b 0.5 : 120 Hz 0.9281  96 Hz 0.9170  ratio 120/96 1.0121
+stripe 1   tau 0.25 b 0.6 : 120 Hz 0.9173  96 Hz 0.9087  ratio 120/96 1.0095
+stripe 1   tau 0.25 b 0.7 : 120 Hz 0.9078  96 Hz 0.9019  ratio 120/96 1.0066
+stripe 1   tau 0.25 b 0.8 : 120 Hz 0.8908  96 Hz 0.8941  ratio 120/96 0.9963
+stripe 1   tau 0.25 b 0.9 : 120 Hz 0.8649  96 Hz 0.8696  ratio 120/96 0.9946
+stripe 1   tau 0.25 b 1   : 120 Hz 0.8570  96 Hz 0.8595  ratio 120/96 0.9971
+stripe 0.5 tau 0    b 0.05: 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.1 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.2 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.3 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.4 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.5 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.6 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.7 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.8 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 0.9 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0    b 1   : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0.25 b 0.05: 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0.25 b 0.1 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0.25 b 0.2 : 120 Hz 1.0000  96 Hz 1.0000  ratio 120/96 1.0000
+stripe 0.5 tau 0.25 b 0.3 : 120 Hz 0.9999  96 Hz 1.0000  ratio 120/96 0.9999
+stripe 0.5 tau 0.25 b 0.4 : 120 Hz 0.9999  96 Hz 1.0000  ratio 120/96 0.9999
+stripe 0.5 tau 0.25 b 0.5 : 120 Hz 0.9998  96 Hz 1.0000  ratio 120/96 0.9998
+stripe 0.5 tau 0.25 b 0.6 : 120 Hz 0.9996  96 Hz 0.9998  ratio 120/96 0.9998
+stripe 0.5 tau 0.25 b 0.7 : 120 Hz 0.9989  96 Hz 0.9994  ratio 120/96 0.9995
+stripe 0.5 tau 0.25 b 0.8 : 120 Hz 0.9973  96 Hz 0.9985  ratio 120/96 0.9989
+stripe 0.5 tau 0.25 b 0.9 : 120 Hz 0.9940  96 Hz 0.9960  ratio 120/96 0.9980
+stripe 0.5 tau 0.25 b 1   : 120 Hz 0.9850  96 Hz 0.9879  ratio 120/96 0.9971
+== F. tallest per-refresh level (slots), mean over rows, by tone
+fph 2    tau 0   : b0.01=0.020 b0.05=0.097 b0.1=0.190 b0.2=0.360 b0.3=0.510 b0.4=0.640 b0.5=0.750 b0.7=0.910 b1=1.000
+fph 2    tau 0.25: b0.01=0.017 b0.05=0.083 b0.1=0.166 b0.2=0.331 b0.3=0.481 b0.4=0.613 b0.5=0.725 b0.7=0.892 b1=1.000
+fph 5/2  tau 0   : b0.01=0.025 b0.05=0.125 b0.1=0.250 b0.2=0.500 b0.3=0.719 b0.4=0.875 b0.5=0.969 b0.7=1.000 b1=1.000
+fph 5/2  tau 0.25: b0.01=0.024 b0.05=0.118 b0.1=0.236 b0.2=0.465 b0.3=0.669 b0.4=0.830 b0.5=0.936 b0.7=1.000 b1=1.000
+== G. full white through sd480 scanlines (4.5 rows/line, sigma .32): decay .25 loss by rate, mean over rows and scanline phase
+fph 2   : scanline value range 0.581..1.000 mean 0.790; white delivered/ideal 0.99445; worst row 0.9583
+fph 5/2 : scanline value range 0.581..1.000 mean 0.790; white delivered/ideal 0.99598; worst row 0.9816
+PASS
+ok  	beamplay/internal/beamref	0.083s

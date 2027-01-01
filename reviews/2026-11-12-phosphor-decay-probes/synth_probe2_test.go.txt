@@ -1,0 +1,102 @@
+package beamref
+
+import (
+	"beamplay/internal/clock"
+	"fmt"
+	"math"
+	"testing"
+)
+
+// Model of evidence a14 (by-eye match at fph 2): a per-refresh level above
+// ~190 nits is delivered/seen short, 13 % short from 285 nits up.
+func a14(n float64) float64 {
+	switch {
+	case n <= 190:
+		return n
+	case n >= 285:
+		return n * .87
+	}
+	return n * (1 - .13*(n-190)/95)
+}
+
+// Mean delivered light for a flat field b under that model, relative to the
+// linear ideal b*slot*stripe.
+func delivered(r clock.Rational, b, tau, slot, stripe float64) float64 {
+	const H = 540
+	sum := 0.0
+	step := 1
+	n := 0
+	for i := 0; i < H; i += step {
+		y := (float64(i) + .5) / H
+		for m := uint64(0); m < r.Num; m++ {
+			sum += a14(emitP(flatH(b), r, m, y, 1, tau) * slot * stripe)
+			n++
+		}
+	}
+	return sum / float64(n) / (b * slot * stripe)
+}
+
+func TestSynthE_TallPulseModel(t *testing.T) {
+	fmt.Println("== E. sd480 slot 372 nits: delivered/ideal light under the a14 tall-pulse model, 120 Hz (fph 2.001 approximated by 2 over all rows) vs 96 Hz (fph 5/2)")
+	r120, r96 := clock.New(2, 1), clock.New(5, 2)
+	for _, stripe := range []float64{1, .5} {
+		for _, tau := range []float64{0, .25} {
+			for _, b := range []float64{.05, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1} {
+				a, c := delivered(r120, b, tau, 372.05, stripe), delivered(r96, b, tau, 372.05, stripe)
+				fmt.Printf("stripe %-3v tau %-4v b %-4v: 120 Hz %.4f  96 Hz %.4f  ratio 120/96 %.4f\n", stripe, tau, b, a, c, a/c)
+			}
+		}
+	}
+}
+
+// Per-refresh peak level (slots) by tone: the tallest refresh a row shows.
+func TestSynthF_PulseHeights(t *testing.T) {
+	fmt.Println("== F. tallest per-refresh level (slots), mean over rows, by tone")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		for _, tau := range []float64{0, .25} {
+			fmt.Printf("fph %-4s tau %-4v:", r, tau)
+			for _, b := range []float64{.01, .05, .1, .2, .3, .4, .5, .7, 1} {
+				const H = 540
+				mean := 0.0
+				for i := 0; i < H; i++ {
+					pk := 0.0
+					for m := uint64(0); m < r.Num; m++ {
+						pk = math.Max(pk, emitP(flatH(b), r, m, (float64(i)+.5)/H, 1, tau))
+					}
+					mean += pk
+				}
+				fmt.Printf(" b%.2g=%.3f", b, mean/H)
+			}
+			fmt.Println()
+		}
+	}
+}
+
+// White through the sd480 scanline profile: field value across one line's
+// rows is a unit-peak Gaussian sigma .32 lines plus neighbours, / norm.
+func TestSynthG_WhiteThroughScanlines(t *testing.T) {
+	sigma := .32
+	norm := 1 + 2*math.Exp(-.5/(sigma*sigma))
+	prof := func(x float64) float64 { // x in lines from a line centre
+		s := 0.0
+		for k := -2; k <= 2; k++ {
+			d := (x - float64(k)) / sigma
+			s += math.Exp(-.5 * d * d)
+		}
+		return s / norm
+	}
+	fmt.Println("== G. full white through sd480 scanlines (4.5 rows/line, sigma .32): decay .25 loss by rate, mean over rows and scanline phase")
+	for _, r := range []clock.Rational{clock.New(2, 1), clock.New(5, 2)} {
+		const H = 2160
+		tot, ideal, worst := 0.0, 0.0, 1.0
+		for i := 0; i < H; i++ {
+			x := math.Mod((float64(i)+.5)/4.5, 1) - .5
+			b := prof(x)
+			v := rowAvg(r, b, (float64(i)+.5)/H, 1, .25)
+			tot += v
+			ideal += b
+			worst = math.Min(worst, v/b)
+		}
+		fmt.Printf("fph %-4s: scanline value range %.3f..%.3f mean %.3f; white delivered/ideal %.5f; worst row %.4f\n", r, prof(.5), prof(0), ideal/H, tot/ideal, worst)
+	}
+}

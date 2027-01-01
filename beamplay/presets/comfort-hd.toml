@@ -1,0 +1,26 @@
+# why: Long sessions on true HD: a shallower strobe (decay off, min_flash, seam_soften); ~170 nits.
+# Long-session comfort for true-HD film and anime (BD/WEB 1080p): less
+# strobing. Max ~170 nits (HD budget ~247).
+# vs hd: the comfort-sd trade. Decay off (it would override the next two),
+# min_flash 1.5 and seam_soften 0.5 lengthen dim/mid flashes so the beam
+# strobes less; lower white and a steady 1-nit lift. No scanlines (HD).
+output = "DP-1"
+white_nits = 170
+gain = 1
+width = 2400
+height = 1350
+fullscreen = false
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 0
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+seam_soften = 0.5
+min_flash = 1.5
+phosphor_decay = 0
+black_lift = 1.0
+scanline_fit = "fill"

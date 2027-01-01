@@ -1,0 +1,18 @@
+# why: HD before 2026-11-07: magenta/green grille size 2, no glass or tube colour.
+# Plain HD film look (hd.toml before 2026-11-07): magenta/green grille size 2, no glass or tube colour.
+output = "DP-1"
+white_nits = 247
+gain = 1
+width = 2400
+height = 1350
+scanlines = true
+mask = true
+pq_mapping = "absolute"
+gamut = "accurate"
+tube_lines = 0
+color_profile = "auto"
+audio_offset_seconds = 0
+crt_hz = 0
+fph_slew = 0.001
+phosphor_decay = 0.25
+black_lift = 0.5
