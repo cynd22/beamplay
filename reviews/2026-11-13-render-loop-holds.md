@@ -8,6 +8,35 @@ libplacebo's picture render. This confirms a mechanism, not the number of
 misses on the monitor. It does not contradict the recorded 0–1 misses
 around real seeks.
 
+## Update, 2 January 2027
+
+**The long waits below come from first use, and the saved shader cache removes them.**
+The cache was added on 14 November, the day after this note, and nobody measured these
+waits again. The lock itself was not changed.
+
+`TestRefreshHoldCost` (offscreen 3840 × 2160, 239.998 Hz pacing, SD 480, generated
+1920 × 1080/24 file) records the longest time the picture worker held the shared lock:
+
+| Phase | No saved cache, 4 runs | Saved cache, 3 runs |
+|---|---|---|
+| Ordinary playback, before and after | 0.90 to 1.69 ms | 0.88 to 1.27 ms |
+| First subtitle on | 4.73 to 5.35 ms | 0.92 to 1.25 ms |
+| First switch to 576 lines | 5.72 to 6.39 ms | 1.02 to 1.18 ms |
+| The same switch again | 0.93 to 1.04 ms | 0.87 to 1.88 ms |
+
+These are holds, the longest a refresh could be made to wait, not waits or misses.
+Inside the long ones nearly all the time is in libplacebo's `pl_render_image`.
+
+To repeat it, from `beamplay/internal/player`, twice with the same new cache path:
+
+```sh
+BEAMPLAY_COST_TESTS=1 BEAMPLAY_HOLD_CACHE=/tmp/hold.cache \
+  go test -tags perfprobe -run '^TestRefreshHoldCost$' -count=1 -v .
+```
+
+**Not known:** other looks, HDR sources, debanding and real files. Splitting the lock would
+not help the first use, and would give up the callback protection described below.
+
 ## Summary
 
 **Visible effect:** unchanged. This investigation

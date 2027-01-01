@@ -12,11 +12,11 @@ yourself. If you meet one of these, a short note that you did still helps. Anyth
 - **A browser with many tabs can take away the player's priority,** in a window and in direct
   display. The [details page](docs/controls.md#details) says so, and
   [troubleshooting](docs/troubleshooting.md) says what to close.
-- **Changing the look, seeking or switching tracks can cost a refresh.** Preparing the new
-  picture and drawing the beam share one lock. In [offscreen tests](reviews/2026-11-13-render-loop-holds.md)
-  the beam waited up to 7.8 ms after a look change, 6.8 ms when subtitles were first turned on,
-  and once 4.2 ms in ordinary playback. A refresh at 240 Hz is 4.17 ms. Pictures queued ahead
-  can hide a wait like that. Not fixed.
+- **The first time you use a look or turn on subtitles can cost a refresh.** The graphics card
+  has to build a small program for it, and the beam waits. [Measured offscreen](reviews/2026-11-13-render-loop-holds.md#update-2-january-2027):
+  4.7 to 6.4 ms the first time, where a refresh at 240 Hz is 4.17 ms. Pictures queued ahead can hide
+  a wait like that. The program is saved when you close the player, so later films take about 1 ms.
+  It happens again after a driver or libplacebo update. Only two changes were measured, with one kind of file.
 - **A hung player in direct display cannot be left from the keyboard.** You need another
   computer and SSH: [what to do](docs/kms.md#if-the-player-hangs).
 - **Some timing failures keep the beam off until you restart the player**, even for

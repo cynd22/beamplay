@@ -136,7 +136,7 @@ func TestRefreshHoldCost(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg.Diag.RenderPriority = 0
-	r := &NativeRenderer{Display: f, Config: cfg, Path: holdClip(t), Looks: true, Subtitles: subs.Options{Disabled: true}, AudioFactory: func(string) (Audio, error) { return nil, audio.ErrNoAudio }}
+	r := &NativeRenderer{Display: f, Config: cfg, Path: holdClip(t), Looks: true, Subtitles: subs.Options{Disabled: true}, AudioFactory: func(string) (Audio, error) { return nil, audio.ErrNoAudio }, ShaderCachePath: os.Getenv("BEAMPLAY_HOLD_CACHE")}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	var snapshots atomic.Pointer[Snapshot]
