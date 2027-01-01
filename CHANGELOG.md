@@ -12,8 +12,8 @@ The player itself is the same as 0.1.0. This one is about the documentation.
 - **Stuck in direct display with a dead keyboard?** [How to get out](docs/kms.md#if-the-player-hangs)
   now starts with how you started the film. It needs SSH switched on beforehand.
 - [Troubleshooting](docs/troubleshooting.md) says what to do when the picture flickers.
-- [Known issues](KNOWN-ISSUES.md) gives the longest waits measured after a look change: 7.8 ms,
-  where it said 3.9 ms.
+- [Known issues](KNOWN-ISSUES.md) says when a look change or subtitles can cost a refresh: the
+  first time they are used.
 - Windows and Mac: not started, [help wanted](README.md#windows-and-mac).
 
 ## 0.1.0 (2027-01-02): first public preview
