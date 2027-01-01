@@ -3,8 +3,8 @@
 In this repository go to **Issues → New issue** and choose "Something went wrong" or "I
 tried it on my hardware".
 
-**Issues without details will be ignored and closed.** This page is how to get them: it is one
-command. Add them later and the issue gets reopened.
+**Please send details, I can't fix it without them.** This page is how to get them: it is one
+command. Issues without details get closed, and reopened when you add them.
 
 Say what you saw, what you expected, and attach a problem report. You do not need to
 know the cause. "It works here, on this hardware" is just as useful, because most

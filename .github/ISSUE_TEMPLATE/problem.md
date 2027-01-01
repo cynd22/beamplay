@@ -3,8 +3,8 @@ name: Something went wrong
 about: Flicker, wrong picture or sound, won't start, or anything else
 ---
 
-**ISSUES WITHOUT DETAILS WILL BE IGNORED AND CLOSED.** One command gets them, from the folder
-you built beamplay in, straight after the problem:
+Thanks for reporting this. **Please send details, I can't fix it without them.** One command
+gets them, from the folder you built beamplay in, straight after the problem:
 
 ```sh
 beamplay/beamplay report > report.txt
@@ -12,8 +12,8 @@ beamplay/beamplay report > report.txt
 
 Or in the library: **View → Make a problem report**. Read it, then attach it here. It leaves
 out the names of films and folders. Did it not build or not start? Attach the output of
-`sh beamplay/scripts/check-deps.sh` and the error instead. Closed already? Add the details and
-it gets reopened.
+`sh beamplay/scripts/check-deps.sh` and the error instead. Issues without details get
+closed, and reopened when you add them.
 
 (Delete everything above this line.)
 

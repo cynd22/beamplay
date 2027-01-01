@@ -39,8 +39,8 @@ This is a source preview. It was made and watched on one machine.
   does not start.
 - **240 Hz.** It [plans for 120 to 480 Hz](#sweeps-per-second). 240 is what has been watched.
 - **An AMD card with Mesa.**
-- **NVIDIA IS A DIFFERENT SITUATION. WE CAN WORK ON THIS TOGETHER, BUT THIS IS AMD ONLY RN.**
-  [Where Nvidia stands](#nvidia). Intel is untested too.
+- **Nvidia is a different situation. I need help making it work on Nvidia, Intel and other
+  systems.** [Where Nvidia stands](#nvidia).
 
 ## Build it from source
 
@@ -90,7 +90,7 @@ cd beamplay && ./beamplay play --fullscreen --output DP-1 --look presets/sd480.t
 - **Do you have Firefox entirely loaded into RAM?** Close it. The system lets 15 programs go
   ahead of the others, and a browser can take most of those places. Then the beam has to wait
   its turn.
-- **Are you an idiot like me??** That was me, testing this on New Year's Day.
+  I did exactly this, testing on New Year's Day, like an idiot.
 - **Is something using your CPU or GPU?** A game, a render, a build, a backup. Stop it.
   [Small things count too](#how-much-shit-fucks-with-things).
 - **Are you in a window? KWin lets this happen.** KWin draws your whole desktop, on every
@@ -102,9 +102,9 @@ cd beamplay && ./beamplay play --fullscreen --output DP-1 --look presets/sd480.t
 Press <kbd>/</kbd> while a film plays. If **System priority** says refused, it's the browser
 one. **Missed, last minute** tells you whether what you just closed helped.
 
-**Issues without details will be ignored and closed.** One command gets you the details:
-`beamplay/beamplay report > report.txt`. Attach that file and say what you saw. Add them later
-and the issue gets reopened.
+**Please send details, I can't fix it without them.** One command gets them:
+`beamplay/beamplay report > report.txt`. Attach that file and say what you saw. Issues without
+details get closed, and reopened when you add them.
 
 Still broken? [Troubleshooting](docs/troubleshooting.md), then [report it](docs/reporting.md).
 
@@ -214,7 +214,7 @@ desktops are untested.
 
 ### Nvidia
 
-**NVIDIA IS A DIFFERENT SITUATION AND WE CAN WORK ON THIS TOGETHER, BUT THIS IS AMD ONLY RN.**
+**Nvidia is a different situation, and I need help making it work.** It has only run on AMD so far.
 
 - beamplay has not been started on an Nvidia card. It has no code for one make of card, so it
   should build. It needs a Vulkan driver that offers HDR10.
