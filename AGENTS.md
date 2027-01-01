@@ -204,6 +204,8 @@ out of code comments, commit messages and docs. Say the reason in words.
 - **A fix carries a test** named for the behaviour, which failed before and
   passes after; say so in the PR. If no test could have failed (a look
   judgement, a doc fix), say that and name the evidence that stands in.
+- **Before writing a test, say what someone would notice if it failed.** If
+  you cannot, do not write it. See [what makes a good test](docs/working-practices.md#what-makes-a-good-test).
 - **A change a viewer would notice is its own commit**, listed in the PR
   with "Only a person can verify? yes / no: what verified it".
 - **Move first, change later.** A move that also changes behaviour cannot be

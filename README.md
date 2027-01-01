@@ -8,6 +8,11 @@ too complicated for a single dev, and it touches too many parts of the Linux sta
 version used mpv as a dependency. My newer one doesn't. But even then, this would not exist
 without AI.
 
+**So don't take its word for it, or mine.** [Find the right guide](docs/README.md) for what you want
+to do. [Timing](TIMING.md) explains how each film frame gets its flashes, and
+[the measurements](DESIGN.md#3-timing) say what was tested and
+[how far to trust it](DESIGN.md#how-far-to-trust-these). If you find something wrong, please say so.
+
 A band of light moves down the picture, one step per refresh, the way a tube did it. That cuts
 the blur you get from a display that holds every frame still.
 

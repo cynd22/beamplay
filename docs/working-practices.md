@@ -146,6 +146,26 @@ reader should learn what the user met, what caused it, where the change
 is, and which test shows it. They do not need the order in which you found
 these out.
 
+### What makes a good test
+
+Start with what someone would notice if it failed: a wrong picture, a missed
+refresh, a lost setting, a crash, a file another program cannot read.
+
+- **Work the answer out another way.** Use arithmetic, a published formula, a
+  recorded picture or an edge case. Copying the code's own sum into the test
+  only proves that it was copied.
+- **Test both sides of a limit,** and that a wrong value is refused.
+- **Do not test that a value is what someone typed:** a default, a label or a
+  heading, unless a file format, another program or the owner's choice depends
+  on it. Then say which.
+- **Reading source code as text is for guarding a boundary only,** such as
+  "only this module talks to the player". Say why in the test. It cannot show
+  that anything works.
+- **A measurement is not a test.** If it depends on the machine, run it on
+  purpose and keep it out of the gate.
+- **Delete a test** whose failure would tell nobody anything. Say so in the
+  commit, with what still covers the behaviour.
+
 ## Issues and pull requests
 
 For a problem that could harm someone or reveal private information,
