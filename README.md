@@ -306,6 +306,21 @@ beamplay's timing.**
 driver, and it may make them wait for each other. Measure that first.
 [What we checked, and how](reviews/2027-01-01-drm-lease.md).
 
+### Windows and Mac
+
+Neither is started. **Help wanted.**
+
+- **Windows may be easier than Linux was.** It can show a fullscreen program almost directly on
+  one monitor while the others carry on. Nobody has tried it with this beam. The beam, the looks
+  and the sweep planner should carry over. [The display and timing part](beamplay/internal/present)
+  is written for Wayland and KMS, and needs writing again.
+- **Start small:** a test program that only draws a beam step every refresh and counts the misses.
+  If it holds for ten minutes at 240 Hz in HDR, the rest is worth doing.
+- **It needs PowerShell scripts** to install it, build it, run the tests and make the
+  [problem report](docs/reporting.md), so sending one is as easy as it is on Linux.
+- **Mac is the odd one.** Vulkan runs there through a layer on top of Apple's Metal, and HDR and
+  display timing work Apple's way. If you know Metal, say hello.
+
 ### Everything else
 
 - **[Try it on your hardware and say how it went](docs/reporting.md).** A refusal to start counts.

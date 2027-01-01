@@ -11,5 +11,5 @@ about: Something beamplay should do, or do differently
 
 **Could you help with it?** Testing counts.
 
-Worth a look first: KNOWN-ISSUES.md. Not planned: making up in-between frames, and
-systems other than Linux.
+Worth a look first: KNOWN-ISSUES.md. Not planned: making up in-between frames.
+Windows and Mac are not started, and help is wanted: see the README.
