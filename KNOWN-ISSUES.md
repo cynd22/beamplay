@@ -13,8 +13,10 @@ yourself. If you meet one of these, a short note that you did still helps. Anyth
   display. The [details page](docs/controls.md#details) says so, and
   [troubleshooting](docs/troubleshooting.md) says what to close.
 - **Changing the look, seeking or switching tracks can cost a refresh.** Preparing the new
-  picture and drawing the beam share one lock. An earlier [offscreen test](reviews/2026-11-08-track-switch-misses.md#headless-measurement)
-  measured waits up to 3.9 ms, including during ordinary playback.
+  picture and drawing the beam share one lock. In [offscreen tests](reviews/2026-11-13-render-loop-holds.md)
+  the beam waited up to 7.8 ms after a look change, 6.8 ms when subtitles were first turned on,
+  and once 4.2 ms in ordinary playback. A refresh at 240 Hz is 4.17 ms. Pictures queued ahead
+  can hide a wait like that. Not fixed.
 - **A hung player in direct display cannot be left from the keyboard.** You need another
   computer and SSH: [what to do](docs/kms.md#if-the-player-hangs).
 - **Some timing failures keep the beam off until you restart the player**, even for
