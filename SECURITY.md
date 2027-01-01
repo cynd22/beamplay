@@ -7,7 +7,7 @@ under **Security and quality** to contact the maintainers privately. If the butt
 missing, open an issue asking only for a private contact. Leave out all details of the
 problem until you have a private channel.
 
-In private, say what an attacker could do, how to reproduce it, and which commit you used
+In private, say what an attacker could do, how to reproduce it, and which version you used
 (`beamplay/beamplay version`). This is one person's project, so an answer can take some
 days. Only the newest version gets fixes.
 

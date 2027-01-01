@@ -2,10 +2,10 @@
 
 What changed for someone using beamplay, newest first.
 
-## Unreleased: first public preview
+## 0.1.0 (2027-01-02): first public preview
 
 The first version anyone else can try. Build it from source
-([how](docs/install.md)). There is no prebuilt release. See [known issues](KNOWN-ISSUES.md).
+([how](docs/install.md)). There is no prebuilt player. See [known issues](KNOWN-ISSUES.md).
 
 - Plays film and TV with a rolling CRT beam on an HDR display, in a window or
   [directly](docs/kms.md), without the desktop.

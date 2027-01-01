@@ -21,22 +21,28 @@ import (
 
 const reportUsage = "usage: beamplay report [--no-gpu] [--film FILE] [--out FILE] [LOG]"
 
-// versionText names the build: the git commit Go recorded, and whether files
-// were changed after it. A build from a source archive has neither.
+// releaseVersion is the newest release this source belongs to. CHANGELOG.md and
+// nix/package.nix carry the same number; TestReleaseVersionAgrees checks them.
+const releaseVersion = "0.1.0"
+
+// versionText names the build: the release, the git commit Go recorded, and
+// whether files were changed after it. A source archive has only the release.
 func versionText() string {
-	info, ok := debug.ReadBuildInfo()
-	if !ok {
-		return "unknown build"
-	}
 	v := map[string]string{}
-	for _, s := range info.Settings {
-		v[s.Key] = s.Value
+	if info, ok := debug.ReadBuildInfo(); ok {
+		for _, s := range info.Settings {
+			v[s.Key] = s.Value
+		}
 	}
+	return versionFrom(v)
+}
+
+func versionFrom(v map[string]string) string {
 	rev := v["vcs.revision"]
 	if rev == "" {
-		return "built without git information"
+		return releaseVersion + ", built without git (source archive)"
 	}
-	text := "commit " + rev[:min(12, len(rev))]
+	text := releaseVersion + ", commit " + rev[:min(12, len(rev))]
 	if day, _, ok := strings.Cut(v["vcs.time"], "T"); ok {
 		text += " of " + day
 	}

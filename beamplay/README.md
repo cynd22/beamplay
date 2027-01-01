@@ -29,7 +29,7 @@ Build/runtime packages and installed versions: [system packages and build prefli
 | `beamplay compare [flags] PRESET... FILE` | play with up to nine presets on keys 1-9 |
 | `beamplay ab --a P --b P [flags] FILE` | blind A/B of two presets on a looping segment |
 | `beamplay pattern [flags] t1\|t2\|t4\|t4m\|decay` | calibration patterns (t4m: interactive linearity match; decay: dim fields, slow pans or a clip) |
-| `beamplay version` | the commit it was built from |
+| `beamplay version` | the release, and the commit it was built from |
 | `beamplay monitors` | connected monitors, their names for `--output`, and which report HDR; works on a text console |
 | `beamplay report [--film FILE] [--out FILE] [LOG]` | a [problem report](../docs/reporting.md) that leaves names out |
 | `beamplay probe [--no-gpu \| --json]` | outputs, HDR reference/peak, Night Light; no window. `--json`: the outputs only, as JSON (the UI's output picker; no GPU) |

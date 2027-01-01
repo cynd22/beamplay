@@ -9,7 +9,7 @@ let
 in
 buildGoModule {
   pname = "beamplay";
-  version = "0-unstable";
+  version = "0.1.0";
   src = lib.cleanSource ../.;
   modRoot = "beamplay";
   subPackages = [ "cmd/beamplay" ];
