@@ -20,10 +20,16 @@ The published notes are listed below; private development audits are omitted.
 - [2026-11-12-phosphor-decay-research.md](2026-11-12-phosphor-decay-research.md): Decay research and possible causes of the visible seam.
 - [2026-11-12-phosphor-decay.md](2026-11-12-phosphor-decay.md): Combined decay findings and unresolved viewing questions.
 - [2026-11-12-seam-adversary.md](2026-11-12-seam-adversary.md): Tests of the seam explanation, with retained probe artifacts.
+- [2026-11-13-beam-correctness.md](2026-11-13-beam-correctness.md): The beam compared with a real tube.
+- [2026-11-13-gamescope-distros-lease.md](2026-11-13-gamescope-distros-lease.md): gamescope, other systems and lending a monitor. The January 2027 note updates its part on lending.
 - [2026-11-13-picture-test-cache.md](2026-11-13-picture-test-cache.md): Picture-test cache proposal and implementation boundaries.
 - [2026-11-13-render-loop-holds.md](2026-11-13-render-loop-holds.md): Render-loop waits during playback transitions.
 - [2026-11-13-seek-offset.md](2026-11-13-seek-offset.md): Audio alignment after seeks and restarts.
 - [2026-11-13-test-time.md](2026-11-13-test-time.md): Measured test costs and faster check tiers.
+- [2026-11-13-wine-wayland-fullscreen.md](2026-11-13-wine-wayland-fullscreen.md): When KWin can skip compositing a window.
+- [2026-11-14-defect-review.md](2026-11-14-defect-review.md): Defects found after the code was reorganised.
+- [2026-11-25-window-vs-direct-timing-slack.md](2026-11-25-window-vs-direct-timing-slack.md): How much delay a window and direct display can take.
+- [2027-01-01-drm-lease.md](2027-01-01-drm-lease.md): Whether a player can borrow one monitor from the desktop.
 - [crt-shader-design-2026-11.md](crt-shader-design-2026-11.md): Picture-feature design drawn from established CRT shaders.
 - [halation-survey-2026-11.md](halation-survey-2026-11.md): Survey of glass glow and halation implementations.
 - [perf-gpu-2026-11.md](perf-gpu-2026-11.md): GPU pipeline costs and performance experiments.

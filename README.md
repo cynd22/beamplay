@@ -333,6 +333,7 @@ Neither is started. **Help wanted.**
 
 ## Read more
 
+- [All the guides, by what you want to do](docs/README.md)
 - [Design and measurements](DESIGN.md) and [how a picture gets to the screen](docs/how-a-picture-gets-to-the-screen.md)
 - [Looks](beamplay/presets/README.md), [picture features](docs/features.md) and [settings](docs/settings.md)
 - [Library](beamplay/ui/README.md), [command line](beamplay/README.md) and [direct playlists](docs/console-playlist.md)

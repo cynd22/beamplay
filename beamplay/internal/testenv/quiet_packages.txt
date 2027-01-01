@@ -4,8 +4,8 @@
 # the audio clock and its pump (audio), the console host and its child
 # processes (kmshost). In the 2026-11-25 audit 160 of player's 277 tests, 29 of
 # audio's 76 and 21 of kmshost's 33 wait on wall time somewhere
-# (reviews/2026-11-25-faster-check.md). Tests elsewhere that wait on wall time
-# call testenv.QuietMachine instead. One path per line, from beamplay/.
+# (see TESTING.md, "Automated", for the current rule). Other packages mark
+# wall-time tests with testenv.QuietMachine. One path per line, from beamplay/.
 internal/player
 internal/audio
 internal/kmshost

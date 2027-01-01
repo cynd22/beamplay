@@ -1,12 +1,18 @@
 # Testing
 
-How changes get checked. The October Phase 0 plan (mpv runs, hypothesis
-gates) is kept in the unpublished development record.
+Start with [automated tests](#automated-coordinate-machine-load-first)
+or [checks for a change](#checks-for-a-change). For playback problems,
+try [existing timing logs](#misses-from-ordinary-timing-logs) first.
+
+**Playback can start flashing without a keypress, including from the library.**
+For every on-screen command below, follow [Display runs](AGENTS.md#display-runs).
+Show nothing unless the person watching has agreed to that run.
 
 ## Automated (coordinate machine load first)
 
-A worker is whoever edits a change, human or agent, and runs the quick check;
-the host is whoever merges and runs the full check once on a machine with the GPU.
+For [listed prose-only changes](#checks-for-a-change), use the scoped check.
+Otherwise the worker who edits a change runs the quick check and the host
+who merges runs the full check once on a machine with the GPU.
 
 Offscreen checks still occupy the CPU and GPU. Follow the one-heavy-job rule
 in [AGENTS.md](AGENTS.md), and any task-specific read/write-only restriction.
@@ -17,8 +23,10 @@ sh scripts/check.sh --cpu-only    # build, vet, GPU-free Go + race suite
 go test ./internal/gpu            # offscreen GPU: shader vs CPU references, energy, ceiling
 ```
 
-UI suite (offscreen Qt; fine with env.sh sourced). From `beamplay/`, the
-gate's way: three isolated processes, about 75 s on an idle host:
+For the offscreen Qt suite, build a fresh player from `beamplay/` with
+`go build -o beamplay ./cmd/beamplay` so the CLI tests use your change.
+Choose one command below. The gate uses three isolated processes, about
+75 s on an idle host.
 
 ```sh
 python3 -I tools/ui_suite.py              # --shards N, or name modules: test_bar test_source
@@ -103,11 +111,12 @@ cd ui && python3 -I -m unittest discover -s tests -t tests   # one process, abou
   the offscreen UI suite with a freshly built player for its CLI tests.
   The one exception is a change made only of prose (below, "Checks for a
   change"): `--changed` runs its documentation checks and that is enough.
-  No arguments runs just the Go checks (including offscreen GPU tests). All
-  modes use `-count=1` for both Go passes: native libraries and external clips
+  With no arguments the script runs the preflight and Go checks (including
+  offscreen GPU tests) and skips the UI suite. Both Go passes use
+  `-count=1` because native libraries and external clips
   can change without invalidating Go's test-result cache.
-- Workers run `sh scripts/check.sh --cpu-only` before reporting; the host
-  runs `--full` before merge. CPU mode sets `BEAMPLAY_NO_GPU=1` and runs all
+- The worker check `sh scripts/check.sh --cpu-only` sets
+  `BEAMPLAY_NO_GPU=1` and runs all
   Go packages plain and with race, skipping device and local-socket tests
   through `internal/testenv`. Native build libraries, FFmpeg and synthetic
   clips are still needed. Missing CPU fixtures are generated on the first run;
@@ -206,11 +215,18 @@ Selection follows these rules:
 - **Prose-only changes take a fast path**, decided before the Go import graph
   loads (so it works where modules or native libraries are missing): when
   every changed file is Markdown on the prose list (`PROSE_GLOBS` in
-  `tools/scoped_check.py`: the repository root, `docs/` and `docs/media/`,
-  `reviews/`, and `beamplay/README.md`, `beamplay/ui/README.md`,
+  `tools/scoped_check.py`, including Markdown at the repository root except
+  `CHANGELOG.md`, which a test reads,
+  guides under `docs/`, reviews under `reviews/`, `beamplay/README.md`, `beamplay/ui/README.md`,
   `beamplay/ui/PROTOCOL.md`, `beamplay/internal/player/control/README.md`),
-  the check runs the selector regressions and `doc-check` (links resolve,
-  cited `file:line`s exist) and nothing else, and says so. Generated
+  the check runs the selector regressions and `doc_checks()` in
+  `tools/scoped_check.py` and nothing else. Both this function and the
+  regular check run `python3 -I tools/test_docs_map.py` from `beamplay/`
+  for public page reachability, links and headings. Outside dated reviews
+  the function also checks cited source line ranges. It cannot tell whether
+  a line still contains the right function.
+  The [install guide](docs/install.md) has a separate
+  dependency list test and is excluded from the fast path. Generated
   documents (`docs/settings.md`, `docs/features.md`,
   `docs/shader-features.md`), anything under `testdata/`, `presets/` (tests
   hash every file there) and `shaders/` are not on the list.
@@ -219,7 +235,7 @@ Selection follows these rules:
   prose-only change needs no `--full` before merge; anything else still does.
   Measured: about 1 s.
 - Generated document edits select just the settings/feature document
-  freshness tests. Any change that includes Markdown also runs `doc-check`.
+  freshness tests. Any change that includes Markdown also runs `doc_checks()`.
 - Module files, scripts, tools and unmapped inputs fall back to all Go packages
   and interface tests. `--cpu-only` still excludes GPU-device/socket Go tests
   and all interface tests, and reports those omissions explicitly.
@@ -368,6 +384,10 @@ and cannot measure physical missed refreshes.
 [Measured results](reviews/2026-11-25-window-vs-direct-timing-slack.md)
 
 ## Whole-picture goldens (offscreen)
+
+For the separate shader fixtures, read about
+[token and feature checks](beamplay/internal/crt/testdata/README.md) and
+[the recorded flash shapes](beamplay/internal/gpu/testdata/flash-shapes.md).
 
 From `beamplay/`, with `scripts/env.sh` sourced:
 
@@ -551,6 +571,9 @@ at 0 and 600 seconds with independent sample consumption (no audio device):
 
 ## Measure playback timing slack
 
+This deliberately delays frames with the beam on. Get the viewer's
+[agreement](AGENTS.md#display-runs) before either run.
+
 The sweep works with single-file `play`. Use the same file and look for
 both runs. Pick a moving clip with at least 30 seconds left. From the
 directory containing the built player, run this in the desktop session:
@@ -668,7 +691,8 @@ present completion, so a late sample can hide or invent a miss.
 
 ## Watched runs
 
-Short runs with a timing log, read back straight after:
+After [agreeing the run with the viewer](AGENTS.md#display-runs),
+keep it short and read the timing log straight afterwards.
 
 ```sh
 ./beamplay play --config presets/hd.toml --no-audio --timing-log ./logs/NAME.jsonl FILE
@@ -722,6 +746,7 @@ before use; none is required for ordinary playback.
 
 | Tool | Purpose and limits |
 |---|---|
+| [Find a test scene](docs/finding-test-scenes.md) | Search for a short passage with the picture or sound you need, offscreen. |
 | `beamplay/tools/miss_watch.py` | Collect KWin flip gaps and nearby journal evidence; optional `beamplay/tools/systemd/beamplay-miss-watch.service` has a checkout-specific path. |
 | `beamplay/tools/track_switch_probe.py` | Send timed track switches to a running control socket, then quit it; watched playback only, no UI overlay. |
 | `beamplay/tools/shader_set.py` | Show or edit one key across custom shaders; `--dry-run` previews writes, base presets refused unless explicitly allowed. |

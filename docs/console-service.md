@@ -102,3 +102,6 @@ available with the following command. The helper also writes
 ```sh
 journalctl -b -u "beamplay-console-$(id -u).service"
 ```
+
+**Why it works this way.** [The designs compared beforehand](kms-host-startup-options.md) are
+background from November 2026. You do not need them to install or use the service.

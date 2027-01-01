@@ -1,189 +1,204 @@
-# Working in this repo (agents and people)
+# Working on beamplay
 
-This is the entry point; read it in full at the start of every session.
-Then read `README.md` for the program and `DESIGN.md` for design choices.
-If `AGENTS.local.md` exists, read it too; it holds rules for the machine you
-are on. Longer guidance and filled-in examples are in
-[docs/working-practices.md](docs/working-practices.md).
+**Playback can start flashing without a keypress, including from the library.**
+The beam flashes for as long as it is on. Show nothing on a screen unless
+the person watching has agreed to that run. In ordinary playback the beam
+switches off by itself if, within one second, four separate stalls start
+or more than 24 refreshes are missed.
+
+**Being asked to play a film is not agreement to flashing.** First say that it
+flashes, and ask whether anyone who can see the screen has photosensitive
+epilepsy or reacts badly to flashing light. To check playback alone, use plain
+`beamplay play` without `--auto-beam`, and do not press B.
+
+Keep tests offscreen. Read the [player warning](README.md) and
+[Display runs](#display-runs) before any playback.
+
+Read this file in full at the start of every session, then the
+[README](README.md) for the player and any local agent instructions for
+this machine. Read [design choices](DESIGN.md) before changing behaviour or
+a default. The [guide index](docs/README.md)
+covers watching, troubleshooting and development.
+
+- **Could a defect harm someone or expose private information?** Follow
+  [Security](SECURITY.md) first. No issue, pull request, pushed commit, test
+  or public report may show the details.
+- **Contributing on GitHub?** Follow [Contributing](CONTRIBUTING.md#with-code)
+  through a pull request against `main`. Disclose AI help and review the change
+  yourself. Tracking, merging and cleanup belong to the host.
+- **Working with the maintainers?** A worker edits a change. The host merges
+  on a machine with the GPU (graphics card). You are the host only if the
+  maintainer said so. Otherwise stop at the pull request, even if you could
+  merge. Follow the local branch rules and
+  [working practices](docs/working-practices.md) for your assigned role.
+
+## Where to start
+
+The [code map](docs/how-a-picture-gets-to-the-screen.md#map-of-the-code)
+shows how the packages fit together. Code and test paths below start in
+`beamplay/`. A test filename without a path is beside the code.
+
+| Changing | Read | Start in | Check |
+|---|---|---|---|
+| A CRT look | [Presets](beamplay/presets/README.md) and [shader rules](docs/shader-features.md) | `presets/`, `shaders/`, `internal/player/plan/` | `plan_test.go`, [picture goldens](TESTING.md#whole-picture-goldens-offscreen) |
+| Beam activation or cut-off | [Timing](DESIGN.md#3-timing), [safety choices](DESIGN.md#4-design-choices), [automatic start](beamplay/ui/README.md#beam-on-automatically) | `internal/player/startup_beam.go`, `internal/pipeline/safety.go`, `ui/beamplay_ui/autobeam.py` | `startup_test.go`, `safety_test.go`, `ui/tests/test_autobeam_intent.py` |
+| Missed refreshes | [Timing](TIMING.md), [ordinary logs](TESTING.md#misses-from-ordinary-timing-logs), [experimental pacing](docs/pacing.md) | `internal/present/clock.go`, `internal/pacer/` | `clock_test.go`, `pacer_test.go` |
+| A setting | [Generated files](#layout-and-documentation), [UI metadata](beamplay/ui/README.md#for-agents) | `internal/config/keys.go` | `keys_test.go`, `presets_snapshot_test.go`, `settings_test.go`, `ui/tests/test_config_metadata.py` |
+| A key | [Desktop bindings](beamplay/ui/README.md#keys), [controls](docs/controls.md) | Library: `keys.default.toml`, `keymap.py`, `hotkeys.py` and `overlay_input.py` in `ui/beamplay_ui/`. Plain player: `internal/player/keys.go` | `ui/tests/test_keymap.py`, `keys_test.go` |
+| Sound or sync | [Drift from logs](TESTING.md#av-drift-from-normal-player-logs) | `internal/audio/` | `drift_test.go`, `timeline_test.go` |
+| Subtitles | [Picture path](docs/how-a-picture-gets-to-the-screen.md) | `internal/subs/`, `internal/picture/draw.go` | `internal/subs/ass_test.go`, `internal/subs/select_test.go` |
+| Direct display | [KMS](docs/kms.md), [console service](docs/console-service.md) | `internal/present/native_kms_lifetime.c`, `internal/kmshost/` | `kms_startup_test.go`, `host_test.go` |
+| Library UI or player messages | [UI rules](beamplay/ui/README.md#for-agents), [protocol](beamplay/ui/PROTOCOL.md) | `ui/beamplay_ui/qml/`, `ui/beamplay_ui/player_client.py` | `ui/tests/test_qml_smoke.py`, `ui/tests/test_player_client.py` |
+| A display port | [Windows and Mac](README.md#windows-and-mac), [output contract](beamplay/README.md#layout) | `internal/present/interface.go` | `internal/player/native_run_test.go` (simulated feedback) |
+| A guide | [Guide index](docs/README.md), [generated files](#layout-and-documentation) | Link the page from its reader's guide | `python3 -I tools/test_docs_map.py` |
+| A release number | [CHANGELOG.md](CHANGELOG.md) | Match its newest entry to `releaseVersion` in [report.go](beamplay/cmd/beamplay/report.go) and the version in [nix/package.nix](nix/package.nix) | `TestReleaseVersionAgrees` in `cmd/beamplay/version_test.go` |
 
 ## Before you touch anything
 
-1. **No surprise flashing.** Tests run offscreen unless a person asked
-   for a display run. See [Display runs](#display-runs).
-2. **Stay inside your scope.** If the task needs a file outside it, or cannot
-   be done as stated, stop and report: someone else may be editing that file.
-3. **Know [when a person is needed](#when-a-person-is-needed).** For
-   everything else: decide, do it, and say what you decided.
-4. **Keep known apart from guessed.** A cause is a hypothesis until a test
+1. **Stay inside your scope.** If the task needs a file outside it, or cannot
+   be done as stated, stop and report. Someone else may be editing that file.
+2. **Know [when a person is needed](#when-a-person-is-needed).** For
+   everything else, decide, do it, and say what you decided.
+3. **Keep known apart from guessed.** A cause is a hypothesis until a test
    that could have failed has run. Until then do not name it as the cause,
    in writing or in conversation.
-5. **Write down what you find.** A defect that lives only in a chat reply or
-   an agent's report is lost. See [Issues and small work](#issues-and-small-work).
-6. **Say what you did not do.** A check not run is reported as not run; a
-   skipped step is named.
+4. **Write down what you find.** A defect that lives only in a chat reply is
+   lost. Put it in your report; the host files it. See [Issues and small work](#issues-and-small-work).
+5. **Say what you did not do.** Report a check not run as not run. Name any
+   skipped step.
 
 ## Build and test
 
-A **worker** is whoever edits a change, human or agent. The **host** is
-whoever merges, on a machine with the GPU (graphics card).
+A task-specific read-only or write-only restriction takes precedence.
+**One heavy job at a time** on a playback machine. Agree a slot before
+the full check, the whole UI suite or long GPU runs. Even a scoped check
+can select these. The worker check is light.
+
+For a change entirely on the [prose list](TESTING.md#checks-for-a-change),
+use the scoped check below. Otherwise build and run the worker check
+before reporting. Start at the repository root.
 
 ```sh
 cd beamplay && . ./scripts/env.sh
 go build -o beamplay ./cmd/beamplay
-sh scripts/check.sh --sanitize        # opt-in address/undefined-behaviour checks; no GPU or UI
-sh scripts/check.sh --cpu-only        # worker check: build, vet, GPU-free Go + race suite
-go test ./internal/gpu                # offscreen GPU suite (no window; duration varies)
-sh scripts/check.sh --full            # host gate: adds gofmt, GPU tests and the UI suite
-python3 -I tools/ui_suite.py          # UI suite alone (offscreen Qt, three processes, about 75 s idle)
+sh scripts/check.sh --cpu-only
 ```
 
-| Tier | Who, when | Covers | Time |
-|---|---|---|---|
-| Focused tests | Worker, while editing | The package being changed | Seconds |
-| `check.sh --cpu-only` | Worker, before reporting | Build, vet, Go tests plain and under race; skips GPU-device and local-socket tests; no UI suite | About 1 min, warm caches |
-| `check.sh --full` | Host, **once**, right before merge | gofmt gate, build, vet, Go CPU/GPU tests with race, offscreen UI suite, all uncached (`-count=1`) | About 5.5 min (336 s median of eight runs on the reference machine, 2026-11-25) |
+From `beamplay/`, choose the check for the job.
 
-- Reviewers rerun only what the change touches. The full result goes in the PR.
-- `sh scripts/check.sh --changed [<base>]` runs only what a change can affect (changed Go packages and what depends on them, affected interface modules) and prints what it did not run. It never replaces the worker check before reporting or `--full` before a merge, except that a change made only of listed prose files takes a docs-only path that is the whole check for it.
-- A test that waits on wall time outside the packages in `internal/testenv/quiet_packages.txt` must call `testenv.QuietMachine(t)`; a guard test enforces it.
-- **One heavy job at a time** on a machine used for playback: the full gate,
-  the whole UI suite and long GPU runs disturb a film that is playing.
-  Agree a slot first. The worker check is not heavy.
-- Report a passing check with its numbers: how many tests ran, how many
-  skipped and why. "Passed" alone hides a suite that skipped everything.
-- A task-specific read-only or write-only restriction takes precedence over
-  the usual checks.
-- Optional pre-push hook for the worker check: `sh beamplay/scripts/install-hooks.sh`
-  from the repo root (shared by worktrees; refuses to replace an existing hook).
-- System libraries come from pkg-config (FFmpeg 9, libplacebo, SDL3,
-  Vulkan/RADV). `beamplay/scripts/played-versions` lists the libplacebo versions a film
-  has really played on; passing tests do not add one. Headless Vulkan works.
+- **While editing**, test the affected package. A test waiting on wall time
+  outside the [quiet packages](beamplay/internal/testenv/quiet_packages.txt)
+  calls `testenv.QuietMachine(t)` unless the [guard](TESTING.md#automated-coordinate-machine-load-first)
+  records why it is safe under load.
+- **Scope a change** with `sh scripts/check.sh --changed [<base>]`.
+  Add `--cpu-only` to exclude GPU-device, local-socket and UI tests.
+  Only the prose fast path replaces both the worker and full checks.
+- **For library code changes**, also run `python3 -I tools/ui_suite.py` with a
+  fresh player binary. Reviewers rerun only what the change touches.
+- **Host** runs `sh scripts/check.sh --full` once right before merge,
+  except on the prose fast path. Put the full result in the PR.
 
-`TESTING.md` is the reference for what each suite covers, fixtures, skips and
-the limits of the evidence. More: [Tests and checks](docs/working-practices.md#tests-and-checks).
+Report how many tests ran, how many skipped and why. "Passed" alone hides
+a suite that skipped everything.
+[Testing](TESTING.md) covers fixtures, GPU and sanitizer commands, the
+optional pre-push hook and limits of the evidence. See
+[build requirements](docs/install.md) and [libplacebo versions used for real films](beamplay/scripts/played-versions).
+Passing tests alone never add a version.
 
 ## Display runs
 
-The beam flashes the screen, so do not start an on-screen test that the person
-watching has not agreed to. Prefer arithmetic, frame
-readbacks or camera measurements when they can answer the question.
-An on-screen test asks one question in its shortest, dimmest form; explain
-what it will show before running it with the person watching.
-Do not change desktop HDR, refresh or brightness settings to make a test pass.
-Direct mode needs a real text console and exclusive control of the display.
+Only run a display test when a person requested it and the person watching
+agreed. Prefer arithmetic, frame readbacks or camera measurements when they
+can answer the question. Explain what the viewer will see before running it.
+Ask one question in the shortest, dimmest form. Do not change desktop HDR,
+refresh or brightness settings to make a test pass. Direct mode needs a real
+text console and exclusive control of the display.
 
-The beam starts off; B enables it only with qualified hardware timing.
-Esc leaves playback: the plain player quits, while the UI returns to the
-library, where Esc asks "Quit beamplay?". Output never exceeds 0.95 × the
-reported peak. Miss bursts and media errors withdraw the beam.
+The player starts with the beam off. B needs qualified hardware timing.
+The library requests activation by default. `compare`, `ab` and
+`play --auto-beam` can also turn it on. See the [startup rules](DESIGN.md#4-design-choices)
+and [library retries](beamplay/ui/README.md#beam-on-automatically).
+Media errors also switch the beam off.
+The [slack sweep](TESTING.md#reading-the-sweep) counts deliberately delayed
+misses separately. Output never exceeds 0.95 × the reported peak.
+
+Esc closes an open menu first. Leaving playback with Esc quits the plain
+player or returns to the library, where Esc asks "Quit beamplay?".
 Changes to these invariants or chosen defaults need maintainer approval.
 
 ## When a person is needed
 
-Asking costs the owner's attention and stalls the work; a list of twenty
-"please check" items gets none of them checked. Before you write "needs a
-person", ask: **what observation would settle this, and can an instrument
-make it?** Instruments here: a test, the picture hashes and `golden-compare`,
-the timing log, a frame readback, a camera. If one can, use it and report.
+Before you write "needs a person", ask **what observation would settle
+this, and can an instrument make it?** Consider a test, picture hashes
+and `golden-compare`, the timing log, a frame readback or a camera.
+If one can, use it and report.
 
-A person is needed when:
+A person is needed in these cases.
 
-1. **Only a person can perceive it:** whether a picture changed on purpose
-   looks right, is comfortable, or sounds in sync. An instrument can show
-   "unchanged" or "matches the reference"; it cannot show "better".
-2. **The choice is the owner's:** an invariant, a chosen default
-   (`DESIGN.md`), the licence, a name, what is private, or a design
-   choice the viewer would experience.
-3. **It cannot be undone or it faces outward:** publishing, deleting,
-   rewriting history.
-4. **You lack the authority or the hands:** installing software, hardware,
-   a screen someone is using.
+1. **Only a person can judge** whether an intentional change looks right,
+   feels comfortable or sounds in sync. Matching a reference cannot prove
+   that a change looks better.
+2. **The owner decides** invariants, [chosen defaults](DESIGN.md#chosen-defaults),
+   the licence, names, privacy and design choices the viewer would experience.
+3. **It cannot be undone or it faces outward.** Ask before publishing,
+   deleting or rewriting history.
+4. **You lack the authority or the hands** to install software, work on
+   hardware or use a screen someone is using.
 5. **The purpose is unclear** and the repository cannot tell you what is
    wanted. Ask one question, not a list.
 
 When you do need a person, finish what you can first, then ask plainly for
-the one thing: their eyes or their machine, for what, and for how long.
-That is a fine thing to ask. For a choice that can be undone, say "I will
-do X unless you say otherwise" and carry on.
+one thing. Say what you need their eyes or their machine for and how long
+it will take. For a reversible choice within your authority,
+say "I will do X unless you say otherwise" and carry on. Never infer display
+consent from silence.
 
-A person is not needed for a fix whose test failed before and whose oracle
-is written down, a move proved by identity tests, docs, tracker upkeep, or
-a merge that passes the gate and leaves pictures, timing choices and
-defaults unchanged. Do it and say what you did.
+Within your role, you can proceed without asking about a fix whose test
+failed before and whose expected result is written down, a move proved
+by identity tests, docs, tracker upkeep or a merge that passes the gate
+and leaves pictures, timing choices and defaults unchanged. Say what you did.
 
-"A viewer would see it" does not mean "only a person can verify it". A
-tested fix to visible behaviour merges; the PR tells the owner and asks for
-no test session. A timing-path change that keeps behaviour merges after
-review; then compare missed refreshes per minute in ordinary playback logs.
+"A viewer would see it" does not mean "only a person can verify it". The host
+merges a tested fix to visible behaviour. The PR tells the owner and asks
+for no test session. For timing changes that preserve behaviour, the host
+merges after review, then compares missed refreshes per minute in
+[ordinary playback logs](TESTING.md#misses-from-ordinary-timing-logs).
 A dedicated interleaved comparison is for added per-refresh work only.
 
 ## How to explain anything
 
-One shape serves a feature, a fix, a research note, a PR and a doc page.
-Scale it: one line per part is fine for a small change, and "nothing to run"
-is a valid answer.
+Use the [six-part explanation](docs/working-practices.md#the-six-part-shape)
+for features, fixes, research, PRs and docs. Give the idea, the user's
+problem, files and functions, how to run it, what verifies it and what
+remains unknown. A line each can be enough. Shader features open with
+the compact form. [Separate evidence from guesses](docs/working-practices.md#known-versus-guessed).
+Name a test, command, measurement, `file:line` or commit for every important
+claim. [Leave out the session history](docs/working-practices.md#how-much-to-write).
 
-1. **The idea.** What it is, in a sentence or two.
-2. **Why it exists.** The problem, as a user would meet it.
-3. **Where it lives.** Files and functions.
-4. **How to run it.** The setting, key or command.
-5. **How to tell whether it worked.** The test, measurement or thing to look for.
-6. **What we still do not know.** Unverified, untested, undecided. This is
-   the part most often skipped; do not round it up to "done".
-
-Feature files in `beamplay/shaders/` open with a compact form of this.
-A fix, written this way:
-
-> **Idea:** A broken pixel value (not a number, or infinite) is now drawn as
-> black. **Why:** It used to be drawn at the brightest light allowed, so one
-> bad value became a bright dot. **Where:** `physical_nits` in
-> `beamplay/shaders/black_lift.glsl`; CPU mirror `Output.Code` in
-> `internal/beamref/output.go`. **Run:** nothing to turn on. **Worked?**
-> `TestOutputNonfiniteBlack` in `internal/gpu` and `internal/beamref` failed
-> before and passes now. **Not known:** whether any real file produces such
-> values; the test uses a synthetic 8×8 field.
-
-**How much to write:** enough that a competent reader who was not there can
-see what caused what, and can check it, without replaying the investigation.
-
-- Too much: the story of the session, or every idea that was tried. Keep a
-  rejected idea only if the next reader would walk into it again, in one
-  line with what refuted it.
-- Too little: a clean account with nothing to check it by. Every claim that
-  matters names a test, command, measurement, `file:line` or commit.
-- Too loose: the same fact written by hand in two places, which will drift
-  apart. State it once, where it is made true, and link or generate from it.
-
-Plain language: short sentences, ordinary words, a few words of explanation
-for any term a newcomer would not know. Numbers carry units and where they
-were measured ("on the reference setup" for a one-machine fact). Dates are
-absolute (2026-11-13, not "yesterday"); read the clock, do not write a time
-from memory. No personal names, private issue numbers or branch names in
-code comments, commit messages or docs: they rot and they leak. Say the
-reason in words. More: [How much to write](docs/working-practices.md#how-much-to-write),
-[Known versus guessed](docs/working-practices.md#known-versus-guessed).
+Use short sentences and ordinary words. Explain unfamiliar terms. Give
+units and where you measured. Use absolute dates and read the clock before
+writing a time. Keep personal names, private issue numbers and branch names
+out of code comments, commit messages and docs. Say the reason in words.
 
 ## Layout and documentation
 
-- See the package map in `README.md`; player code is under `beamplay/`,
-  picture-feature sources under `beamplay/shaders/`, and guides under `docs/`.
-- Keep docs short and current; update the guide a change affects. Put long
-  reasoning and dated research in `reviews/` or the commit message.
-- Preserve measurements and reasons; test an old diagnosis before trusting it.
-- One home per concern. If two places must agree (the settings table and
-  its reference page, the interface and the player), generate one from the
-  other or test that they agree.
-- Do not edit generated documentation by hand. `docs/settings.md` comes from
-  the config key table (`go generate ./internal/config`); `docs/features.md`
-  comes from shader feature metadata (`go generate ./internal/crt`), both
-  run from `beamplay/`. Tests fail when they are stale.
-- A guard such as a pinned hash exists to catch accidents, not to forbid
-  change. An intended change updates the guard in the same commit and says why.
+- Update the affected guide. Keep long reasoning and dated evidence in
+  [reviews](reviews/README.md) or the commit message. Preserve measurements
+  and reasons. Test an old diagnosis before trusting it.
+- State each fact once. Generate or test agreement where two files must match.
+  **Do not edit generated pages by hand.** From `beamplay/`, run
+  `go generate ./internal/config` for [settings](docs/settings.md).
+  For a key change, rebuild and [refresh the UI snapshot and fixtures](beamplay/ui/README.md#for-agents).
+- Run `go generate ./internal/crt` for [features](docs/features.md) from
+  shader metadata and the [shader standard](docs/shader-features.md) from
+  `internal/crt/shader_docs.go`. Tests check freshness.
+- Pinned hashes catch accidents. Explain an intended change and update its
+  guard in the same commit.
 
 ## Editing, fixes and review
 
 - Code, tests and docs are all fair game inside your scope. Use short-lived
-  `fix/`, `feat/`, `docs/` or `refactor/` branches; target `main`.
+  `fix/`, `feat/`, `docs/` or `refactor/` branches.
 - **Commit message:** what was wrong, as a user would meet it, and what is
   right now. One cause per commit, so each can be reviewed and reverted alone.
 - **A fix carries a test** named for the behaviour, which failed before and
@@ -195,9 +210,9 @@ reason in words. More: [How much to write](docs/working-practices.md#how-much-to
   reviewed. Prove the move changed nothing, merge it, then change behaviour.
 - **Picture output has three guards:** shader token identity (comments
   ignored), golden picture hashes, and CPU mirrors of shader arithmetic. A
-  refactor keeps all three unchanged; a behaviour change says which moved
-  and why. Never regenerate a golden on the change under test (`TESTING.md`,
-  "Whole-picture goldens").
+  refactor keeps all three unchanged. A behaviour change says which moved
+  and why. Never regenerate a [golden](TESTING.md#whole-picture-goldens-offscreen)
+  on the change under test.
 - A bound that depends on machine load is a measurement, run on purpose on
   an idle machine, and not part of the gate: it would fail at random there.
 - Real clips stay local in `testclips/real/` (ignored). Session logs go in
@@ -213,57 +228,34 @@ More: [Writing up a fix](docs/working-practices.md#writing-up-a-fix),
 
 ## Issues and small work
 
-- Search for an existing issue first. One issue per root cause. The title is
-  the visible symptom or the goal, not the fix.
-- Every issue, PR and substantial comment opens with a plain block, so a
-  reader who is not a specialist can stop after four lines:
-  **In short** (one or two sentences), **What you'd notice** (as a user, or
-  "nothing: internal"), **Needs the owner?** (no, or yes and the one thing),
-  **State**. Detail follows: where in the code, how to reproduce, known
-  versus guessed. In a PR the detail takes the six-part shape and includes
-  the tests run and any unresolved display judgement.
-- Keep **State** true in the body, not only in a comment. Close or comment
-  when the work lands, and say which change did it. Issues point at
-  commits; commit messages do not carry issue numbers.
-- **Two places, by who needs to read them.** The repository's issue tracker
-  answers "what is wrong or wanted, and must a person act?" A local work
-  list answers "who does what next, and what waits on what?": steps,
-  follow-ups, "seen, not fixed" items, held work. The maintainers keep
-  theirs in beads (`bd`); its database is not published. The test: would
-  the owner want to be told, or a newcomer search for it? Then the tracker.
-- A tracker issue must make sense without the work list. An item that needs
-  a person becomes a tracker issue. No access to the list? Use your report.
-- Finished work that waits on a person is **held**: an open PR that says
-  why it is held and what would release it.
+Follow the private reporting rule above. For ordinary problems, check
+[known issues](KNOWN-ISSUES.md) and search existing issues before using
+the [reporting guide](docs/reporting.md). Keep one issue per root cause.
+The host keeps [issues and PRs](docs/working-practices.md#issues-and-pull-requests)
+current and [tracks follow-ups](docs/working-practices.md#tracking-work).
+Without access to the work list, put follow-ups in your report.
 
-More: [Issues and pull requests](docs/working-practices.md#issues-and-pull-requests),
-[Tracking work](docs/working-practices.md#tracking-work).
+A decision needing a person belongs in the tracker. A finished change
+waiting on someone stays in an open, **held** PR saying why and what
+would release it.
 
 ## Working with other agents
 
-- **Many builders, one merge at a time**, each onto the base as it is then.
-  Parallel work is safe when scopes are separate paths.
-- **Shared files belong to the host:** the progress log and shared test
-  helpers. Workers do not edit them. The host resolves mechanical conflicts
-  only; a conflict in logic goes back to a builder.
-- **A brief states** the purpose and reader, the scope (paths), what must
-  not change and why, how to check, and what to write at the end. Give reasons: a bare rule is followed too literally.
-- **Whoever directs other agents pays attention to them:** read what each
-  is doing, notice one that is stuck or has stopped early with more to
-  find, and step in. For open-ended searches, do not stop at the first few
-  results: when your list runs dry, look again; stop when a fresh look
-  finds nothing worth reporting. Never pad a report.
-- **Reports are files** at the top of the worktree with fixed headings
-  (`REPORT.md`, `FINDINGS.md`, `VERDICTS.md`), so the next reader can use them.
-- In a defect review, finder, judge and fixer are different agents, and a
-  finding needs executed evidence and an oracle (why the result is wrong).
-
-More, including second reads, merging and agents that cannot push:
-[Working with many agents](docs/working-practices.md#working-with-many-agents).
+- [Assign separate paths and explain the brief](docs/working-practices.md#the-brief).
+  Workers leave shared test helpers and the progress log to the host.
+  Merge one change at a time against the current base. The host resolves
+  mechanical conflicts and sends logic conflicts back to a builder.
+- [Supervise the work](docs/working-practices.md#working-with-many-agents).
+  Notice a stalled worker or an early stop and step in. For an open search,
+  look again until a fresh pass finds nothing worth reporting. Never pad.
+- Use the [report files and headings](docs/working-practices.md#reports)
+  for assigned team work. In a defect review, separate finder, judge and
+  fixer. Each finding needs executed evidence and a reason the result is wrong.
 
 ## What "done" means
 
-Built; checked at the right tier, with numbers; explained in the six-part
-shape; issue closed or commented; nothing left only in someone's head. For
-the host, also: full gate run once, progress entry written, the merged
-branch and its worktree removed. If a step was skipped, say which.
+Build, check at the right tier with numbers, explain in six parts and
+leave nothing only in someone's head. The host closes or comments on the
+issue, runs the full gate once unless the prose exception applies, writes
+the progress entry and removes the merged branch and its worktree.
+If a step was skipped, say which.

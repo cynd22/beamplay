@@ -2,6 +2,12 @@
 
 Each entry starts with what you would see, then what to do.
 
+**Stuck in direct display with a dead keyboard?** [How to get out](kms.md#if-the-player-hangs).
+
+- **The picture flickers, flashes unevenly or shows bands.** Stop the film first: it is hard on
+  the eyes. This usually means refreshes were missed, and the beam can still be on. Go to
+  "Frequent missed refreshes" below. The [report](reporting.md#where-the-logs-are) has one line a
+  minute, so you can see what changed at the time it began.
 - **The beam stayed off.** Startup needs one steady second of qualified
   display timing after the first picture. Check the reason on the bar.
   Below 49.5 planned sweeps/s automatic startup is disabled. Press
@@ -48,8 +54,5 @@ Each entry starts with what you would see, then what to do.
   log. Look at the error near the end, and at lines starting with `# ui:`,
   which say when and why the beam went off. Where the logs are kept:
   [player logs](../beamplay/ui/README.md#player-logs).
-
-Problems in direct display mode have their own section:
-[if the player hangs](kms.md#if-the-player-hangs).
 
 Still wrong? [How to report a problem](reporting.md) makes a report you can post.

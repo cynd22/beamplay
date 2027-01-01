@@ -1,13 +1,12 @@
 # Working practices
 
-The longer companion to [AGENTS.md](../AGENTS.md). That file holds the rules
-and is read in full every session. This one holds the reasons, the formats
-and filled-in examples; read the section you need.
+Sending a patch on GitHub? Start with [Contributing](../CONTRIBUTING.md).
+This guide explains the maintainers' work. Read [AGENTS.md](../AGENTS.md)
+in full every session, then use the section you need here.
 
-It does not repeat what other files make true. Test tiers, fixtures and
-golden pictures are in [TESTING.md](../TESTING.md); design choices are in
-[design notes](../DESIGN.md); the feature-file standard is in
-[shader-features.md](shader-features.md).
+See [Testing](../TESTING.md) for checks, fixtures and golden pictures,
+[Design](../DESIGN.md) for the reasons behind the player's behaviour and
+[Shader feature files](shader-features.md) for the feature standard.
 
 Terms: a **worker** edits a change; the **host** merges it and runs the
 full check; the **owner** decides what the player should look like and
@@ -29,10 +28,8 @@ Four ways to miss it:
 | No handle | A clean account with nothing to check it by | Name the test, command, measurement, `file:line` or commit for each claim that matters. |
 | Duplicate truth | The same fact written by hand in two places | State it once, where it is made true. Link to it or generate from it. |
 
-The project already avoids duplicate truth in its documents: the settings
-and features pages are generated from the code, and a test fails when they
-are stale. Apply the same idea to prose. This file follows it, which is why
-it points at `TESTING.md` for commands.
+For example, tests check that the [generated guides](../AGENTS.md#layout-and-documentation)
+match their sources. For prose, link to the page that owns the detail.
 
 ## The six-part shape
 
@@ -57,8 +54,8 @@ in `reviews/` use the full form.
 
 **How to use it.** Scale it to the change. One line per part is fine. "How
 to run it: nothing to run" is a valid answer. A commit message for a small
-fix needs only what was wrong and what is right now. A worked fix is in
-[AGENTS.md](../AGENTS.md#how-to-explain-anything).
+fix needs only what was wrong and what is right now. See the
+[worked pull request](#issues-and-pull-requests).
 
 **How to tell it worked.** A reader who did not write the change can say
 what it does, find it, run it, and name what is still open, from the
@@ -140,9 +137,9 @@ picture hash is the same.
 written by the host at merge. Workers do not edit it. When workers were not told this,
 every one of nine added an entry and every merge conflicted there.
 
-**Seen, not fixed.** Every report ends with the defects noticed outside
-its scope, with `file:line`. They go on the work list. This keeps the
-change small without losing what was seen.
+**Seen, not fixed.** If you notice defects outside your scope, end the
+report with those defects and their `file:line`. The host records them
+on the work list. Omit the section when there are none.
 
 **How much detail.** Apply [How much to write](#how-much-to-write). The
 reader should learn what the user met, what caused it, where the change
@@ -151,8 +148,10 @@ these out.
 
 ## Issues and pull requests
 
-Every issue, pull request and substantial comment opens with the plain
-block. Detail follows under a heading.
+For a problem that could harm someone or reveal private information,
+follow [Security](../SECURITY.md) before posting anything. For ordinary
+work, maintainers open each issue, pull request and substantial comment
+with the plain block. Detail follows under a heading.
 
 ```
 **In short:** one or two sentences a non-specialist can follow.
@@ -170,17 +169,18 @@ merged, waiting for a look / held (why) / parked (why).
   counts, checks not run, changes a viewer would notice (each with
   "only a person can verify? yes / no: what verified it"), and seen, not
   fixed.
-- **Comments** lead with the outcome in one sentence ("Fixed on main",
-  "Checked: not a bug"), then the evidence.
+- **Comments** give the outcome in the first sentence, then the evidence.
+  In a substantial comment, put that sentence under **In short**.
 - **Keep State true in the body.** A reader should not have to read every
   comment to learn where things stand.
 - **Closing:** say which change did it and where any remainder went. Work
-  fixed on an unmerged branch stays open until it reaches `main`.
+  fixed on an unmerged branch stays open until it reaches the integration branch.
 - **Links run one way.** The tracker points at commits. Commit messages
   and docs do not carry issue numbers, since those mean nothing in a copy
   of the repository without the tracker.
 
-A filled-in issue. The numbers and the test are from the project.
+This example records an issue as it stood when filed. The bound is now
+[an opt-in measurement](../TESTING.md#optional-gpu-cost-measurements).
 
 ```
 Title: A GPU time-budget test fails when other programs use the graphics card
@@ -228,13 +228,12 @@ Picture guards: CPU mirror changed (new policy). Token identity: one
   arithmetic stays pinned. Golden hashes: <unchanged, or which cases moved>.
 Changes a viewer would notice: a broken pixel is black, not bright.
   Only a person can verify? No: TestOutputNonfiniteBlack reads the pixels back.
-Seen, not fixed: none.
 ```
 
 ## Tests and checks
 
-The tiers and commands are in [AGENTS.md](../AGENTS.md#build-and-test);
-what each suite covers is in `TESTING.md`. The practices on top:
+Choose a check in [AGENTS.md](../AGENTS.md#build-and-test).
+[Testing](../TESTING.md) explains what each suite covers.
 
 - **Report numbers.** How many tests ran, how many skipped and why. A check
   that was not run is reported as not run.
@@ -244,8 +243,6 @@ what each suite covers is in `TESTING.md`. The practices on top:
 - **Load-sensitive bounds are measurements, not gates.** A time bound that
   depends on what else the machine is doing fails at random in a shared
   check. Keep it as a measurement run on purpose on an idle machine.
-  *Not yet fully applied:* at least one GPU time bound is still in the full
-  check and has failed under load (see the example issue above).
 - **Local media.** A test that needs a real clip skips cleanly when it is
   missing and says what kind of clip is wanted.
 - **Picture output is guarded three ways.** Shader token identity (the
@@ -259,8 +256,9 @@ what each suite covers is in `TESTING.md`. The practices on top:
 
 ## What the reorganisation taught us
 
-On 2026-11-13 the player was split into the packages listed in the README
-map. These are the lessons, with what was measured.
+On 2026-11-13 the player was split into packages. See the
+[current code map](how-a-picture-gets-to-the-screen.md#map-of-the-code).
+These are the lessons, with what was measured.
 
 **Move first, change later.** A move that also changes behaviour cannot be
 reviewed, because every line differs. Prove the move with identity tests
@@ -390,12 +388,13 @@ first reader's reasoning. A different kind of reader helps further.
 ### Merging
 
 - Many builders, one merge at a time, each onto the base as it is then.
-- The host runs the full check once, right before the merge.
+- The host runs the full check once, right before the merge, except for
+  [changes entirely on the prose fast path](../TESTING.md#checks-for-a-change).
 - The host resolves mechanical conflicts, such as two entries added to a
   log. A conflict in logic goes back to a builder, usually a fresh one
   given both sides, because the host wrote neither.
-- An agent on another machine, or in a sandbox, cannot push or reach the
-  tracker. It commits locally and writes its report; the host fetches,
+- If a worker cannot push or reach the tracker, it commits locally
+  and writes its report unless the brief says otherwise. The host fetches,
   merges, pushes and files the issues.
 - Check on delegated agents at intervals; a stuck one can run for hours.
   Stop an agent properly before removing its terminal, or it may keep

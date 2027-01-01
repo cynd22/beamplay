@@ -119,14 +119,9 @@ to be measured separately.
 **While the player runs, switching VT is held.** Ctrl+Alt+F1 does nothing
 until it quits. This is on purpose: if the desktop came back while the
 player still owned the monitor, the desktop would stay black until you
-switched away and back again. For a hung manual run, use SSH and
-`ps -C beamplay -o pid,tty,args` to identify the player on that VT. Send
-`kill -TERM PID` to that process, then `kill -KILL PID` only if necessary.
-Keep the launcher alive to restore the terminal. For a library handover
-use the [sender recovery instructions](#if-the-player-hangs) instead.
-Ctrl+C needs a responsive input thread.
-The hold is released after
-the feedback thread stops and the swapchain and Vulkan device are destroyed;
+switched away and back again. If it hangs, see
+[how to get out](#if-the-player-hangs). Ctrl+C needs a responsive input thread.
+The hold is released after the feedback thread stops and the swapchain and Vulkan device are destroyed;
 it also ends when the process dies. Startup fails if raw terminal input or
 the VT hold cannot be established.
 
@@ -360,17 +355,41 @@ exit.
 
 ### If the player hangs
 
-The host does not read keys while the player runs. Ctrl+C is decoded by the
-player in raw terminal mode. A stuck player needs an external stop request.
+**If it is still flashing, turn the monitor off at its own button first.**
+
+The keyboard cannot stop a stuck player. Log in to this computer over SSH from
+another computer or a phone. SSH has to be switched on here beforehand, so set
+it up and try it before you need it. Then it depends on how you started the film.
+
+**I started it from a text console** (`kms-play.sh` or `kms-list.sh`):
+
+1. `ps -C beamplay -o pid,tty,args` lists the players. Pick the one on the
+   console you used (F3 is `tty3`).
+2. `kill -TERM PID` with its number.
+3. Only if it is still there after a few seconds: `kill -KILL PID`.
+
+Leave the `kms-play.sh` or `kms-list.sh` script running. It gives the console back.
+
+**I started it from the library:**
+
+1. `pgrep -af 'beamplay kms-send'` shows the sender for this run.
+2. `kill -TERM PID` with its number.
+3. If nothing changes after a few seconds, run the same `kill -TERM PID` again.
+
+Leave the host running. It gives the console back and returns to the desktop.
+
+If neither works, the graphics driver itself may be stuck. Restart the computer:
+`sudo reboot`.
+
+**What happens underneath.** The host does not read keys while the player runs,
+and Ctrl+C is decoded by the player in raw terminal mode.
 A Folders handover uses the single control connection for the library.
 A saved list runs independently without that connection. Silence in the
 player log during playback is normal.
 
-For a library handover, over ssh find this run's sender with
-`pgrep -af 'beamplay kms-send'`, then run `kill -TERM PID` with that sender's
-PID. The host asks the player to quit, kills it after the helper’s grace period (five seconds for the manual
-helper, one second for the service),
-restores the terminal and returns to the previous VT. A second
+After the first `kill -TERM` to the sender, the host asks the player
+to quit, kills it after the helper’s grace period (five seconds for the manual
+helper, one second for the service), restores the terminal and returns to the previous VT. A second
 `kill -TERM PID` to the same sender requests an immediate player kill. Keep
 the host running so it can restore the terminal and switch back. This
 recovery needs a working host and kernel; it cannot recover a stuck driver.

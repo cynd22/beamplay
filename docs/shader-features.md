@@ -1,5 +1,9 @@
 # Shader feature files
 
+**Generated page.** Edit [ShaderStandard](../beamplay/internal/crt/shader_docs.go)
+for the text or [the shader files](../beamplay/shaders/) for feature metadata.
+From `beamplay/`, run `go generate ./internal/crt`. Do not edit this page by hand.
+
 This split changes where the shader is read, not the picture it draws.
 A shader is a small program run on the graphics card. A stage here is one
 existing program: native (beam and scanlines) or look (picture preparation).

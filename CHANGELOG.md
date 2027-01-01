@@ -2,6 +2,20 @@
 
 What changed for someone using beamplay, newest first.
 
+## 0.1.1 (2027-01-02): find your way around
+
+The player itself is the same as 0.1.0. This one is about the documentation.
+
+- **The rules for coding agents now say plainly that playback can start flashing without a key
+  press.** If an agent works on your copy, use this version.
+- A [map of the guides](docs/README.md), by what you are trying to do.
+- **Stuck in direct display with a dead keyboard?** [How to get out](docs/kms.md#if-the-player-hangs)
+  now starts with how you started the film. It needs SSH switched on beforehand.
+- [Troubleshooting](docs/troubleshooting.md) says what to do when the picture flickers.
+- [Known issues](KNOWN-ISSUES.md) gives the longest waits measured after a look change: 7.8 ms,
+  where it said 3.9 ms.
+- Windows and Mac: not started, [help wanted](README.md#windows-and-mac).
+
 ## 0.1.0 (2027-01-02): first public preview
 
 The first version anyone else can try. Build it from source

@@ -1,5 +1,8 @@
 # How a picture gets to the screen
 
+Looking for a package? Jump to the [code map](#map-of-the-code).
+For what the player does at each step, start with [the layers](#who-does-what).
+
 beamplay makes the tube picture once per film frame, then makes a different
 beam picture for every panel refresh. At nominal 24 frames/s on a 240 Hz panel,
 one film frame lasts ten refreshes; the simulated tube sweeps it four times
@@ -8,7 +11,8 @@ actual rates follow that timing, while the examples use nominal values.
 
 This follows the normal window player on this integration (2026-11-13); stage 7
 also explains the implemented direct-display alternative.
-Locations are relative to the repo root; search by function if lines move.
+Full paths start at the repository root. Short package paths start at
+`beamplay/internal/`. Search for the named function in each file.
 Optional stages run only when enabled; the order follows the usual SD look.
 `present.Display` is the renderer's output interface for both native backends;
 offscreen run-loop tests inject images and feedback through it. Command
@@ -18,13 +22,13 @@ constructors wire optional services explicitly through `player.Capabilities`.
 
 | Layer | Its job | Where to start reading |
 |---|---|---|
-| Library UI | Choose files, remember a place, send controls | `beamplay/ui/beamplay_ui/backend.py:353`, `playCurrent` |
-| Go player | Keep media time, picture history and beam safety | `beamplay/internal/player/native_run.go:24`, `NativeRenderer.Run` |
+| Library UI | Choose files, remember a place, send controls | `beamplay/ui/beamplay_ui/backend.py`, `playCurrent` |
+| Go player | Keep media time, picture history and beam safety | `beamplay/internal/player/native_run.go`, `NativeRenderer.Run` |
 | Picture pipeline | Draw each source frame through the source fixes and look | `beamplay/internal/picture/draw.go`, `Draw` |
-| FFmpeg | Read the file and decode compressed video | `beamplay/internal/media/shim.c:99`, `bp_media_open` |
-| libplacebo | Map decoded pictures to the GPU, convert colour, scale and dispatch shaders | `beamplay/internal/gpu/shim.c:2123`, `bp_render_frame_begin_overlay` |
+| FFmpeg | Read the file and decode compressed video | `beamplay/internal/media/shim.c`, `bp_media_open` |
+| libplacebo | Map decoded pictures to the GPU, convert colour, scale and dispatch shaders | `beamplay/internal/gpu/shim.c`, `bp_render_frame_begin_overlay` |
 | C presenter + SDL3 | Own the window and Vulkan presentation; collect Wayland feedback | `beamplay/internal/present/native_window.c`, `bp_display_open` |
-| GLSL shaders | Draw the tube and calculate each refresh's light | `beamplay/shaders/beam_output.glsl:9`, `beamplay` |
+| GLSL shaders | Draw the tube and calculate each refresh's light | `beamplay/shaders/beam_output.glsl`, `beamplay` |
 | Vulkan + driver | Submit drawing and presentation to the GPU | `beamplay/internal/present/native.c`, `native_present` (handover) |
 | Wayland + KWin | Carry the window to the desktop compositor, which owns the output | `beamplay/internal/present/native.c`, `present_request` (boundary) |
 | Kernel + monitor | Deliver and show the output | Beyond the inspected player code; see stage 7 |
@@ -70,15 +74,15 @@ FFmpeg opens the container, finds the video stream and turns its compressed
 packets into a frame with a presentation time and colour tags. The Go
 picture worker uses software decode here; it also detects whether the file
 needs deinterlacing or removal of film-to-TV repeated fields.
-Where: `beamplay/internal/player/native_picture.go:19`, `NativeRenderer.picture`
+Where: `beamplay/internal/player/native_picture.go`, `NativeRenderer.picture`
 (no hardware device requested);
-`beamplay/internal/media/media.go:160`, `OpenWithOptions`, and `:317`, `Decoder.Next`;
-`beamplay/internal/media/shim.c:583`, `decode_frame`.
+`beamplay/internal/media/media.go`, `OpenWithOptions` and `Decoder.Next`;
+`beamplay/internal/media/shim.c`, `decode_frame`.
 Interlaced material uses `bwdif`; telecine uses `fieldmatch`, `bwdif`, then
-`decimate` (`beamplay/internal/media/media.go:227` and `:233`). Progressive film passes without those filters.
+`decimate` (`beamplay/internal/media/media.go`, `OpenWithOptions`). Progressive film passes without those filters.
 
 Guard: a decode error must withdraw the beam, rather than keep sweeping a
-bad picture. `NativeRenderer.mediaFailed` (`beamplay/internal/player/native.go:120`)
+bad picture. `NativeRenderer.mediaFailed` (`beamplay/internal/player/native.go`)
 sets a sticky stop flag; `renderLoop.beam` checks it on every refresh.
 
 ## 2. Turn it into a picture the tube can use
@@ -87,9 +91,9 @@ libplacebo uploads/maps that frame, reads its colour information and renders
 it as linear BT.2020 RGB in a floating-point texture. It scales into the
 planned picture rectangle: an SD look uses the configured tube samples and
 lines, with black bars where the film does not fill the tube.
-Where: `beamplay/internal/player/plan/plan.go:96`, `BuildVariantWithDecay` (size and cadence),
+Where: `beamplay/internal/player/plan/plan.go`, `BuildVariantWithDecay` (size and cadence),
 and `beamplay/internal/picture/draw.go`, `Draw` (pass order);
-`beamplay/internal/gpu/shim.c:2061`, `bp_render_target`, and `:2123`,
+`beamplay/internal/gpu/shim.c`, `bp_render_target` and
 `bp_render_frame_begin_overlay` (Spline36 enlargement, Mitchell reduction).
 
 Phone-style display matrices are honoured here: right-angle rotation and
@@ -104,20 +108,20 @@ unsupported: playback keeps the file's fixed stream orientation and logs once.
 Files without an orientation transform keep the existing pixel path.
 
 Optional deband smooths steps in the source planes before scaling/colour
-conversion (`beamplay/internal/gpu/shim.c:1892`, `bp_deband_hook`). Optional
+conversion (`beamplay/internal/gpu/shim.c`, `bp_deband_hook`). Optional
 deflicker measures the scaled film, changes its exposure, then draws the
 subtitles, so text does not flicker with the correction
 (`beamplay/internal/picture/deflicker.go`, `LookTextures.deflick`;
-`beamplay/shaders/deflicker.glsl:16`, `look_mean`, and
-`beamplay/shaders/deflicker_gain.glsl:15`, `look_gain`).
+`beamplay/shaders/deflicker.glsl`, `look_mean`, and
+`beamplay/shaders/deflicker_gain.glsl`, `look_gain`).
 Without deflicker, libplacebo blends subtitles during the picture render.
 Subtitle changes update placement and colour alone when the packed coverage
 bytes are identical; changed glyphs or atlas layout trigger a full upload.
 
 Guard: source fixes and subtitles must still pass through the final light
 ceiling. A GPU/render failure stops playback; a deband failure instead
-turns that optional correction off and is reported (`beamplay/internal/player/native_picture.go:616`,
-`pictureWorker.deliver`; `beamplay/internal/gpu/shim.c:2123`, `bp_render_frame_begin_overlay`).
+turns that optional correction off and is reported (`beamplay/internal/player/native_picture.go`,
+`pictureWorker.deliver`; `beamplay/internal/gpu/shim.c`, `bp_render_frame_begin_overlay`).
 
 ## 3. Draw the tube, in this order
 
@@ -126,9 +130,9 @@ orders them; they run once for each new source picture, not every refresh.
 
 | Order | What the pass adds | File and function |
 |---|---|---|
-| 1. Signal | Optional tube colours, white point and gamma; S-video/composite settings also soften the encoded signal. RGB skips that cable blur. | `beamplay/internal/gpu/look.go:76`, `Device.LookSignal`; `beamplay/shaders/tube_colour.glsl:28`, `look_yiq`, then `:33`, `look_signal` |
-| 2. Horizontal spot | Spreads each line sideways, resampling toward panel width. A fixed spot narrower than 1/8 source pixel scales its filter weights to keep the nearest weight from rounding to zero. Automatic spot width follows brightness only with `beam_bloom > 0`. Optional SVM moves light toward the bright side of edges. | `beamplay/shaders/svm.glsl:20`, `svm_texel`; `beamplay/shaders/horizontal_spot.glsl`, `line_colour` and `line_spot`; called from `picture.Draw` |
-| 3. Scanlines | Places the tube's lines on panel rows, with bright lines wider when bloom is enabled and dark gaps between them. | `beamplay/shaders/scanline.glsl:9`, `scanline`; `beamplay/shaders/bloom.glsl:10`, `spot_light` |
+| 1. Signal | Optional tube colours, white point and gamma; S-video/composite settings also soften the encoded signal. RGB skips that cable blur. | `beamplay/internal/gpu/look.go`, `Device.LookSignal`; `beamplay/shaders/tube_colour.glsl`, `look_yiq` then `look_signal` |
+| 2. Horizontal spot | Spreads each line sideways, resampling toward panel width. A fixed spot narrower than 1/8 source pixel scales its filter weights to keep the nearest weight from rounding to zero. Automatic spot width follows brightness only with `beam_bloom > 0`. Optional SVM moves light toward the bright side of edges. | `beamplay/shaders/svm.glsl`, `svm_texel`; `beamplay/shaders/horizontal_spot.glsl`, `line_colour` and `line_spot`; called from `picture.Draw` |
+| 3. Scanlines | Places the tube's lines on panel rows, with bright lines wider when bloom is enabled and dark gaps between them. | `beamplay/shaders/scanline.glsl`, `scanline`; `beamplay/shaders/bloom.glsl`, `spot_light` |
 | 4. Spot skirt and glass | The optional skirt spreads a small share of the field's light across nearby pixels. Glass makes a smaller copy of the field for its separate halo and can subtract the local picture for spill-only glow. The glass-thickness option samples rings whose size comes from the picture plan. Diffusion mixes a soft blur into the main field and uses a finer grid when a width is chosen. | `beamplay/internal/gpu/look.go`, `Device.ApplySpotSkirt`, `Device.ApplyGlass`, `Device.ApplyFineDiffusion`; `beamplay/shaders/spot_skirt.glsl`, `halation.glsl`, `diffusion.glsl`, `glass_halo.glsl` |
 
 Without scanlines, the horizontal spot and scanline passes are skipped.
@@ -140,8 +144,8 @@ The grille runs **later**, in the refresh pass; the halo is prepared here
 but its light is added later.
 
 Guard: these passes must not bypass the brightness budget or light the bars.
-`renderLoop.beam` (`beamplay/internal/player/native_run.go:658`) budgets the
-look's losses and glow; `output_code` (`beamplay/shaders/output.glsl:9`)
+`renderLoop.beam` (`beamplay/internal/player/native_run.go`) budgets the
+look's losses and glow; `output_code` (`beamplay/shaders/output.glsl`)
 forces everything outside the picture to code zero, including spread light.
 
 ## 4. Hand the finished picture to the refresh worker
@@ -150,9 +154,9 @@ The picture worker waits for drawing to finish, then publishes a picture buffer 
 its time and seek generation through a one-picture mailbox. At a new tube
 cycle the refresh worker accepts a due picture and rotates a three-picture
 history; repeated sweeps can point to the same film picture.
-Where: `beamplay/internal/player/native_picture.go:559`, `pictureWorker.deliver`;
-`beamplay/internal/player/native_run.go:555`, `renderLoop.rotate`;
-`beamplay/internal/player/native.go:319`, `takePicture`.
+Where: `beamplay/internal/player/native_picture.go`, `pictureWorker.deliver`;
+`beamplay/internal/player/native_run.go`, `renderLoop.rotate`;
+`beamplay/internal/player/native.go`, `takePicture`.
 
 Guard: never overwrite a picture the GPU/history still uses, or show an old
 seek's picture. Buffer ownership, GPU completion waits and generation checks
@@ -169,9 +173,9 @@ that speed (`clock/planner.go`: `nominalSource`, `Plan`; `native_run.go`: `advan
 changes can fit a cadence; if none fits within 0.5%, the planner refuses the
 beam and leaves a steady picture.
 
-Where: `beamplay/internal/clock/planner.go:25`, `Plan`;
-`beamplay/internal/player/native_run.go:518`, `renderLoop.advance`;
-`beamplay/internal/player/player.go:649`, `FrameTarget` (accounts for queued presents).
+Where: `beamplay/internal/clock/planner.go`, `Plan`;
+`beamplay/internal/player/native_run.go`, `renderLoop.advance`;
+`beamplay/internal/player/player.go`, `FrameTarget` (accounts for queued presents).
 
 For each row and colour channel, the shader starts a flash further down in
 time as the row gets lower. Without decay/minimum-flash changes, its length
@@ -180,8 +184,8 @@ have shorter flashes. It calculates how much of that flash falls in this
 whole refresh, using the three-picture history so one picture can finish
 at the bottom while the next starts at the top.
 
-Where: `beamplay/shaders/beam.glsl:9`, `beam_emission`, and
-`beamplay/shaders/flash.glsl:13`, `flash_light`.
+Where: `beamplay/shaders/beam.glsl`, `beam_emission`, and
+`beamplay/shaders/flash.glsl`, `flash_light`.
 This is light sharing across whole panel refreshes, not a panel row turning
 on and off at the exact calculated sub-refresh times.
 
@@ -233,14 +237,14 @@ Optional `min_flash` lengthens dim flashes at lower intensity;
 replaces both with a full-strength hold followed by an exponential fade
 (or a fainter fade for dim pixels). The finite history cuts old tails off,
 and overlapping tails lose excess light at the one-flash-peak cap: decay does
-not preserve all light in every case (`beamplay/shaders/decay.glsl:11`, `tail_light`, and `beamplay/shaders/flash.glsl:13`,
+not preserve all light in every case (`beamplay/shaders/decay.glsl`, `tail_light`, and `beamplay/shaders/flash.glsl`,
 `flash_light`).
 
 Guard: start with the beam off; B may enable it only after fullscreen,
 media, cadence and hardware timing qualify. `NewSafety`
-(`beamplay/internal/pipeline/safety.go:44`), `Model.beamKey`
-(`beamplay/internal/player/player.go:237`) and `renderLoop.beam`
-(`beamplay/internal/player/native_run.go:658`) enforce this; media errors
+(`beamplay/internal/pipeline/safety.go`), `Model.beamKey`
+(`beamplay/internal/player/player.go`) and `renderLoop.beam`
+(`beamplay/internal/player/native_run.go`) enforce this; media errors
 and loss of timing withdraw permission. Native playback additionally waits
 for one uninterrupted second of qualified presents after the first decoded
 picture (`player/startup_beam.go`); a skip, discard, discontinuity or timing
@@ -261,14 +265,14 @@ dark damper wires shade the beam after the grille. `physical_nits` adds halo lig
 black lift inside the picture, sanitizes invalid channels and clamps to 95%
 of the reported peak. `output_code` encodes PQ, adds small changing dither,
 and caps the code again so rounding to 10 bits cannot break the ceiling.
-Where: `beamplay/shaders/beam_output.glsl:9`, `beamplay`;
+Where: `beamplay/shaders/beam_output.glsl`, `beamplay`;
 `beamplay/shaders/mask.glsl`, `mask_pattern` and `grille_of`;
-`beamplay/shaders/halo_mask.glsl:21`, `halo_nits`;
-`beamplay/shaders/black_lift.glsl:10`, `physical_nits`, and
-`beamplay/shaders/output.glsl:9`, `output_code`.
+`beamplay/shaders/halo_mask.glsl`, `halo_nits`;
+`beamplay/shaders/black_lift.glsl`, `physical_nits`, and
+`beamplay/shaders/output.glsl`, `output_code`.
 The halo can flash with the beam (using the same flash function), or remain
 steady; it can carry part of the grille. Its peak is reserved separately
-by `Compute` (`beamplay/internal/budget/budget.go:74`).
+by `Compute` (`beamplay/internal/budget/budget.go`).
 
 Guard: the final ceiling applies even to invalid numbers, glow and lift;
 black bars receive neither light nor dither. Relative PQ mapping scales
@@ -331,37 +335,37 @@ qualify timing on its own. The Go input loop folds feedback into safety;
 returning from `Submit` is not that evidence.
 
 Guard: CPU timing must never qualify beam phase. Qualification needs at
-least 32 hardware samples plus the output/timing checks (`beamplay/internal/present/clock.go:101`,
-`Clock.regressionHz`; `beamplay/internal/present/vblank_clock.go:50`). Four miss episodes in a second
+least 32 hardware samples plus the output/timing checks (`beamplay/internal/present/clock.go`,
+`Clock.regressionHz`; `beamplay/internal/present/vblank_clock.go`, `VblankClock.Observe`). Four miss episodes in a second
 (misses no more than 100 ms apart form one episode), or more than 24 missed
-refreshes in a sliding second, switch the beam off (`beamplay/internal/pipeline/safety.go:71`,
-`Safety.Missed`; `beamplay/internal/player/player.go:157`, `Model.Events`).
+refreshes in a sliding second, switch the beam off (`beamplay/internal/pipeline/safety.go`,
+`Safety.Missed`; `beamplay/internal/player/player.go`, `Model.Events`).
 
 After a miss burst the rolling light becomes a steady, continuing picture.
 The UI bar shows “beam off · missed present burst: beam disabled”. It does
 not automatically re-arm during ordinary watching; B (or the bar's beam-on
 control) must pass the timing gate again. The UI has a separate, one-shot
-restore after its own transitions (`beamplay/ui/beamplay_ui/autobeam.py:16`;
-`beamplay/ui/beamplay_ui/qml/overlay/BarContent.qml:76`).
+restore after its own transitions (`beamplay/ui/beamplay_ui/autobeam.py`, `AutoBeam._on_drop`,
+`beamplay/ui/beamplay_ui/qml/overlay/BarContent.qml`, `timingParts`).
 
 ## Sound beside the picture
 
 A separate FFmpeg audio decoder and SDL3 audio owner receive video media
 time, planned speed, pause and seek generation from `renderLoop.handOff`
-(`beamplay/internal/player/native_run.go:595`). The audio pump anchors after
+(`beamplay/internal/player/native_run.go`). The audio pump anchors after
 starts/seeks using estimated device buffering and saved audio offset.
 Before preparing real samples, it warms a cold SDL device with silence until
 its queue starts draining (`audio/startup.go`, `playbackPump.warmDevice`;
 `audio_device_warmup` logs the wait). It then prepares samples while paused,
 trims them against a fresh clock, and resumes at the planned speed plus any
-slow drift correction (`beamplay/internal/audio/pump.go:130`, `playbackPump.step`).
+slow drift correction (`beamplay/internal/audio/pump.go`, `playbackPump.step`).
 SDL 3.4 applies a whole-Hz source rate: truncating that rate was a main
 cause of the measured slow drift. `Stream.SetSpeed` now requests the
 nearest whole Hz (`beamplay/internal/audio/audio.go`, `Stream.SetSpeed` and `nearestStreamRatio`), and latency
 estimation uses that applied rate (`audio.go`, `Stream.Latency`).
 
 Normal play sets `FreeRun: true` and passes `audio_drift_correction`
-(`beamplay/cmd/beamplay/play.go:331`). This setting is on by default. The
+(`beamplay/cmd/beamplay/play.go`, `playAudioOptions`). This setting is on by default. The
 corrector compares estimated A/V offset with a settled baseline and slowly
 bends the requested rate by at most ±200 ppm, moving at most 6 ppm per
 30 seconds; SDL still applies whole-Hz steps (`beamplay/internal/audio/drift.go`, `driftMax`, `driftStep` and `driftWindow`).
@@ -410,20 +414,20 @@ separate UI windows. With the optional direct-display library setting,
 and socket control the player. The player supplies the bar, drawers and settings during handover.
 [Direct display from the library](kms.md#from-the-library)
 
-Where: `beamplay/ui/beamplay_ui/session.py:224`, `PlayerSession.start`,
-`:419`, `_handle`, `:580`, `_finish`;
-`beamplay/internal/player/control.go:71`, `ListenControl`;
-`beamplay/internal/player/control_loop.go:399`, `Model.controlCommand`.
+Where: `beamplay/ui/beamplay_ui/session.py`, `PlayerSession.start`,
+`_handle` and `_finish`;
+`beamplay/internal/player/control.go`, `ListenControl`;
+`beamplay/internal/player/control_loop.go`, `Model.controlCommand`.
 See [the protocol](../beamplay/ui/PROTOCOL.md).
 
 Guard: socket beam requests go through B's gate. Esc closes an open menu
 first; otherwise it leaves playback for the library, where it asks
-"Quit beamplay?"; plain-player Esc quits. See `beamplay/internal/player/control_loop.go:154`,
-`controlFilter`; `beamplay/ui/beamplay_ui/overlay_input.py:306`, `_run_ui`;
-`beamplay/ui/beamplay_ui/qml/Main.qml:688`, `askQuit`;
-`beamplay/internal/pipeline/safety.go:45`, `Safety.Key`.
+"Quit beamplay?"; plain-player Esc quits. See `beamplay/internal/player/control_loop.go`,
+`controlFilter`; `beamplay/ui/beamplay_ui/overlay_input.py`, `_run_ui`;
+`beamplay/ui/beamplay_ui/qml/Main.qml`, `askQuit`;
+`beamplay/internal/pipeline/safety.go`, `Safety.Key`.
 UI automatic beam-on also waits for `beam_ready` and only restores after
-its own transitions, not ordinary watching drops (`beamplay/ui/beamplay_ui/autobeam.py:130`,
+its own transitions, not ordinary watching drops (`beamplay/ui/beamplay_ui/autobeam.py`,
 `AutoBeam._on_status`).
 
 ## Map of the code
@@ -435,21 +439,24 @@ library connected it goes through `player/control → UI → player/control`
 instead. Socket preset/tune requests reach the same named player actions.
 
 Package paths below start at `beamplay/internal/` unless stated otherwise.
-Each package appears once; helpers sit beside the stage they support.
+Helpers sit beside the stage they support.
 
 | Package | Job |
 |---|---|
 | `cmd/beamplay` (under `beamplay/`) | Parse commands and wire the player, display and optional services. |
 | `config` | Read, layer and validate settings; own the settings key table. |
+| `report` | Build a shareable report from log fields, withholding paths and film names. |
 | `probe` | Read display/desktop facts before playback, without opening a window. |
 | `player` | Own input, picture and refresh workers, media time and named control actions. |
 | `media` | Use FFmpeg to read video, decode frames and supply metadata and subtitle packets. |
 | `playlist` | Read console playlists and atomically save their resume records. |
 | `player/plan` | Choose cadence, upright geometry and picture settings from plain metadata. |
 | `clock` | Keep exact panel/tube ratios, frame repeats and beam phase. |
+| `pacer` | Estimate the [experimental compositor timing window](pacing.md) for GPU work. |
 | `signal` | Fit the tube, calculate scanline/spot geometry and load optional guest hooks. |
 | `look` | Supply tube colour, mask/glass values and the CPU deflicker filter. |
 | `subs` | Select and render text subtitles through libass before the tube passes. |
+| `fontfile` | Find an installed font by filename across distribution-specific folders. |
 | `picture` | Turn one decoded frame into a tube picture: textures, the single-frame draw through the look filters, deflicker history. `player` schedules it. |
 | `gpu` | Render each prepared picture and each beam refresh through libplacebo/Vulkan. |
 | `shaders` (under `beamplay/`) | Embed feature files and assemble GLSL before rendering. |

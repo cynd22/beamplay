@@ -23,7 +23,7 @@ const reportUsage = "usage: beamplay report [--no-gpu] [--film FILE] [--out FILE
 
 // releaseVersion is the newest release this source belongs to. CHANGELOG.md and
 // nix/package.nix carry the same number; TestReleaseVersionAgrees checks them.
-const releaseVersion = "0.1.0"
+const releaseVersion = "0.1.1"
 
 // versionText names the build: the release, the git commit Go recorded, and
 // whether files were changed after it. A source archive has only the release.

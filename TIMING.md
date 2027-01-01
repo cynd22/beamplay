@@ -40,6 +40,9 @@ for the driver and the picture currently on screen. Those images can sit
 idle. If the display cannot report frame completion, startup refuses a
 one- or two-slot queue.
 
+If you are changing when window playback draws, or want to try `pacing = "compositor"`, read
+[compositor pacing](docs/pacing.md). It is an experiment and off by default.
+
 Beam phase follows the last observed refresh and the number of frames already
 submitted since it. The miss counter uses gaps in reported refresh numbers
 or timestamps. In direct mode a late counter sample can hide or invent a

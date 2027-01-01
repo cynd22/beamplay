@@ -340,17 +340,8 @@ Offscreen synthetic tests: `python3 -I tools/test_telecine_scan.py`.
 
 ## Layout
 
-`cmd/beamplay` CLI · `internal/media` FFmpeg · `internal/gpu` libplacebo/cgo
-and shader host · `shaders/` GLSL · `internal/beamref` CPU beam reference ·
-`internal/clock` rationals and planner · `internal/present` window, vblank
-clock, DRM matching · `internal/player` playback, compare, ab, pattern,
-control socket · `internal/pipeline` beam safety (miss bursts) ·
-`internal/config` config files, user/live keys · `internal/look` CRT look
-(CPU side) · `internal/budget` brightness · `internal/signal`
-scanlines/fit · `internal/osd` overlay text · `internal/probe` display
-probes · `internal/calibration` patterns · `internal/tubedetect` line
-count · `internal/subs` libass · `internal/audio` SDL audio · `presets/` ·
-`ui/` the library window.
+What each package does is in the
+[map of the code](../docs/how-a-picture-gets-to-the-screen.md#map-of-the-code).
 
 `present.Display` is the output contract used by `NativeRenderer`; the native
 implementation covers both Wayland and KMS. `player/native_run_test.go` supplies

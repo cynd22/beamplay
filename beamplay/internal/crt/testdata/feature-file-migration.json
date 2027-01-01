@@ -1,6 +1,6 @@
 {
   "../docs/features.md": "49e3bbcb4fcbe09d1049642366f836c719ad8d7b047b90b5fbe984e518f6f541",
-  "../docs/shader-features.md": "2a2257f562d6a95792a825eb8affab7cdcd2fd46156b66405b146c917bb916a8",
+  "../docs/shader-features.md": "e402acf025db92ccb321b3366d83db48108b0252c746a4d327bbb17d827a7d98",
   "feature-table": "d66473a5c9205bf71c2b567ee96151737f7a8473de9d35dcfadb5159f8b3d223",
   "internal/crt/layout_gen.go": "af6172c44a13b3406270f60181c8d6af02ebbcc269847da7ab7bcf5bad29c0c4",
   "internal/gpu/uniforms_gen.h": "5072c3b772b19155400cbac9a7f5c551f71426ab1b9f65bf5b01de00deb7cf49",

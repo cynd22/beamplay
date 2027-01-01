@@ -82,6 +82,7 @@ if [ -n "$unformatted" ]; then echo "gofmt needed:" $unformatted >&2; exit 1; fi
 sh scripts/check-c-format.sh
 python3 -I tools/test_objcode_compare.py
 python3 -I tools/test_c_format.py
+python3 -I tools/test_docs_map.py
 python3 -I system/test_console_service.py
 if [ "$mode" = "--sanitize" ]; then
  python3 -I scripts/test_summarize_tests.py
@@ -145,7 +146,7 @@ trap 'exit 130' HUP INT TERM
 # The whole Go suite builds; in --cpu-only explicit helpers fence GPU and
 # local sockets (BEAMPLAY_NO_GPU=1 above).
 #
-# Two stages (2026-11-25, reviews/2026-11-25-faster-check.md):
+# Two stages (see TESTING.md, "Automated", for the busy and quiet stages):
 #  busy:  every package except the quiet ones, plain and race side by side,
 #         internal/picture's plain tests split over two processes, and (in
 #         --full) the interface suite beside them;

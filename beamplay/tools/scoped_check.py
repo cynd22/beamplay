@@ -23,6 +23,7 @@ DOC_TESTS = {
     'docs/settings.md': ('internal/config', 'TestSettingsReferenceIsCurrent'),
     'docs/features.md': ('internal/crt', 'TestGeneratedArtifactsCurrent'),
     'docs/shader-features.md': ('internal/crt', 'TestGeneratedArtifactsCurrent'),
+    'CHANGELOG.md': ('cmd/beamplay', 'TestReleaseVersionAgrees'),
 }
 
 # Prose fast path: Markdown that no test, generator or tool reads, by place.
@@ -50,7 +51,9 @@ def prose_only(path):
 
 
 def doc_checks():
-    """The documentation checks: links resolve and cited file:line exist."""
+    """The documentation checks: every page can be found, links resolve and
+    cited file:line exist."""
+    command(['python3', '-I', 'tools/test_docs_map.py'])
     # Include newly written guides and omit deleted ones. Use NUL separators
     # so a space in a filename does not turn one guide into two.
     names = command(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '*.md'],
