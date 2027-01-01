@@ -13,6 +13,10 @@ to do. [Timing](TIMING.md) explains how each film frame gets its flashes, and
 [the measurements](DESIGN.md#3-timing) say what was tested and
 [how far to trust it](DESIGN.md#how-far-to-trust-these). If you find something wrong, please say so.
 
+**I am not scared of scope expansion.** Games, consoles, Windows, your weird monitor: if it sounds
+like too much for a video player, [tell me anyway](https://github.com/cynd22/beamplay/issues/new/choose).
+[Here is where I want help](#help).
+
 A band of light moves down the picture, one step per refresh, the way a tube did it. That cuts
 the blur you get from a display that holds every frame still.
 
