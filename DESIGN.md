@@ -137,6 +137,19 @@ Repeating a step can leave a dark or bright band.
   episode. The library can retry once after startup or a playback change,
   including a seek, if automatic activation is enabled and timing recovers.
 
+**Why it stops instead of carrying on.** A beam that misses refreshes is no longer
+the beam: measurements taken from it mean nothing, and the fault is nearly impossible
+to debug. Nobody should think their machine can run the beam when it cannot. Stopping,
+with the reason on the bar, says that something is in the way: processor time, graphics
+time, or something stranger. It is also easier on the eyes, but it is a fault light and
+not a medical safety feature.
+
+**What it costs.** A short disturbance ends the beam for the rest of the film unless the
+one retry applies or you press <kbd>B</kbd>.
+
+**Where this may be wrong.** The limits are judgement. No record compares them with other
+limits. They count refreshes, so 24 is a tenth of a second at 240 Hz and a fifth at 120 Hz.
+
 ### Window mode and direct display
 
 In a window the desktop compositor receives each frame and decides when it is
