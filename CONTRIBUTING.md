@@ -88,8 +88,8 @@ It has your distribution, driver, graphics card and monitors, and what passed an
    cd beamplay && sh scripts/check.sh --cpu-only
    ```
 
-   If you changed library code, agree a slot for the whole UI suite on a
-   playback machine. From `beamplay/`, rebuild the player with
+   If you changed library (Qt UI) code, run the whole UI suite too, when nobody is
+   watching a film on that machine. From `beamplay/`, rebuild the player with
    `go build -o beamplay ./cmd/beamplay` and run `python3 -I tools/ui_suite.py`.
    Do not worry if the full check (`--full`) fails for you in the picture
    comparisons. They are recorded on one graphics card and driver, and

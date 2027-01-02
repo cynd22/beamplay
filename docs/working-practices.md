@@ -130,7 +130,8 @@ change under test, because that hides the very difference they exist to
 catch. The procedure is in `TESTING.md`, "Whole-picture goldens". The
 common honest case is a graphics driver update: regenerate on the unchanged
 base, and show that only the driver line of the table differs and every
-picture hash is the same.
+picture hash is the same. A picture change the owner has approved updates them
+in its own commit, which says which cases moved and why.
 
 **The progress log.** The maintainers keep a short log of merged changes
 (not published with this repository). One short entry per merged change,

@@ -243,7 +243,7 @@ Selection follows these rules:
 Keep using the complete `--cpu-only` worker check before reporting and the
 complete `--full` host gate once before merge (a prose-only change excepted).
 A non-CPU scoped run may include long GPU work or the whole interface suite;
-reserve a machine-load slot under AGENTS.md before running that selection.
+ask the person using the machine first, as [AGENTS.md](AGENTS.md#build-and-test) says.
 None of these checks opens a display window.
 
 ## Optional native memory checks

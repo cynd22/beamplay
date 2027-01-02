@@ -4,7 +4,9 @@
 The beam flashes for as long as it is on. Show nothing on a screen unless
 the person watching has agreed to that run. In ordinary playback the beam
 switches off by itself if, within one second, four separate stalls start
-or more than 24 refreshes are missed.
+or more than 24 refreshes are missed. **That is a fault light, not a medical
+safety feature:** it shows that the machine cannot keep up.
+Do not rely on it to protect anyone.
 
 **Being asked to play a film is not agreement to flashing.** First say that it
 flashes, and ask whether anyone who can see the screen has photosensitive
@@ -70,9 +72,12 @@ shows how the packages fit together. Code and test paths below start in
 ## Build and test
 
 A task-specific read-only or write-only restriction takes precedence.
-**One heavy job at a time** on a playback machine. Agree a slot before
-the full check, the whole UI suite or long GPU runs. Even a scoped check
-can select these. The worker check is light.
+**One heavy job at a time** on a playback machine. A busy CPU or GPU makes the
+flashing uneven, and that hurts whoever is watching. Before the full check, the
+whole UI suite or long GPU runs, ask the person using that machine when it is
+free. If you cannot reach them, leave the run to the host and say so. Even a
+scoped check can select these. The worker check is light.
+None of the checks below opens a window or flashes the screen.
 
 For a change entirely on the [prose list](TESTING.md#checks-for-a-change),
 use the scoped check below. Otherwise build and run the worker check
@@ -93,7 +98,7 @@ From `beamplay/`, choose the check for the job.
 - **Scope a change** with `sh scripts/check.sh --changed [<base>]`.
   Add `--cpu-only` to exclude GPU-device, local-socket and UI tests.
   Only the prose fast path replaces both the worker and full checks.
-- **For library code changes**, also run `python3 -I tools/ui_suite.py` with a
+- **For library (Qt UI) code changes**, also run `python3 -I tools/ui_suite.py` with a
   fresh player binary. Reviewers rerun only what the change touches.
 - **Host** runs `sh scripts/check.sh --full` once right before merge,
   except on the prose fast path. Put the full result in the PR.
@@ -214,7 +219,9 @@ out of code comments, commit messages and docs. Say the reason in words.
   ignored), golden picture hashes, and CPU mirrors of shader arithmetic. A
   refactor keeps all three unchanged. A behaviour change says which moved
   and why. Never regenerate a [golden](TESTING.md#whole-picture-goldens-offscreen)
-  on the change under test.
+  on the change under test to make a failure go away. The one exception is a
+  picture change the owner has approved: update it in that change's own commit
+  and say which cases moved.
 - A bound that depends on machine load is a measurement, run on purpose on
   an idle machine, and not part of the gate: it would fail at random there.
 - Real clips stay local in `testclips/real/` (ignored). Session logs go in
